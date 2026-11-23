@@ -1,6 +1,7 @@
 // State primitives with optional sync and persistence
 
 import { effect, type Signal, signal } from "@preact/signals";
+import { deepEqual } from "./deep-equal";
 import { readNumber } from "./guards";
 import type { MessageBus } from "./message-bus";
 import { createStorageAdapter, type StorageAdapter } from "./storage-adapter";
@@ -199,25 +200,6 @@ type InternalStateOptions<T = unknown> = StateOptions<T> & {
   enableSync: boolean; // Whether to enable sync (avoid collision with sync?: SyncAdapter)
   enablePersist: boolean; // Whether to enable persistence
 };
-
-// Deep equality check to prevent redundant updates
-export function deepEqual(a: unknown, b: unknown): boolean {
-  if (a === b) return true;
-  if (a == null || b == null) return false;
-  if (typeof a !== "object" || typeof b !== "object") return false;
-
-  const entriesA = Object.entries(a);
-  const valuesB = new Map<string, unknown>(Object.entries(b));
-
-  if (entriesA.length !== valuesB.size) return false;
-
-  for (const [key, value] of entriesA) {
-    if (!valuesB.has(key)) return false;
-    if (!deepEqual(value, valuesB.get(key))) return false;
-  }
-
-  return true;
-}
 
 /**
  * Resolve storage and sync adapters with three-tier priority:
@@ -559,3 +541,5 @@ export function getStateByKey<T>(key: string): Signal<T> | undefined {
 export function clearStateRegistry(): void {
   stateRegistry.clear();
 }
+
+export { deepEqual };

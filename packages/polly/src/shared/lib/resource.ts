@@ -33,7 +33,7 @@
  */
 
 import { effect, type Signal, signal } from "@preact/signals";
-import { deepEqual } from "./state";
+import { deepEqual } from "./deep-equal";
 
 export type ResourceStatus = "idle" | "loading" | "success" | "error";
 
