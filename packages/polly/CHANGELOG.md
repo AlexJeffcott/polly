@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.100.1] - 2026-11-23
+
+### Fixed
+
+- **`@fairfox/polly/resource` no longer carries the storage and sync
+  adapters.** `resource.ts` imported `deepEqual` from `state.ts`, so the
+  built `resource.js` held the Chrome storage, IndexedDB, Chrome runtime
+  and BroadcastChannel adapters: 21,565 bytes, now 1,832. `deepEqual` is in
+  its own module, `deep-equal.ts`; `state.ts` exports it as before. A test
+  builds `resource.js` and fails if it names `chrome.storage`, `indexedDB`
+  or `BroadcastChannel`.
+
 ## [0.100.0] - 2026-11-04
 
 ### Added
