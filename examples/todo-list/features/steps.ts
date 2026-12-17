@@ -8,12 +8,17 @@
  * .feature files stay declarative.
  */
 import { createBackground, MessageRouter } from "@fairfox/polly/background";
-import { defineStep, defineWorld, driveBus } from "@fairfox/polly/bdd";
+import { type BusLike, defineStep, defineWorld, driveBus, type World } from "@fairfox/polly/bdd";
 import { createMockAdapters } from "@fairfox/polly/test";
 import { registerTodoHandlers } from "../src/background/handlers";
 import { filter, maxTodos, theme, todos, user } from "../src/background/state";
 import type { TodoMessages } from "../src/shared/messages";
 import type { Todo } from "../src/shared/types";
+
+function bus(w: World): BusLike {
+  if (!w.bus) throw new Error("the todo-list world has no bus");
+  return w.bus;
+}
 
 function todo(id: string, text: string, completed = false): Todo {
   return { id, text, completed, priority: "low", createdAt: 0 };
@@ -87,43 +92,43 @@ defineStep({
 
 defineStep({
   pattern: "the user signs in as {string}",
-  when: (w, role) => w.bus.send({ type: "USER_LOGIN", userId: "u1", name: "U", role }),
+  when: (w, role) => bus(w).send({ type: "USER_LOGIN", userId: "u1", name: "U", role }),
   message: "USER_LOGIN",
 });
 
 defineStep({
   pattern: "the user signs out",
-  when: (w) => w.bus.send({ type: "USER_LOGOUT" }),
+  when: (w) => bus(w).send({ type: "USER_LOGOUT" }),
   message: "USER_LOGOUT",
 });
 
 defineStep({
   pattern: "the user attempts to sign in as a guest",
-  when: (w) => w.bus.send({ type: "USER_LOGIN", userId: "u1", name: "U", role: "guest" }),
+  when: (w) => bus(w).send({ type: "USER_LOGIN", userId: "u1", name: "U", role: "guest" }),
   message: "USER_LOGIN",
 });
 
 defineStep({
   pattern: "a todo {string} is added",
-  when: (w, text) => w.bus.send({ type: "TODO_ADD", text, priority: "low" }),
+  when: (w, text) => bus(w).send({ type: "TODO_ADD", text, priority: "low" }),
   message: "TODO_ADD",
 });
 
 defineStep({
   pattern: "that todo is completed",
-  when: (w) => w.bus.send({ type: "TODO_TOGGLE", id: w.vars.todoId }),
+  when: (w) => bus(w).send({ type: "TODO_TOGGLE", id: w.vars.todoId }),
   message: "TODO_TOGGLE",
 });
 
 defineStep({
   pattern: "a todo with id {string} is completed",
-  when: (w, id) => w.bus.send({ type: "TODO_TOGGLE", id }),
+  when: (w, id) => bus(w).send({ type: "TODO_TOGGLE", id }),
   message: "TODO_TOGGLE",
 });
 
 defineStep({
   pattern: "completed todos are cleared",
-  when: (w) => w.bus.send({ type: "TODO_CLEAR_COMPLETED" }),
+  when: (w) => bus(w).send({ type: "TODO_CLEAR_COMPLETED" }),
   message: "TODO_CLEAR_COMPLETED",
 });
 

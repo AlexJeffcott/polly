@@ -24,12 +24,13 @@ export interface SignalLike<T = unknown> {
 
 /**
  * Per-scenario execution context handed to every step callback. The bus and
- * signals are the *real* ones the app uses; `vars` is scratch space for a
- * scenario (e.g. an id captured in a `When` and asserted in a `Then`).
+ * signals, when the app has them, are the *real* ones the app uses; a world
+ * with no message bus (a CLI, a server) leaves them out. `vars` is scratch
+ * space for a scenario (e.g. an id captured in a `When` and asserted in a `Then`).
  */
 export interface World {
-  bus: BusLike;
-  signals: Record<string, SignalLike>;
+  bus?: BusLike;
+  signals?: Record<string, SignalLike>;
   vars: Record<string, unknown>;
   /** Response returned by the most recent `bus.send` in a `When`. */
   lastResponse?: unknown;
