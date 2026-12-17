@@ -9,7 +9,7 @@
  *   - fold Background steps into a feature-level list;
  *   - expand each Scenario Outline into one concrete scenario per Examples row.
  */
-import type { GherkinDocument, Scenario } from "@cucumber/messages";
+import type { GherkinDocument, Rule, Scenario } from "@cucumber/messages";
 import { BDD_FEATURE, loadToolPackage } from "../../tool-deps/src/index.ts";
 import type { ParsedFeature, ParsedScenario, ParsedStep, StepKeyword } from "./types.ts";
 
@@ -109,6 +109,26 @@ function buildScenarios(sc: Scenario): ParsedScenario[] {
   return out;
 }
 
+function buildRuleScenarios(rule: Rule): ParsedScenario[] {
+  const ruleTags = tagNames(rule.tags);
+  let ruleBackground: ParsedStep[] = [];
+  const out: ParsedScenario[] = [];
+  for (const child of rule.children ?? []) {
+    if (child.background) {
+      ruleBackground = normalizeSteps(child.background.steps ?? []);
+    } else if (child.scenario) {
+      for (const scenario of buildScenarios(child.scenario)) {
+        out.push({
+          ...scenario,
+          tags: [...ruleTags, ...scenario.tags],
+          steps: [...ruleBackground, ...scenario.steps],
+        });
+      }
+    }
+  }
+  return out;
+}
+
 export function parseFeatureText(text: string, file: string): ParsedFeature {
   const doc: GherkinDocument = newParser().parse(text);
   const feature = doc.feature;
@@ -124,6 +144,8 @@ export function parseFeatureText(text: string, file: string): ParsedFeature {
       background = normalizeSteps(child.background.steps ?? []);
     } else if (child.scenario) {
       scenarios.push(...buildScenarios(child.scenario));
+    } else if (child.rule) {
+      scenarios.push(...buildRuleScenarios(child.rule));
     }
   }
 
