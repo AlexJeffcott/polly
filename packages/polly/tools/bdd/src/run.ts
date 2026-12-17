@@ -86,6 +86,7 @@ async function runStep(world: World, step: ParsedStep): Promise<StepResult> {
       message: `binding for "${step.text}" has no '${step.keyword}' callback`,
     };
   }
+  world.dataTable = step.dataTable;
   try {
     const ret = await fn(world, ...match.args);
     // A `when` that returns the send promise gets its response captured.

@@ -39,10 +39,15 @@ function normalizeKeyword(raw: string, prev: StepKeyword | null): StepKeyword {
   return prev ?? "given";
 }
 
+interface RawTable {
+  rows: readonly { cells: readonly { value: string }[] }[];
+}
+
 interface RawStep {
   keyword: string;
   text: string;
   location?: { line?: number };
+  dataTable?: RawTable;
 }
 
 function normalizeSteps(rawSteps: readonly RawStep[]): ParsedStep[] {
@@ -51,12 +56,15 @@ function normalizeSteps(rawSteps: readonly RawStep[]): ParsedStep[] {
   for (const s of rawSteps) {
     const keyword = normalizeKeyword(s.keyword, prev);
     prev = keyword;
-    out.push({
+    const step: ParsedStep = {
       keyword,
       rawKeyword: s.keyword.trim(),
       text: s.text.trim(),
       line: s.location?.line ?? 0,
-    });
+    };
+    if (s.dataTable)
+      step.dataTable = s.dataTable.rows.map((row) => row.cells.map((cell) => cell.value));
+    out.push(step);
   }
   return out;
 }
@@ -72,6 +80,14 @@ function fillOutline(text: string, headers: string[], cells: string[]): string {
     filled = filled.split(`<${h}>`).join(cells[i] ?? "");
   });
   return filled;
+}
+
+function fillTable(table: RawTable, headers: string[], cells: string[]): RawTable {
+  return {
+    rows: table.rows.map((row) => ({
+      cells: row.cells.map((cell) => ({ value: fillOutline(cell.value, headers, cells) })),
+    })),
+  };
 }
 
 /** A plain scenario, or one concrete scenario per Scenario Outline Examples row. */
@@ -95,6 +111,7 @@ function buildScenarios(sc: Scenario): ParsedScenario[] {
         keyword: s.keyword,
         text: fillOutline(s.text, headers, cells),
         location: s.location,
+        dataTable: s.dataTable && fillTable(s.dataTable, headers, cells),
       }));
       const label = headers.map((h, i) => `${h}=${cells[i] ?? ""}`).join(", ");
       out.push({

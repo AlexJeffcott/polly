@@ -36,6 +36,8 @@ export interface World {
   lastResponse?: unknown;
   /** Error thrown by the most recent `When`, if any (for rejection asserts). */
   lastError?: unknown;
+  /** The running step's data table as rows of cells, header row first; undefined when it has none. */
+  dataTable?: string[][];
 }
 
 /**
@@ -93,6 +95,8 @@ export interface ParsedStep {
   rawKeyword: string;
   text: string;
   line: number;
+  /** The step's data table as rows of cells, header row first. */
+  dataTable?: string[][];
 }
 
 export interface ParsedScenario {
