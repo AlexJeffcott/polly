@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.101.0] - 2026-12-19
+
+### Added
+
+- **`polly bdd` passes a step's data table to the step.** `world.dataTable`
+  holds the rows of cells, header row first. It is undefined for a step with
+  no table. A Scenario Outline fills its placeholders in table cells. Before,
+  the parser dropped each table with no error.
+
+### Changed
+
+- **A BDD `World` needs no `bus` and no `signals`.** Both are optional, so a
+  CLI or a server passes no placeholders. A step that reads `world.bus` or
+  `world.signals` in TypeScript must now handle `undefined`.
+
+### Fixed
+
+- **`polly bdd` runs the scenarios under a `Rule`.** It dropped them with no
+  error. They run with the background and the tags of the rule.
+
 ## [0.100.1] - 2026-11-23
 
 ### Fixed
