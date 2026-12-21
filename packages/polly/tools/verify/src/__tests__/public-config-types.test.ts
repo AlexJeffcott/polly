@@ -5,6 +5,7 @@
 // public type goes back to accepting anything.
 
 import { describe, expect, test } from "bun:test";
+
 import { defineVerification } from "../config";
 
 type PublicConfig = Parameters<typeof defineVerification>[0];

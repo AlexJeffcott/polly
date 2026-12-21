@@ -1,6 +1,7 @@
 // Shared application state
 
 import { signal } from "@preact/signals";
+
 import { $sharedState, $syncedState } from "../lib/state";
 import type { Settings } from "../types/messages";
 import { defaultSettings as _defaultSettings } from "../types/messages";

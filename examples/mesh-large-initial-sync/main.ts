@@ -893,8 +893,7 @@ async function main(): Promise<void> {
       const slotForA = snap.peers.find((p) => p.peerId === PEER_A_ID);
       const inFlightSync = (
         slotForA?.slot as unknown as
-          | { inFlightSync?: { chunksReceived: number; bytesReceived: number } | null }
-          | undefined
+          { inFlightSync?: { chunksReceived: number; bytesReceived: number } | null } | undefined
       )?.inFlightSync;
       snapshotSamples.push({
         at: performance.now(),

@@ -17,7 +17,9 @@ import {
   type MouseEventHandler,
   type Ref,
 } from "preact";
+
 import { collectPassthrough, type PassthroughAttrs } from "./internal/passthrough.ts";
+
 import classes from "./Layout.module.css";
 
 export type LayoutProps = PassthroughAttrs & {

@@ -10,8 +10,10 @@
  */
 
 import { describe, expect, test } from "bun:test";
+
 import { documentIdToBinary } from "@automerge/automerge-repo/slim";
 import nacl from "tweetnacl";
+
 import { deriveDocumentId } from "@/shared/lib/derive-document-id";
 
 /** Recompute the expected bytes straight from the documented recipe, so a

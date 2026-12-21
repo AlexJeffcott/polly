@@ -70,13 +70,7 @@ export interface Position {
 }
 
 export type MutantStatus =
-  | "Killed"
-  | "Survived"
-  | "Timeout"
-  | "NoCoverage"
-  | "CompileError"
-  | "RuntimeError"
-  | "Ignored";
+  "Killed" | "Survived" | "Timeout" | "NoCoverage" | "CompileError" | "RuntimeError" | "Ignored";
 
 export interface MutantResult {
   mutant: Mutant;

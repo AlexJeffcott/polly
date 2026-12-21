@@ -40,7 +40,9 @@ export const capability = "extension.storage" as const;
 
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
+
 import puppeteer, { type Browser } from "puppeteer";
+
 import { runCli } from "../tools/test/src/e2e-cli";
 import { assert, selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";
 

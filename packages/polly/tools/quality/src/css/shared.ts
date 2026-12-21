@@ -9,6 +9,7 @@
 import type { Dirent } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { join, relative } from "node:path";
+
 import { logger } from "../logger.ts";
 
 export type CssViolation = {

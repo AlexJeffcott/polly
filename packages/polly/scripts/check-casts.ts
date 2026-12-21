@@ -71,6 +71,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
+
 import { Glob } from "bun";
 import type {
   ArrowFunction,
@@ -109,6 +110,7 @@ import {
   TypeFlags,
 } from "typescript-7/async";
 import { createFileSystemLayer } from "typescript-7/fs";
+
 import { checkNoAsCasting } from "../tools/quality/src/no-as-casting";
 
 const argv = process.argv.slice(2);
@@ -265,10 +267,7 @@ function collectSites(sf: SourceFile, config: string, out: Site[]): void {
 }
 
 type PredicateFunction =
-  | ArrowFunction
-  | FunctionDeclaration
-  | FunctionExpression
-  | MethodDeclaration;
+  ArrowFunction | FunctionDeclaration | FunctionExpression | MethodDeclaration;
 
 /**
  * A type predicate (`x is T`, `asserts x is T`) whose body cannot be testing

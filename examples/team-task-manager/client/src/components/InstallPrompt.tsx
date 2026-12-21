@@ -1,5 +1,6 @@
 import { Surface } from "@fairfox/polly/ui";
 import { useEffect, useState } from "preact/hooks";
+
 import { isInstallPromptAvailable, isPWA, showInstallPrompt } from "../pwa";
 
 export function InstallPrompt() {

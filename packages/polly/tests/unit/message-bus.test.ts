@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, expect, mock, test } from "bun:test";
+
 import { createMockAdapters, createMockPort, waitFor } from "@fairfox/polly/test";
+
 import { ConnectionError, TimeoutError } from "@/shared/lib/errors";
 import { globalExecutionTracker } from "@/shared/lib/handler-execution-tracker";
 import { MessageBus } from "@/shared/lib/message-bus";

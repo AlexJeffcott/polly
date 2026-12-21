@@ -13,6 +13,7 @@
  * file level (stable identity); case level is the drill-down.
  */
 import type { Database } from "bun:sqlite";
+
 import { buildDb, loadMutationReport, queryAll, queryGet, type SqlRow } from "./ingest.ts";
 
 type SubsumedCase = { file: string; name: string; total: number };

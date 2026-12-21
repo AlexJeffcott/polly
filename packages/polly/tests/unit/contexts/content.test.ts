@@ -1,5 +1,7 @@
 import { expect, mock, test } from "bun:test";
+
 import { createMockAdapters } from "@fairfox/polly/test";
+
 import { globalExecutionTracker } from "@/shared/lib/handler-execution-tracker";
 import { MessageBus } from "@/shared/lib/message-bus";
 import type { ExtensionMessage } from "@/shared/types/messages";

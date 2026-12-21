@@ -10,6 +10,7 @@
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+
 import { runEngine } from "../engine/index.ts";
 import { newPaths, snapshotWorktree } from "../engine/stray-writes.ts";
 import type { EngineResult } from "../engine/types.ts";

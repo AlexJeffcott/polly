@@ -4,6 +4,7 @@
 // $meshState signal, or any $peerState signal, must be reported.
 
 import { describe, expect, test } from "bun:test";
+
 import { computeMeshOrPeerSignalFindings } from "../../analysis/mesh-signal-warnings";
 import type { CodebaseAnalysis, MeshOrPeerSignalInfo, MessageHandler } from "../../core/model";
 

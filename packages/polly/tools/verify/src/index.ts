@@ -4,24 +4,14 @@
 export type { AdapterConfig, RoutingAdapter } from "./adapters/base";
 export { BaseRoutingAdapter } from "./adapters/base";
 // Adapter Detection
-export {
-  type AdapterDetectionResult,
-  AdapterDetector,
-  detectAdapter,
-} from "./adapters/detection";
-export {
-  EventBusAdapter,
-  type EventBusAdapterConfig,
-} from "./adapters/event-bus";
+export { type AdapterDetectionResult, AdapterDetector, detectAdapter } from "./adapters/detection";
+export { EventBusAdapter, type EventBusAdapterConfig } from "./adapters/event-bus";
 export {
   type ExtensionContext,
   WebExtensionAdapter,
   type WebExtensionAdapterConfig,
 } from "./adapters/web-extension";
-export {
-  WebSocketAdapter,
-  type WebSocketAdapterConfig,
-} from "./adapters/websocket";
+export { WebSocketAdapter, type WebSocketAdapterConfig } from "./adapters/websocket";
 // Configuration
 export type {
   AdapterVerificationConfig,

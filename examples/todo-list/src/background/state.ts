@@ -1,5 +1,6 @@
 // Application state management using Polly's reactive state primitives
 import { $sharedState } from "@fairfox/polly/state";
+
 import type { Todo, User } from "../shared/types";
 
 // Reactive state with automatic synchronization and persistence

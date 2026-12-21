@@ -21,7 +21,9 @@
  */
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+
 import { type Message, NetworkAdapter, type PeerId, Repo } from "@automerge/automerge-repo";
+
 import { generateDocumentKey } from "@/shared/lib/encryption";
 import {
   DEFAULT_MESH_KEY_ID,
@@ -41,6 +43,7 @@ import { migrationRegistry } from "@/shared/lib/migrate-primitive";
 import { primitiveRegistry } from "@/shared/lib/primitive-registry";
 import type { VersionedDoc } from "@/shared/lib/schema-version";
 import { generateSigningKeyPair } from "@/shared/lib/signing";
+
 import { toDocumentId, toPeerId } from "../../src/shared/lib/branded";
 
 type Notes = VersionedDoc & {

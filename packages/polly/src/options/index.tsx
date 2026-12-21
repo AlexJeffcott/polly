@@ -2,7 +2,9 @@
 
 import { signal } from "@preact/signals";
 import { render } from "preact";
+
 import { defaultSettings, readTheme, settings } from "@/shared/state/app-state";
+
 import { Layout } from "../polly-ui/Layout.tsx";
 
 // Local state

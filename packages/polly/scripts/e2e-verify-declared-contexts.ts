@@ -30,6 +30,7 @@ export const capability = "verify.declared-contexts" as const;
 import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+
 import { analyzeCodebase } from "../tools/analysis/src/extract/types";
 import type { CodebaseAnalysis } from "../tools/analysis/src/types";
 import { assert, selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";

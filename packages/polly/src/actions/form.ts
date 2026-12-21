@@ -19,6 +19,7 @@
  */
 
 import { computed, effect, type ReadonlySignal, type Signal, signal } from "@preact/signals";
+
 import { submitError } from "./error.ts";
 import type { ActionRegistry } from "./registry.ts";
 

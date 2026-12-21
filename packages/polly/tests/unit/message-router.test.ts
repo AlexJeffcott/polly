@@ -1,4 +1,5 @@
 import { beforeEach, expect, mock, test } from "bun:test";
+
 import {
   createMockContextMenus,
   createMockFetch,
@@ -11,6 +12,7 @@ import {
   createMockWindow,
   type MockRuntime,
 } from "@fairfox/polly/test";
+
 import { MessageRouter } from "@/background/message-router";
 import type { ExtensionAdapters } from "@/shared/adapters";
 import { MessageBus } from "@/shared/lib/message-bus";

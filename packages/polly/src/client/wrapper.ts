@@ -1,6 +1,7 @@
 import { treaty } from "@elysiajs/eden";
 import { type Signal, signal } from "@preact/signals-core";
 import type { AnyElysia } from "elysia";
+
 import { createLamportClock, type LamportClock } from "../core/clock";
 import { extractRouteParams, findMatchingConfig, findMatchingEntry } from "../elysia/route-match";
 import type {

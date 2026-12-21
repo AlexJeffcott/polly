@@ -41,10 +41,7 @@ export type {
   PeerStateClient,
 } from "./shared/lib/peer-relay-adapter";
 export { createPeerStateClient } from "./shared/lib/peer-relay-adapter";
-export type {
-  CreatePeerRepoServerOptions,
-  PeerRepoServer,
-} from "./shared/lib/peer-repo-server";
+export type { CreatePeerRepoServerOptions, PeerRepoServer } from "./shared/lib/peer-repo-server";
 export { createPeerRepoServer } from "./shared/lib/peer-repo-server";
 // Peer-state wrappers (key→DocumentId mapping per Repo, relay transport)
 export type {

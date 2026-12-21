@@ -18,6 +18,7 @@
  */
 import { mkdirSync } from "node:fs";
 import { dirname, relative } from "node:path";
+
 import type { MutationReport, ReportContracts } from "../ingest.ts";
 import type { ContractsMode, EngineResult } from "./types.ts";
 

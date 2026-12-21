@@ -10,10 +10,12 @@
 
 import { createPortal, type JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
+
 import { clearError, type ErrorEntry, errorState } from "../actions/error.ts";
 import { Layout } from "./Layout.tsx";
 import { getOverlayRootNode } from "./OverlayRoot.tsx";
 import { Surface } from "./Surface.tsx";
+
 import classes from "./Toast.module.css";
 
 export type ToastViewportProps = {

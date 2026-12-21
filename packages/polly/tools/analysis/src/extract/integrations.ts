@@ -2,6 +2,7 @@
 
 import { builtinModules } from "node:module";
 import * as path from "node:path";
+
 import type { Expression, Node, SourceFile } from "typescript-7/ast";
 import {
   isCallExpression,
@@ -12,6 +13,7 @@ import {
   isStringLiteral,
   isTemplateExpression,
 } from "typescript-7/ast/is";
+
 import {
   type AnalysisProgram,
   type AnalysisSource,

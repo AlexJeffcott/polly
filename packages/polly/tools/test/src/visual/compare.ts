@@ -7,6 +7,7 @@
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
+
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
 

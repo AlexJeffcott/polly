@@ -17,6 +17,7 @@
  */
 
 import { type PeerId, Repo } from "@automerge/automerge-repo";
+
 import { toPeerId } from "../../src/shared/lib/branded";
 import { generateDocumentKey } from "../../src/shared/lib/encryption";
 import {

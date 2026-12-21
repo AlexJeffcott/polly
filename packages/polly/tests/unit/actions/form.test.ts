@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
+
 import {
   clearError,
   createForm,
@@ -8,6 +9,7 @@ import {
 } from "@fairfox/polly/actions";
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 import { signal } from "@preact/signals";
+
 import { setGlobal } from "../helpers/globals";
 
 type TeamValues = { name: string; description: string };

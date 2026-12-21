@@ -19,8 +19,10 @@
  */
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+
 import type { Chunk, StorageKey } from "@automerge/automerge-repo";
 import { Repo, type StorageAdapterInterface } from "@automerge/automerge-repo";
+
 import {
   $meshCounter,
   $meshState,

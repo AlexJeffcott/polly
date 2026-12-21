@@ -4,10 +4,10 @@
  * @fairfox/polly/ui Select rendered into a fresh container.
  */
 
-import { signal } from "@preact/signals";
-import { render } from "preact";
 import { describe, done, expect, flush, test } from "@fairfox/polly/test/browser";
 import { Select, type SelectOption } from "@fairfox/polly/ui";
+import { signal } from "@preact/signals";
+import { render } from "preact";
 import "@fairfox/polly/ui/theme.css";
 import "@fairfox/polly/ui/components.css";
 

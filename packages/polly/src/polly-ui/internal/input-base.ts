@@ -7,6 +7,7 @@
  */
 
 import type { InputAriaRoles } from "preact";
+
 import type { TextInputType } from "../TextInput.tsx";
 
 /**

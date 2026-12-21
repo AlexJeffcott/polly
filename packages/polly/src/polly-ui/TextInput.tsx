@@ -24,8 +24,10 @@
 import type { Signal } from "@preact/signals";
 import type { JSX, TargetedEvent } from "preact";
 import { useId } from "preact/hooks";
+
 import { buildInputA11y, inputTypeAttrs } from "./internal/input-base.ts";
 import { Layout } from "./Layout.tsx";
+
 import classes from "./TextInput.module.css";
 
 type Variant = "single" | "multi";

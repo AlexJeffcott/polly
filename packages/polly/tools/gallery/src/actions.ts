@@ -15,9 +15,9 @@ import {
   $galleryModalOpen,
   $galleryTab,
   $galleryTheme,
+  galleryForm,
   type GalleryStores,
   type GalleryTheme,
-  galleryForm,
 } from "./stores.ts";
 
 const THEMES: readonly GalleryTheme[] = ["system", "light", "dark"];

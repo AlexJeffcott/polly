@@ -38,6 +38,7 @@
  */
 
 import type { Chunk, DocumentId, StorageAdapterInterface } from "@automerge/automerge-repo/slim";
+
 import { toDocumentId } from "./branded";
 
 export interface SweepSealedOptions {
@@ -119,7 +120,7 @@ function concat(parts: Uint8Array[]): Uint8Array {
 
 /** The two Automerge calls the sweep makes, loaded on first sweep. */
 type AutomergeLoader = Pick<
-  typeof import("@automerge/automerge-repo/slim")["Automerge"],
+  (typeof import("@automerge/automerge-repo/slim"))["Automerge"],
   "init" | "loadIncremental"
 >;
 
@@ -181,9 +182,7 @@ async function collectChunksByDocument(
 
 /** The sweep's decision for one document. */
 type Verdict =
-  | { action: "sweep"; entry: SweptDoc }
-  | { action: "keep"; entry: KeptDoc }
-  | { action: "ignore" };
+  { action: "sweep"; entry: SweptDoc } | { action: "keep"; entry: KeptDoc } | { action: "ignore" };
 
 /**
  * Decide what to do with one document: ignore it if it does not load or

@@ -1,6 +1,8 @@
 import { beforeEach, expect, test } from "bun:test";
+
 import type { MockExtensionAdapters } from "@fairfox/polly/test";
 import { createMockAdapters } from "@fairfox/polly/test";
+
 import { LogStore } from "@/background/log-store";
 import { isRecord } from "@/shared/lib/guards";
 import { MessageBus } from "@/shared/lib/message-bus";

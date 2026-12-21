@@ -1,6 +1,7 @@
 // Verified state-mutating functions wrapping existing task logic
 // Demonstrates requires/ensures, parameter tracing, and role constraints
 import { ensures, requires } from "@fairfox/polly/verify";
+
 import type { Priority } from "../../shared/types";
 import {
   canCompleteTask,

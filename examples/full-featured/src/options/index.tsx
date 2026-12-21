@@ -7,6 +7,7 @@
 import { $sharedState } from "@fairfox/polly/state";
 import { Surface } from "@fairfox/polly/ui";
 import { render } from "preact";
+
 import type { Settings } from "../shared/types/messages";
 
 const settings = $sharedState<Settings>("full-featured-settings", {
@@ -32,10 +33,7 @@ function Options() {
             onChange={(e) => {
               settings.value = {
                 ...settings.value,
-                theme: (e.target as HTMLSelectElement).value as
-                  | "light"
-                  | "dark"
-                  | "auto",
+                theme: (e.target as HTMLSelectElement).value as "light" | "dark" | "auto",
               };
             }}
             style={{ marginLeft: "8px", padding: "4px" }}
@@ -48,9 +46,7 @@ function Options() {
       </section>
 
       <section style={{ marginBottom: "24px" }}>
-        <h2 style={{ fontSize: "18px", marginBottom: "12px" }}>
-          Sync & Storage
-        </h2>
+        <h2 style={{ fontSize: "18px", marginBottom: "12px" }}>Sync & Storage</h2>
         <label style={{ display: "block", marginBottom: "8px" }}>
           <input
             type="checkbox"
@@ -81,9 +77,7 @@ function Options() {
       </section>
 
       <section style={{ marginBottom: "24px" }}>
-        <h2 style={{ fontSize: "18px", marginBottom: "12px" }}>
-          Notifications
-        </h2>
+        <h2 style={{ fontSize: "18px", marginBottom: "12px" }}>Notifications</h2>
         <label style={{ display: "block", marginBottom: "8px" }}>
           <input
             type="checkbox"
@@ -100,9 +94,7 @@ function Options() {
       </section>
 
       <section style={{ marginBottom: "24px" }}>
-        <h2 style={{ fontSize: "18px", marginBottom: "12px" }}>
-          API Configuration
-        </h2>
+        <h2 style={{ fontSize: "18px", marginBottom: "12px" }}>API Configuration</h2>
         <label style={{ display: "block", marginBottom: "8px" }}>
           API Endpoint:
           <input
@@ -149,8 +141,8 @@ function Options() {
         padding="var(--polly-space-md)"
       >
         <span style={{ fontSize: "var(--polly-text-xs)" }}>
-          <strong>Note:</strong> Settings are automatically saved and synced
-          across all extension contexts.
+          <strong>Note:</strong> Settings are automatically saved and synced across all extension
+          contexts.
         </span>
       </Surface>
     </div>

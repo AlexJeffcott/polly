@@ -48,6 +48,7 @@ export const capability = "cli.tool-deps-cold-install" as const;
 
 import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
+
 import { POLLY_PKG_DIR, withTempDir } from "../tools/test/src/e2e-cli";
 import { assert, selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";
 import {

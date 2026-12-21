@@ -1,6 +1,7 @@
 // State primitives with optional sync and persistence
 
 import { effect, type Signal, signal } from "@preact/signals";
+
 import { deepEqual } from "./deep-equal";
 import { readNumber } from "./guards";
 import type { MessageBus } from "./message-bus";

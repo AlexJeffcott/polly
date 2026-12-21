@@ -2,8 +2,10 @@
 
 import { signal } from "@preact/signals";
 import { render } from "preact";
+
 import { getMessageBus } from "@/shared/lib/message-bus";
 import { settings } from "@/shared/state/app-state";
+
 import { Layout } from "../polly-ui/Layout.tsx";
 
 const bus = getMessageBus("devtools");

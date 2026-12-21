@@ -9,21 +9,9 @@ type Props = {
   justifyItems?: "start" | "end" | "center" | "stretch";
   alignItems?: "start" | "end" | "center" | "stretch";
   justifyContent?:
-    | "start"
-    | "end"
-    | "center"
-    | "stretch"
-    | "space-between"
-    | "space-around"
-    | "space-evenly";
+    "start" | "end" | "center" | "stretch" | "space-between" | "space-around" | "space-evenly";
   alignContent?:
-    | "start"
-    | "end"
-    | "center"
-    | "stretch"
-    | "space-between"
-    | "space-around"
-    | "space-evenly";
+    "start" | "end" | "center" | "stretch" | "space-between" | "space-around" | "space-evenly";
   autoFlow?: "row" | "column" | "dense" | "row dense" | "column dense";
   autoRows?: string;
   autoColumns?: string;

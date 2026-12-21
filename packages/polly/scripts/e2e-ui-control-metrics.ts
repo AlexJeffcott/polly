@@ -23,6 +23,7 @@
 export const capability = "ui.control-metrics" as const;
 
 import puppeteer, { type Browser, type Page } from "puppeteer";
+
 import { serveGallery } from "../tools/gallery/src/server.ts";
 import { assert, selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";
 

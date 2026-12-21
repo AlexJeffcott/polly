@@ -9,6 +9,7 @@
  * the mutants in the never-called body are NoCoverage.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+
 import { runEngine } from "../engine/index.ts";
 import type { EngineResult } from "../engine/types.ts";
 import { loadMutationReport } from "../ingest.ts";

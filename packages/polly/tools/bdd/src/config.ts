@@ -7,7 +7,9 @@
  * A positional path narrows the feature glob to a single file or directory.
  */
 import { resolve } from "node:path";
+
 import { Glob } from "bun";
+
 import type { BddArgs } from "./args.ts";
 
 export interface BddConfig {

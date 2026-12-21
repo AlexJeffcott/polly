@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { parseBunAudit, parseCachedResult, parseOsvOutput } from "../../scripts/check-deps-audit";
 
 const entry = {

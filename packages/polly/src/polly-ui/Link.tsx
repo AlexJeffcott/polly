@@ -10,7 +10,9 @@
  */
 
 import type { ComponentChildren, JSX } from "preact";
+
 import { collectPassthrough, type PassthroughAttrs } from "./internal/passthrough.ts";
+
 import classes from "./Link.module.css";
 
 export type LinkProps = PassthroughAttrs & {

@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { readTheme } from "@/shared/state/app-state";
 
 describe("readTheme", () => {

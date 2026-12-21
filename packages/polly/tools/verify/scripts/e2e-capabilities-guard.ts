@@ -18,6 +18,7 @@
 import { copyFileSync, existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+
 import { analyzeCodebase } from "../../analysis/src";
 import { generateTLA } from "../src/codegen/tla";
 import { DockerRunner } from "../src/runner/docker";

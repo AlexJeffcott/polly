@@ -55,6 +55,7 @@
 // https://github.com/anthropics/polly/issues
 
 import { basename } from "node:path";
+
 import type {
   ArrayLiteralExpression,
   ArrowFunction,
@@ -115,6 +116,7 @@ import {
   isVariableDeclaration,
   isVariableDeclarationList,
 } from "typescript-7/ast/is";
+
 import {
   type AnalysisProgram,
   type AnalysisSource,

@@ -2,10 +2,7 @@
 //
 // Provides programmatic access to project initialization
 
-export type {
-  ProjectType,
-  TemplateOptions,
-} from "./template-utils.ts";
+export type { ProjectType, TemplateOptions } from "./template-utils.ts";
 
 export {
   getAvailableTypes,

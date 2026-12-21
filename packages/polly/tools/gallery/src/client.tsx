@@ -9,10 +9,11 @@
  */
 
 import { render } from "preact";
+
 import { installEventDelegation } from "../../../src/actions";
 import { GALLERY_ACTIONS } from "./actions.ts";
 import { GalleryApp } from "./gallery-app.tsx";
-import { type GalleryStores, galleryForm } from "./stores.ts";
+import { galleryForm, type GalleryStores } from "./stores.ts";
 import "../../../src/polly-ui/theme.css";
 import "../../../src/polly-ui/styles.css";
 import "./gallery.css";

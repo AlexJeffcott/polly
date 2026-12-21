@@ -16,6 +16,7 @@
  */
 
 import { describe, expect, test } from "bun:test";
+
 import { caughtAs } from "./helpers/caught";
 
 describe("client-only exclusion prototype", () => {

@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+
 import {
   cachedOpen,
   IDB_OPEN_TIMEOUT_MS,
@@ -6,8 +7,8 @@ import {
   type IDBOpenFn,
   indexedDBOpen,
   iterateCursor,
-  type OpenIDBOptions,
   openIDB,
+  type OpenIDBOptions,
   runTx,
 } from "../../src/shared/lib/idb-helpers";
 import { clearGlobals, setGlobal } from "./helpers/globals";

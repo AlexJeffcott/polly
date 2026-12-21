@@ -1,6 +1,7 @@
 // Message handlers with verification primitives
 import type { MessageBus } from "@fairfox/polly/message-bus";
 import { ensures, hasLength, requires, stateConstraint } from "@fairfox/polly/verify";
+
 import type { TodoMessages } from "../shared/messages";
 import type { Todo } from "../shared/types";
 import { filter, generateId, maxTodos, theme, todos, user } from "./state";

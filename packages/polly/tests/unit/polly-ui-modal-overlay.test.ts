@@ -18,6 +18,7 @@
 
 import "./helpers/css-module-keys.ts";
 import { afterAll, afterEach, beforeAll, describe, expect, test } from "bun:test";
+
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 
 beforeAll(() => {
@@ -32,9 +33,8 @@ const { h, render } = await import("preact");
 const { act } = await import("preact/test-utils");
 const { Modal } = await import("../../src/polly-ui/Modal.tsx");
 const { OverlayRoot } = await import("../../src/polly-ui/OverlayRoot.tsx");
-const { closeTopOverlay, overlayStack, resetOverlayStack } = await import(
-  "../../src/actions/overlay.ts"
-);
+const { closeTopOverlay, overlayStack, resetOverlayStack } =
+  await import("../../src/actions/overlay.ts");
 
 const hosts: HTMLElement[] = [];
 

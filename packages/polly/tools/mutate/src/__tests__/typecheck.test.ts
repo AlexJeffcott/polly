@@ -5,6 +5,7 @@
  * be charged to its mutants), and a target no tsconfig includes.
  */
 import { afterAll, describe, expect, test } from "bun:test";
+
 import { generateMutants } from "../engine/generate.ts";
 import { runEngine } from "../engine/index.ts";
 import { tsconfigCandidates, typecheckMutants } from "../engine/typecheck.ts";

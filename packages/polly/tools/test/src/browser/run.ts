@@ -33,9 +33,11 @@
  */
 
 import { resolve } from "node:path";
+
 import { type BunPlugin, Glob } from "bun";
 import { Elysia } from "elysia";
 import puppeteer, { type Browser, type CDPSession, type Page } from "puppeteer";
+
 import { signalingServer } from "../../../../src/elysia/signaling-server-plugin";
 import { resolveListenPort } from "../e2e-shared/ephemeral-port";
 import {

@@ -14,7 +14,9 @@
  */
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+
 import { createMockAdapters } from "@fairfox/polly/test";
+
 import { createContext, runInContext } from "@/shared/lib/context-helpers";
 import { MessageBus } from "@/shared/lib/message-bus";
 import type { Context } from "@/shared/types/messages";

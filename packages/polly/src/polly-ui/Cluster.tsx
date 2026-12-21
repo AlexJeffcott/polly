@@ -15,8 +15,10 @@
  */
 
 import { type AriaRole, type ComponentChildren, createElement, type JSX } from "preact";
-import classes from "./Cluster.module.css";
+
 import { collectPassthrough, type PassthroughAttrs } from "./internal/passthrough.ts";
+
+import classes from "./Cluster.module.css";
 
 export type ClusterProps = PassthroughAttrs & {
   children: ComponentChildren;

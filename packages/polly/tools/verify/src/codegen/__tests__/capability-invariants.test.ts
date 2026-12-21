@@ -4,6 +4,7 @@
 // run reports the counterexample lives in scripts/e2e-capabilities-guard.ts.
 
 import { describe, expect, test } from "bun:test";
+
 import type { CodebaseAnalysis, VerificationConfig } from "../../types";
 import {
   capabilityFitsSubsystem,

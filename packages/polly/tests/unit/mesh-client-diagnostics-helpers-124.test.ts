@@ -12,7 +12,9 @@
  * Hand-built stubs only.
  */
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+
 import type { Repo } from "@automerge/automerge-repo/slim";
+
 import { __test__ } from "@/shared/lib/mesh-client";
 import type { MeshStateLazyWrapperRecord } from "@/shared/lib/mesh-state";
 

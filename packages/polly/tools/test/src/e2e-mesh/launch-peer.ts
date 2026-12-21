@@ -15,7 +15,9 @@
 import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
+
 import puppeteer, { type Browser, type Page } from "puppeteer";
+
 import type {
   MeshDiagnostic,
   MeshDiagnosticEvent,

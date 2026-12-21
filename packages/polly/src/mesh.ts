@@ -29,10 +29,7 @@ export type {
   BlobTransferOptions,
 } from "./shared/lib/blob-store";
 export { createBlobStore } from "./shared/lib/blob-store-impl";
-export type {
-  EncryptedEnvelope,
-  SealedBytes,
-} from "./shared/lib/encryption";
+export type { EncryptedEnvelope, SealedBytes } from "./shared/lib/encryption";
 export {
   decrypt,
   decryptOrThrow,
@@ -61,14 +58,8 @@ export type {
 } from "./shared/lib/mesh-client";
 export { createMeshClient } from "./shared/lib/mesh-client";
 // Mesh network adapter (sign-then-encrypt envelopes over any base adapter)
-export type {
-  MeshKeyring,
-  MeshNetworkAdapterOptions,
-} from "./shared/lib/mesh-network-adapter";
-export {
-  DEFAULT_MESH_KEY_ID,
-  MeshNetworkAdapter,
-} from "./shared/lib/mesh-network-adapter";
+export type { MeshKeyring, MeshNetworkAdapterOptions } from "./shared/lib/mesh-network-adapter";
+export { DEFAULT_MESH_KEY_ID, MeshNetworkAdapter } from "./shared/lib/mesh-network-adapter";
 // Mesh signaling client
 export type {
   MeshSignalingClientOptions,
@@ -129,10 +120,7 @@ export type {
 } from "./shared/lib/mesh-webrtc-adapter";
 export { DEFAULT_ICE_SERVERS, MeshWebRTCAdapter } from "./shared/lib/mesh-webrtc-adapter";
 // Pairing and revocation (depend on signing/encryption)
-export type {
-  CreatePairingTokenOptions,
-  PairingToken,
-} from "./shared/lib/pairing";
+export type { CreatePairingTokenOptions, PairingToken } from "./shared/lib/pairing";
 export {
   applyPairingToken,
   createPairingToken,
@@ -147,10 +135,7 @@ export {
   parsePairingToken,
   serialisePairingToken,
 } from "./shared/lib/pairing";
-export type {
-  CreateRevocationOptions,
-  RevocationRecord,
-} from "./shared/lib/revocation";
+export type { CreateRevocationOptions, RevocationRecord } from "./shared/lib/revocation";
 export {
   applyRevocation,
   createRevocation,

@@ -8,6 +8,7 @@
  */
 
 import { join } from "node:path";
+
 import { html } from "@elysiajs/html";
 import { signalingServer } from "@fairfox/polly/elysia";
 import { Elysia } from "elysia";

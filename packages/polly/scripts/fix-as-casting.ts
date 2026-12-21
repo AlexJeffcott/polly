@@ -23,6 +23,7 @@
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
+
 import { Glob } from "bun";
 
 // Import the clean-check from the conformance script.

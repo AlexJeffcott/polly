@@ -1,5 +1,6 @@
 // Test to verify todo IDs are unique
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import { filter, generateId, todos, user } from "../src/background/state";
 
 beforeEach(() => {

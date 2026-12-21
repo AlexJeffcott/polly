@@ -16,6 +16,7 @@
 //     project with a detected handler relationship got an invalid workspace.
 
 import { describe, expect, test } from "bun:test";
+
 import type {
   ArchitectureAnalysis,
   ContextInfo,

@@ -202,12 +202,7 @@ export type ManifestInfo = {
  * Project type identifier
  */
 export type ProjectType =
-  | "chrome-extension"
-  | "pwa"
-  | "websocket-app"
-  | "electron"
-  | "monorepo"
-  | "generic";
+  "chrome-extension" | "pwa" | "websocket-app" | "electron" | "monorepo" | "generic";
 
 /**
  * Project configuration with context mappings

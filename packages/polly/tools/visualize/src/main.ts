@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import * as fs from "node:fs";
 import { constants as osConstants } from "node:os";
 import * as path from "node:path";
+
 import { readRecord, readString, readStringArray } from "../../../src/shared/lib/guards";
 import { analyzeArchitecture } from "../../analysis/src/extract/architecture";
 import { findWorkspacePackageDirs } from "../../analysis/src/extract/project-detector";

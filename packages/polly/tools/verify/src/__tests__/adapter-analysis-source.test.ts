@@ -3,6 +3,7 @@
 
 import { afterAll, describe, expect, test } from "bun:test";
 import path from "node:path";
+
 import { AnalysisSession } from "../../../analysis/src/program";
 import { detectAdapter } from "../adapters/detection";
 import { selectAdapter } from "../adapters/registry";

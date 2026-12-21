@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import type { CodebaseAnalysis } from "../../../../analysis/src/types";
 import { estimateStateSpace, estimateSubsystems } from "../../analysis/state-space-estimator";
 import { TLAGenerator } from "../../codegen/tla";

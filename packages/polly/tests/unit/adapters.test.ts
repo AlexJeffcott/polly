@@ -1,5 +1,7 @@
 import { expect, mock, test } from "bun:test";
+
 import { createMockChrome, createMockPort, createMockStorageArea } from "@fairfox/polly/test";
+
 import type { TabsAdapter } from "@/shared/adapters";
 
 /**

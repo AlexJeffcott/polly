@@ -19,6 +19,7 @@
 
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
+
 import type {
   CallExpression,
   Declaration,
@@ -59,11 +60,12 @@ import {
   type Program,
   type Project,
   type Snapshot,
-  SymbolFlags,
   type Symbol as TsSymbol,
+  SymbolFlags,
   type Type,
   TypeFormatFlags,
 } from "typescript-7/async";
+
 import { forEachDescendant, hasExportKeyword, importDeclarations } from "./ast";
 import { createSourceGlob } from "./glob";
 import { typeIs, typeLiteralValue } from "./type-flags";

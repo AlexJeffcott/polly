@@ -42,6 +42,7 @@
  */
 
 import { effect } from "@preact/signals";
+
 import { createBlobRef } from "../../src/shared/lib/blob-ref";
 import { createBlobStore } from "../../src/shared/lib/blob-store-impl";
 import { generateDocumentKey } from "../../src/shared/lib/encryption";

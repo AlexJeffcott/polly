@@ -12,6 +12,7 @@
  */
 
 import { readdirSync } from "node:fs";
+
 import { checkSpec } from "./check";
 
 function main(): number {

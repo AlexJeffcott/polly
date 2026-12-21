@@ -11,7 +11,9 @@
  */
 
 import { afterEach, describe, expect, test } from "bun:test";
+
 import { type Message, NetworkAdapter, type PeerId } from "@automerge/automerge-repo/slim";
+
 import { generateDocumentKey } from "../../src/shared/lib/encryption";
 import {
   clearMeshDiagnosticListeners,

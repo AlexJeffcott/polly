@@ -20,11 +20,12 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+
 import { PackedStateStore, StateCodec } from "./state-store";
 import { type Compiled, CompileError, compileSpec } from "./tla/compile";
 import { TlaSyntaxError } from "./tla/lexer";
 import { type Def, type Expr, parseModule } from "./tla/parser";
-import { ModelValue, mkSet, TlaEvalError, type Value } from "./tla/values";
+import { mkSet, ModelValue, TlaEvalError, type Value } from "./tla/values";
 
 const STANDARD_MODULES = new Set(["Integers", "Naturals", "Sequences", "FiniteSets", "TLC"]);
 

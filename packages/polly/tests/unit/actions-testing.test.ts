@@ -6,6 +6,7 @@
  */
 
 import { describe, expect, test } from "bun:test";
+
 import type { ActionRegistry } from "@/actions/registry";
 import {
   createMockElement,

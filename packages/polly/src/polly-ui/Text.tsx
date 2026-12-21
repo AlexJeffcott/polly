@@ -16,7 +16,9 @@
  */
 
 import { type ComponentChildren, createElement, type JSX } from "preact";
+
 import { collectPassthrough, type PassthroughAttrs } from "./internal/passthrough.ts";
+
 import classes from "./Text.module.css";
 
 export type TextTone = "default" | "muted" | "danger" | "warning" | "success";

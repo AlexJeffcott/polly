@@ -2,6 +2,7 @@
 // 80 tests for ternary, nullish coalescing, optional chaining, and nesting
 
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import { TLAGenerator } from "../../codegen/tla";
 import type { CodebaseAnalysis, VerificationConfig } from "../../types";
 

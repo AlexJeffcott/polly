@@ -51,6 +51,7 @@ import {
   type PeerId,
   type PeerMetadata,
 } from "@automerge/automerge-repo/slim";
+
 import { isBlobMessageType } from "./blob-transfer";
 import { toPeerId } from "./branded";
 import { isRecord } from "./guards";

@@ -16,7 +16,9 @@
  */
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+
 import type { PeerId } from "@automerge/automerge-repo";
+
 import { computeBlobHash } from "@/shared/lib/blob-ref";
 import { createBlobStore } from "@/shared/lib/blob-store-impl";
 import type {
@@ -27,6 +29,7 @@ import type {
 import { parseBlobMessage } from "@/shared/lib/blob-transfer";
 import { toPeerId } from "@/shared/lib/branded";
 import { encrypt, generateDocumentKey } from "@/shared/lib/encryption";
+
 import { setGlobal } from "./helpers/globals";
 
 // Captured-timer shim

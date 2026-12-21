@@ -17,8 +17,11 @@
  */
 
 import { afterEach, describe, expect, test } from "bun:test";
+
 import { type Message, NetworkAdapter, type PeerId, Repo } from "@automerge/automerge-repo";
+
 import { __test__ } from "@/shared/lib/mesh-client";
+
 import { toPeerId } from "../../src/shared/lib/branded";
 import { adapterPeer, adapterSlot } from "./helpers/adapter-peer";
 

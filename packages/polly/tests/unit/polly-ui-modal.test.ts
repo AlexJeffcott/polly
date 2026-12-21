@@ -11,6 +11,7 @@
 
 import "./helpers/css-module-keys.ts";
 import { afterAll, afterEach, beforeAll, describe, expect, test } from "bun:test";
+
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 
 beforeAll(() => {

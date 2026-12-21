@@ -43,6 +43,7 @@
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+
 import { logger } from "./logger";
 
 const defaultWrite = (msg: string): void => logger.error(msg);

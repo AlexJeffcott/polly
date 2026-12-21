@@ -5,6 +5,7 @@
 // leave them alone.
 
 import { describe, expect, test } from "bun:test";
+
 import { validateExpressions } from "../../analysis/expression-validator";
 import type { MessageHandler } from "../../core/model";
 

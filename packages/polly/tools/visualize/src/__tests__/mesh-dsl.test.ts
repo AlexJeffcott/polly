@@ -9,6 +9,7 @@
 
 import { describe, expect, test } from "bun:test";
 import path from "node:path";
+
 import { ArchitectureAnalyzer } from "../../../analysis/src/extract/architecture";
 import type { ArchitectureAnalysis } from "../../../analysis/src/types/architecture";
 import { generateStructurizrDSL } from "../codegen/structurizr";

@@ -5,7 +5,9 @@
  */
 
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import { createMockAdapters, type MockExtensionAdapters, waitFor } from "@fairfox/polly/test";
+
 import { filter, generateId, todos, user } from "../src/background/state";
 
 describe("Todo Handler Logic with Mock Adapters", () => {

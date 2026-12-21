@@ -7,6 +7,7 @@
  * silence the issue was filed about.
  */
 import { describe, expect, test } from "bun:test";
+
 import { BUDGET_WARN_FRACTION, budgetUse, formatBudgetUse } from "../budget";
 
 describe("budgetUse", () => {

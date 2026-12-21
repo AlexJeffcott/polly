@@ -16,6 +16,7 @@
 import { createBackground } from "@fairfox/polly/background";
 import type { ExtensionMessage } from "@fairfox/polly/types";
 import { ensures, requires } from "@fairfox/polly/verify";
+
 import {
   aAdapterKnowsB,
   aKeyringHasB,

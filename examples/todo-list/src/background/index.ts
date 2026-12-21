@@ -1,5 +1,6 @@
 // Background script entry point
 import { createBackground } from "@fairfox/polly/background";
+
 import type { TodoMessages } from "../shared/messages";
 import { registerTodoHandlers } from "./handlers";
 

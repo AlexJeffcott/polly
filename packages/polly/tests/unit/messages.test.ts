@@ -1,5 +1,7 @@
 import { expect, test } from "bun:test";
+
 import { createMockRoutedMessage, expectType } from "@fairfox/polly/test";
+
 import { ALL_CONTEXTS, type ExtensionMessage, type MessageResponse } from "@/shared/types/messages";
 
 test("ExtensionMessage - DOM_QUERY type safety", () => {

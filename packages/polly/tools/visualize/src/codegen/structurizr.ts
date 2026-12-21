@@ -17,8 +17,8 @@ import type {
   DeploymentNode,
   DynamicDiagram,
   ElementStyle,
-  StructurizrDSLOptions as EnhancedDSLOptions,
   RelationshipStyle,
+  StructurizrDSLOptions as EnhancedDSLOptions,
 } from "../types/structurizr";
 import {
   DEFAULT_ELEMENT_STYLES,

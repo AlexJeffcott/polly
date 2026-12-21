@@ -24,6 +24,7 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+
 import { fail, selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";
 import { meshSeedCfg, SEED_CONVERGENCE_INVARIANT } from "../tools/verify/src/runner/mesh-seed";
 

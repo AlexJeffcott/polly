@@ -15,7 +15,9 @@
  */
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+
 import { type Message, NetworkAdapter, type PeerId, Repo } from "@automerge/automerge-repo";
+
 import { generateDocumentKey } from "@/shared/lib/encryption";
 import {
   DEFAULT_MESH_KEY_ID,
@@ -34,6 +36,7 @@ import {
   serialiseRevocationPayload,
 } from "@/shared/lib/revocation";
 import { encodeSignedEnvelope, generateSigningKeyPair, signEnvelope } from "@/shared/lib/signing";
+
 import { toPeerId } from "../../src/shared/lib/branded";
 import { caughtAs } from "./helpers/caught";
 

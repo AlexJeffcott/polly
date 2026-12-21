@@ -626,9 +626,8 @@ export class MessageBus<TMessage extends BaseMessage = ExtensionMessage> {
       // Check runtime constraints before handler execution
       if (this.stateAccessor) {
         try {
-          const { checkPreconditions, isRuntimeConstraintsEnabled } = await import(
-            "./constraints.js"
-          );
+          const { checkPreconditions, isRuntimeConstraintsEnabled } =
+            await import("./constraints.js");
           if (isRuntimeConstraintsEnabled()) {
             const currentState = this.stateAccessor();
             checkPreconditions(message.payload.type, currentState);
@@ -662,9 +661,8 @@ export class MessageBus<TMessage extends BaseMessage = ExtensionMessage> {
       // Check postconditions after handler execution (optional)
       if (this.stateAccessor) {
         try {
-          const { checkPostconditions, isRuntimeConstraintsEnabled } = await import(
-            "./constraints.js"
-          );
+          const { checkPostconditions, isRuntimeConstraintsEnabled } =
+            await import("./constraints.js");
           if (isRuntimeConstraintsEnabled()) {
             const currentState = this.stateAccessor();
             checkPostconditions(message.payload.type, currentState);

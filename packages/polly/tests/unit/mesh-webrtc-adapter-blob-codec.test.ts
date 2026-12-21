@@ -11,12 +11,15 @@
  */
 
 import { describe, expect, test } from "bun:test";
+
 import type { Message } from "@automerge/automerge-repo/slim";
+
 import {
   type MeshSignalingTransport,
   MeshWebRTCAdapter,
   meshWebRTCAdapterInternals,
 } from "@/shared/lib/mesh-webrtc-adapter";
+
 import { toDocumentId, toPeerId } from "../../src/shared/lib/branded";
 
 function createSignalingStub(): MeshSignalingTransport {

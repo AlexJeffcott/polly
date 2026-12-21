@@ -25,6 +25,7 @@
  */
 import type { Database } from "bun:sqlite";
 import { createHash } from "node:crypto";
+
 import { isRecord } from "../../../src/shared/lib/guards";
 import { buildDb, loadMutationReport, queryAll } from "./ingest.ts";
 

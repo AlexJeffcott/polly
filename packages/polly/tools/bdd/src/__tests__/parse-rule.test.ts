@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { parseFeatureText } from "../parse.ts";
 
 const feature = `Feature: Rules

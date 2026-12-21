@@ -30,6 +30,7 @@
 import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+
 import { extractWitnesses } from "../tools/bdd/src/witness.ts";
 import {
   selfRun,

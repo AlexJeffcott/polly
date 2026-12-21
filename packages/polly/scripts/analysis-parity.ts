@@ -65,6 +65,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
+
 import { analyzeArchitecture } from "../tools/analysis/src/extract/architecture";
 import { HandlerExtractor } from "../tools/analysis/src/extract/handlers";
 import { detectProjectConfig } from "../tools/analysis/src/extract/project-detector";

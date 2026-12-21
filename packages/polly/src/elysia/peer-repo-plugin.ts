@@ -29,9 +29,10 @@
  */
 
 import { Elysia } from "elysia";
+
 import {
-  type CreatePeerRepoServerOptions,
   createPeerRepoServer,
+  type CreatePeerRepoServerOptions,
   type PeerRepoServer,
 } from "../shared/lib/peer-repo-server";
 

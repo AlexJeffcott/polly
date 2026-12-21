@@ -11,7 +11,9 @@
  */
 
 import type { JSX } from "preact";
+
 import { Layout } from "./Layout.tsx";
+
 import classes from "./Tabs.module.css";
 
 export type Tab = { id: string; label: string; disabled?: boolean };

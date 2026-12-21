@@ -1,6 +1,7 @@
 // Content script entry point
 
 import { getMessageBus } from "@/shared/lib/message-bus";
+
 import { inlineStyleOf } from "./inline-style";
 import { injectPageScript } from "./page-bridge";
 

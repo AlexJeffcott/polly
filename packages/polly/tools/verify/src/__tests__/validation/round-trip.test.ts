@@ -2,6 +2,7 @@
 // 40 tests for RoundTripValidator class
 
 import { describe, expect, test } from "bun:test";
+
 import { RoundTripValidator } from "../../codegen/round-trip";
 import type { CodebaseAnalysis, VerificationConfig } from "../../types";
 

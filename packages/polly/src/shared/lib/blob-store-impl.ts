@@ -28,6 +28,7 @@
  */
 
 import type { PeerId } from "@automerge/automerge-repo/slim";
+
 import { MemoryBlobCache } from "./blob-cache";
 import { computeBlobHash } from "./blob-ref";
 import type { BlobCache, BlobProgressCallback, BlobStore, BlobStoreOptions } from "./blob-store";

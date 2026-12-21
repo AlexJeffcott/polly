@@ -10,6 +10,7 @@
 import { createBackground, MessageRouter } from "@fairfox/polly/background";
 import { type BusLike, defineStep, defineWorld, driveBus, type World } from "@fairfox/polly/bdd";
 import { createMockAdapters } from "@fairfox/polly/test";
+
 import { registerTodoHandlers } from "../src/background/handlers";
 import { filter, maxTodos, theme, todos, user } from "../src/background/state";
 import type { TodoMessages } from "../src/shared/messages";

@@ -2,7 +2,9 @@ import { beforeEach, expect, test } from "bun:test";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
 import { PNG } from "pngjs";
+
 import { compareImages } from "../../../tools/test/src/visual/compare";
 
 let root: string;

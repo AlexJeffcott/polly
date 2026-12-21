@@ -5,6 +5,7 @@
  */
 import { afterAll, describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+
 import { runEngine } from "../engine/index.ts";
 import type { EngineConfig, EngineResult } from "../engine/types.ts";
 import { createFixtureProject } from "./fixture-project.ts";

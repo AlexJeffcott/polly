@@ -3,7 +3,9 @@
  */
 import { availableParallelism } from "node:os";
 import { dirname, join, resolve } from "node:path";
+
 import { Glob } from "bun";
+
 import type { MutateArgs } from "./args.ts";
 import type { MutateConfig } from "./config.ts";
 import { isContractsMode, MUTATION_CONFIG_FILE, type MutationConfig } from "./define.ts";

@@ -14,11 +14,13 @@
  */
 
 import { describe, expect, test } from "bun:test";
+
 import {
   type MeshSignalingTransport,
   MeshWebRTCAdapter,
   meshWebRTCAdapterInternals,
 } from "@/shared/lib/mesh-webrtc-adapter";
+
 import { instanceOf } from "./helpers/instance";
 
 function createSignalingStub(): MeshSignalingTransport {

@@ -22,6 +22,7 @@
  */
 
 import { plugin } from "bun";
+
 import { setGlobal } from "./globals";
 
 const FLAG = "__pollyCssModuleKeyShim__";

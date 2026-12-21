@@ -10,6 +10,7 @@
  */
 
 import type { JSX, TargetedEvent } from "preact";
+
 import classes from "./FileInput.module.css";
 
 export type FileInputProps = {

@@ -29,6 +29,7 @@
 
 import { rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+
 import puppeteer, { type Browser, type Page } from "puppeteer";
 
 // Hooks the generated entry below installs on the page.

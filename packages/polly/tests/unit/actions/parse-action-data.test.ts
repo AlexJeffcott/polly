@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+
 import { createMockElement, parseActionData } from "@fairfox/polly/actions";
 
 test("camelCases data-action-* attribute names", () => {

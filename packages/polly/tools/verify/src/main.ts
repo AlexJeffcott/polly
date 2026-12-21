@@ -2,7 +2,8 @@
 
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { type ValidationResult, validateExpressions } from "./analysis/expression-validator";
+
+import { validateExpressions, type ValidationResult } from "./analysis/expression-validator";
 import { computeMeshOrPeerSignalFindings } from "./analysis/mesh-signal-warnings";
 import {
   estimateStateSpace,

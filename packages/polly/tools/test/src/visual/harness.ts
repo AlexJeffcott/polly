@@ -11,7 +11,9 @@
 
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+
 import type { Page } from "puppeteer";
+
 import { compareImages, type VisualCompareOptions, type VisualCompareResult } from "./compare.ts";
 
 export type VisualMatchOptions = VisualCompareOptions & {

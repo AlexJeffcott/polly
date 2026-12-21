@@ -46,6 +46,7 @@ import {
   type PeerId,
   type PeerMetadata,
 } from "@automerge/automerge-repo/slim";
+
 import { toPeerId } from "./branded";
 import {
   decodeEncryptedEnvelope,
@@ -58,8 +59,8 @@ import {
   decodeSignedEnvelope,
   encodeSignedEnvelope,
   openEnvelope as openSignedEnvelope,
-  type SigningKeyPair,
   signEnvelope,
+  type SigningKeyPair,
 } from "./signing";
 import { messageFromWireHeader } from "./wire-message";
 
@@ -199,8 +200,7 @@ export class MeshNetworkAdapter extends NetworkAdapter {
   readonly keyringSource: () => MeshKeyring;
   readonly encryptionEnabled: boolean;
   readonly onControlMessage:
-    | ((tag: number, body: Uint8Array, senderId: string) => void)
-    | undefined;
+    ((tag: number, body: Uint8Array, senderId: string) => void) | undefined;
 
   /** Read-only view of the current keyring. Each access calls
    * {@link MeshNetworkAdapterOptions.keyringSource}, so the value

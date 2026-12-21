@@ -9,6 +9,7 @@
  */
 
 import type { JSX } from "preact";
+
 import classes from "./Skeleton.module.css";
 
 export type SkeletonVariant = "text" | "rect" | "circle";

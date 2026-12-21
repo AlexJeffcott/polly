@@ -3,10 +3,10 @@
 import { spawn, spawnSync } from "node:child_process";
 import * as fs from "node:fs";
 import * as path from "node:path";
+
 import { verifyAssetCandidates } from "../package-root";
 import { CONTAINER_NAME_PREFIX, mintContainerName } from "./container-name";
 import { DEFAULT_TLC_MEMORY, javaToolOptions, parseMemoryBytes } from "./memory";
-
 import type { TLCWorkers } from "./tlc-workers";
 
 export type { TLCWorkers } from "./tlc-workers";

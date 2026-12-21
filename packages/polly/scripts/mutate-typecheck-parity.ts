@@ -10,6 +10,7 @@
  * Prints mutant count, checked count, invalid count and wall time.
  */
 import { dirname, resolve } from "node:path";
+
 import { generateMutants } from "../tools/mutate/src/engine/generate.ts";
 import { typecheckMutants } from "../tools/mutate/src/engine/typecheck.ts";
 

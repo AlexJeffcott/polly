@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+
 import { pollyUiComponents, pollyUiTokens } from "../../src/polly-ui/registry";
 
 const INDEX_PATH = join(import.meta.dir, "../../src/polly-ui/index.ts");

@@ -1,5 +1,6 @@
 // Integration test simulating popup → background flow
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import { filter, todos, user } from "../src/background/state";
 
 // Reset state before each test

@@ -76,10 +76,7 @@ export type Migrations = Record<number, Migration>;
  */
 export class SchemaVersionError extends Error {
   readonly code:
-    | "doc-ahead-of-app"
-    | "missing-migration"
-    | "op-older-than-doc"
-    | "op-newer-than-doc";
+    "doc-ahead-of-app" | "missing-migration" | "op-older-than-doc" | "op-newer-than-doc";
   readonly docVersion?: number;
   readonly targetVersion?: number;
   readonly opVersion?: number;

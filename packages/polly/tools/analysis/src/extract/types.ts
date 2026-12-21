@@ -2,6 +2,7 @@
 
 import type { Node, SourceFile } from "typescript-7/ast";
 import type { Type } from "typescript-7/async";
+
 import {
   type AnalysisProgram,
   type AnalysisSession,

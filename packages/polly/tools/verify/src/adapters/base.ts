@@ -5,6 +5,7 @@
 // specific messaging paradigm.
 
 import type { Node } from "typescript-7/ast";
+
 import type {
   CoreVerificationModel,
   MessageHandler,
@@ -122,9 +123,9 @@ export interface RoutingAdapter<TConfig extends AdapterConfig = AdapterConfig> {
  * Base class providing common extraction logic that adapters can extend.
  * This reduces boilerplate in adapter implementations.
  */
-export abstract class BaseRoutingAdapter<TConfig extends AdapterConfig = AdapterConfig>
-  implements RoutingAdapter<TConfig>
-{
+export abstract class BaseRoutingAdapter<
+  TConfig extends AdapterConfig = AdapterConfig,
+> implements RoutingAdapter<TConfig> {
   abstract readonly name: string;
   abstract readonly config: TConfig;
 

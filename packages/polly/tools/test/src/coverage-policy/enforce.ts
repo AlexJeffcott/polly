@@ -14,7 +14,9 @@
 
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
+
 import { Glob } from "bun";
+
 import type { CoverageConfig } from "./types";
 
 export interface CoverageRow {

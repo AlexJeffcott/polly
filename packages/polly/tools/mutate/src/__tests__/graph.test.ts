@@ -1,4 +1,5 @@
 import { afterAll, describe, expect, test } from "bun:test";
+
 import { buildImportGraph, coveringTests, findTestFiles } from "../engine/graph.ts";
 import { createFixtureProject } from "./fixture-project.ts";
 

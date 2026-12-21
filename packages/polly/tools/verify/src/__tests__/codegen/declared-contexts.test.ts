@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import type { CodebaseAnalysis } from "../../../../analysis/src/types";
 import { estimateStateSpace } from "../../analysis/state-space-estimator";
 import { DEFAULT_CONTEXTS } from "../../codegen/model-constants";

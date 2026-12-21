@@ -6,6 +6,7 @@
 // becomes a quoted TLA+ string literal and the action name is sanitized.
 
 import { describe, expect, test } from "bun:test";
+
 import type { CodebaseAnalysis } from "../../../../analysis/src/types";
 import { RoundTripValidator } from "../../codegen/round-trip";
 import { generateSubsystemTLA, TLAGenerator } from "../../codegen/tla";

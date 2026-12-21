@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test";
+
 import { signal } from "@preact/signals";
+
 import { $resource } from "@/shared/lib/resource";
 
 describe("$resource", () => {

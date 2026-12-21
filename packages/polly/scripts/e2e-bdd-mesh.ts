@@ -14,6 +14,7 @@
  * needs:["browser"]). Also runnable standalone (`bun scripts/e2e-bdd-mesh.ts`).
  */
 import { resolve } from "node:path";
+
 import { runFeatures } from "../tools/bdd/src/run.ts";
 import {
   selfRun,

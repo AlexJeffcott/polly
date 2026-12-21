@@ -2,6 +2,7 @@
 // CLI for project initialization
 
 import { existsSync } from "node:fs";
+
 import {
   getAvailableTypes,
   getTemplateDir,

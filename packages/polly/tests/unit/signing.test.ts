@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import {
   decodeSignedEnvelope,
   encodeSignedEnvelope,
@@ -6,10 +7,10 @@ import {
   openEnvelope,
   PUBLIC_KEY_BYTES,
   SECRET_KEY_BYTES,
-  SIGNATURE_BYTES,
-  SigningError,
   sign,
+  SIGNATURE_BYTES,
   signEnvelope,
+  SigningError,
   signingKeyPairFromSecret,
   verify,
 } from "@/shared/lib/signing";

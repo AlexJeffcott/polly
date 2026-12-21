@@ -5,6 +5,7 @@
  * or only CompileError ones (the type filter runs on a real tsgo process).
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+
 import { generateMutants } from "../engine/generate.ts";
 import { runEngine } from "../engine/index.ts";
 import type { EngineResult } from "../engine/types.ts";

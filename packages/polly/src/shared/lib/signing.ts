@@ -68,10 +68,7 @@ export interface SignedEnvelope {
 /** Errors thrown by the signing subsystem. */
 export class SigningError extends Error {
   readonly code:
-    | "invalid-secret-key"
-    | "invalid-public-key"
-    | "invalid-signature-length"
-    | "envelope-malformed";
+    "invalid-secret-key" | "invalid-public-key" | "invalid-signature-length" | "envelope-malformed";
 
   constructor(message: string, code: SigningError["code"]) {
     super(message);

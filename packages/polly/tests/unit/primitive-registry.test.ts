@@ -1,9 +1,11 @@
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import {
   PrimitiveCollisionError,
   PrimitiveRegistry,
   primitiveRegistry,
 } from "@/shared/lib/primitive-registry";
+
 import { caughtAs } from "./helpers/caught";
 
 describe("PrimitiveRegistry", () => {

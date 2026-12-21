@@ -26,8 +26,10 @@
  */
 
 import type { ComponentChildren, JSX, VNode } from "preact";
-import classes from "./Button.module.css";
+
 import { Layout } from "./Layout.tsx";
+
+import classes from "./Button.module.css";
 
 export type ButtonTier = "primary" | "secondary" | "tertiary";
 export type ButtonColor = "default" | "info" | "success" | "warning" | "danger";

@@ -11,18 +11,21 @@
  * emitting events on it — entirely off the network.
  */
 import { afterEach, describe, expect, test } from "bun:test";
+
 import {
   NetworkAdapter,
   type PeerId,
   type StorageAdapterInterface,
 } from "@automerge/automerge-repo/slim";
+
 import {
-  type CreatePeerStateClientOptions,
   createPeerStateClient,
+  type CreatePeerStateClientOptions,
   type PeerRelayNetworkAdapter,
   type PeerStateClient,
 } from "@/shared/lib/peer-relay-adapter";
 import { generateSigningKeyPair } from "@/shared/lib/signing";
+
 import { peerId } from "./helpers/branded";
 
 const URL = "ws://localhost:9/polly/peer";

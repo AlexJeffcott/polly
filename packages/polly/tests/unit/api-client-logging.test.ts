@@ -3,8 +3,10 @@
  */
 
 import { beforeEach, expect, test } from "bun:test";
+
 import type { MockExtensionAdapters } from "@fairfox/polly/test";
 import { createMockAdapters } from "@fairfox/polly/test";
+
 import { ApiClient } from "@/background/api-client";
 import { MessageBus } from "@/shared/lib/message-bus";
 

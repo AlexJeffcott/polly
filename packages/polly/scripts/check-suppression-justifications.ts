@@ -25,6 +25,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+
 import { Glob } from "bun";
 
 const ROOT = process.cwd();

@@ -5,6 +5,7 @@
 // integrates with `forAllPeers` for genuine cross-peer claims.
 
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import { TLAGenerator } from "../../codegen/tla";
 import type { CodebaseAnalysis, VerificationConfig } from "../../types";
 

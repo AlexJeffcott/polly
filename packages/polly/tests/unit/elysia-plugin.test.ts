@@ -5,9 +5,11 @@
  * not for `.use(polly()).post("/todos")` is the exact defect pinned here.
  */
 import { afterAll, afterEach, beforeAll, describe, expect, test } from "bun:test";
+
 import type { Treaty } from "@elysiajs/eden";
 import { Elysia } from "elysia";
 import { WebSocket as WsClient } from "ws";
+
 import { polly } from "@/elysia/plugin";
 import type { PollyResponseMetadata } from "@/elysia/types";
 import { isRecord } from "@/shared/lib/guards";

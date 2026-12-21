@@ -45,6 +45,7 @@ import {
   type Repo,
 } from "@automerge/automerge-repo/slim";
 import nacl from "tweetnacl";
+
 import type { Access } from "./access";
 import {
   $crdtCounter,
@@ -380,10 +381,7 @@ async function withStorageTimeout<T>(
  * {@link buildHandleFactory}; the snapshot record names it
  * verbatim so the operator can grep the source from one read. */
 export type LazyWrapperExitReason =
-  | "returned-cached"
-  | "loaded-from-storage"
-  | "seeded-and-imported"
-  | "threw";
+  "returned-cached" | "loaded-from-storage" | "seeded-and-imported" | "threw";
 
 /** Polly#107 post-v0.59 instrumentation. One record per factory
  * invocation, ring-buffered on the module and surfaced through

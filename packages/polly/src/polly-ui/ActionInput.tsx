@@ -26,10 +26,12 @@
 
 import type { JSX, TargetedEvent, TargetedKeyboardEvent } from "preact";
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
-import classes from "./ActionInput.module.css";
+
 import { dispatchAction } from "./internal/dispatch-action.ts";
 import { inputTypeAttrs } from "./internal/input-base.ts";
 import { collectPassthrough, type PassthroughAttrs } from "./internal/passthrough.ts";
+
+import classes from "./ActionInput.module.css";
 
 export type ActionInputSaveOn = "blur" | "enter" | "cmd-enter" | "explicit" | "input";
 export type ActionInputVariant = "single" | "multi";

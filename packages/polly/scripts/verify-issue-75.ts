@@ -24,6 +24,7 @@
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
+
 import { TLAGenerator } from "../tools/verify/src/codegen/tla";
 import { DockerRunner, type TLCResult } from "../tools/verify/src/runner/docker";
 import type { CodebaseAnalysis, VerificationConfig } from "../tools/verify/src/types";

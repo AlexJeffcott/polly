@@ -1,6 +1,8 @@
 // Tests for API client
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import { createMockFetch } from "@fairfox/polly/test";
+
 import { APIClient } from "../src/api";
 
 describe("API Client", () => {

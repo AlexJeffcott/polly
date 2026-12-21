@@ -15,8 +15,8 @@
  * import graph, without needing an explicit init call.
  */
 
-import wasmPath from "@automerge/automerge/automerge.wasm";
 import { initializeWasm } from "@automerge/automerge-repo/slim";
+import wasmPath from "@automerge/automerge/automerge.wasm";
 
 // Bun's file loader returns a relative path; resolving it against the
 // current module's URL yields an absolute URL that fetches correctly

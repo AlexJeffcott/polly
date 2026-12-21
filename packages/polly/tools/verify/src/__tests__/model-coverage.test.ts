@@ -1,6 +1,7 @@
 // polly#160 (Ask #1): model-coverage report unit tests.
 
 import { describe, expect, test } from "bun:test";
+
 import {
   computeModelCoverage,
   type ModelCoverageReport,

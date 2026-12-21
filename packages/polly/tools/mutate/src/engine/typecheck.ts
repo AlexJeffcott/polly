@@ -30,7 +30,9 @@
  */
 import { existsSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
+
 import type { Diagnostic, Snapshot } from "typescript-7/async";
+
 import { installCommand } from "../../../tool-deps/src/index.ts";
 import { applyMutant } from "./generate.ts";
 import type { Mutant } from "./types.ts";

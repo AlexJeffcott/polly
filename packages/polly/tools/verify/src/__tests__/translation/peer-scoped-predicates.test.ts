@@ -4,6 +4,7 @@
 // the binder's signal references rebound to contextStates[<binder>].
 
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import { TLAGenerator } from "../../codegen/tla";
 import type { CodebaseAnalysis, VerificationConfig } from "../../types";
 

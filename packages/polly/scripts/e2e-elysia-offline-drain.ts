@@ -51,7 +51,9 @@
 export const capability = "elysia.offline-drain" as const;
 
 import { resolve } from "node:path";
+
 import puppeteer, { type Browser } from "puppeteer";
+
 import {
   assert,
   fail,

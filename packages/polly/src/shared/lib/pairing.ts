@@ -32,7 +32,7 @@
  * UX surface area that is not needed for the mesh transport to work.
  */
 
-import { KEY_BYTES as ENCRYPTION_KEY_BYTES, generateDocumentKey } from "./encryption";
+import { generateDocumentKey, KEY_BYTES as ENCRYPTION_KEY_BYTES } from "./encryption";
 import type { MeshKeyring } from "./mesh-network-adapter";
 import {
   generateSigningKeyPair,

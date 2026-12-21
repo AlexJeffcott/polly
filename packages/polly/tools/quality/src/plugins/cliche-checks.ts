@@ -15,6 +15,7 @@
 
 import { readdir } from "node:fs/promises";
 import { join, relative } from "node:path";
+
 import type { Check } from "../types";
 
 const SKIP_DIRS_DEFAULT = ["node_modules", ".git", "dist", ".bun", ".cache", "build", "coverage"];

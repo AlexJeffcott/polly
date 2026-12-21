@@ -21,6 +21,7 @@ export const capability = "cli.vendor-polly" as const;
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+
 import { POLLY_PKG_DIR, withTempDir } from "../tools/test/src/e2e-cli";
 import { assert, selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";
 import { describe, runAlarmed } from "./e2e-analysis-cold-install.ts";

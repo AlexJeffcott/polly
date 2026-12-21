@@ -6,6 +6,7 @@
  */
 import { Database } from "bun:sqlite";
 import { afterAll, describe, expect, test } from "bun:test";
+
 import { buildDb, queryAll, queryGet } from "../ingest.ts";
 import { report } from "../report.ts";
 

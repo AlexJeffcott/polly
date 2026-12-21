@@ -28,6 +28,7 @@ import {
   isStringLiteral,
   isTemplateExpression,
 } from "typescript-7/ast/is";
+
 import {
   type AnalysisProgram,
   forEachDescendant,
@@ -56,13 +57,7 @@ import type { AdapterConfig, RoutingAdapter } from "../base";
  * Extension contexts that can send/receive messages
  */
 export type ExtensionContext =
-  | "background"
-  | "content"
-  | "popup"
-  | "devtools"
-  | "options"
-  | "offscreen"
-  | "sidepanel";
+  "background" | "content" | "popup" | "devtools" | "options" | "offscreen" | "sidepanel";
 
 export interface WebExtensionAdapterConfig extends AdapterConfig {
   /** Which contexts to analyze (default: all) */

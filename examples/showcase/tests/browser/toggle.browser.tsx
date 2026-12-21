@@ -4,10 +4,10 @@
  * underlying signal value.
  */
 
-import { signal } from "@preact/signals";
-import { render } from "preact";
 import { describe, done, expect, flush, test } from "@fairfox/polly/test/browser";
 import { Checkbox, Toggle } from "@fairfox/polly/ui";
+import { signal } from "@preact/signals";
+import { render } from "preact";
 
 function mount(): HTMLElement {
   const host = document.createElement("div");
@@ -59,9 +59,7 @@ describe("Toggle", () => {
     render(<Toggle label="On" checked />, host);
     await flush();
     expect(
-      host
-        .querySelector<HTMLInputElement>("input[role='switch']")
-        ?.getAttribute("aria-checked"),
+      host.querySelector<HTMLInputElement>("input[role='switch']")?.getAttribute("aria-checked")
     ).toBe("true");
   });
 });

@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { DETAILS_PANEL_STYLE, withDetailsPanel } from "../runner/details-panel";
 
 const page = '<html><head><title>t</title></head><body><div id="diagram"></div></body></html>';

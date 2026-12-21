@@ -43,13 +43,7 @@ export { Select, type SelectOption, type SelectProps } from "./Select.tsx";
 export { Skeleton, type SkeletonProps, type SkeletonVariant } from "./Skeleton.tsx";
 export { Surface, type SurfaceProps, type SurfaceVariant } from "./Surface.tsx";
 export { type Tab, Tabs, type TabsProps } from "./Tabs.tsx";
-export {
-  Text,
-  type TextProps,
-  type TextSize,
-  type TextTone,
-  type TextWeight,
-} from "./Text.tsx";
+export { Text, type TextProps, type TextSize, type TextTone, type TextWeight } from "./Text.tsx";
 export { TextInput, type TextInputProps } from "./TextInput.tsx";
 export { Toast, type ToastViewportProps } from "./Toast.tsx";
 export { Toggle, type ToggleProps } from "./Toggle.tsx";

@@ -15,7 +15,9 @@
  */
 
 import { join } from "node:path";
+
 import { Glob } from "bun";
+
 import { checkNoAsCasting } from "../no-as-casting";
 import { checkNoFixedWaits } from "../no-fixed-waits";
 import { checkNoRequire } from "../no-require";

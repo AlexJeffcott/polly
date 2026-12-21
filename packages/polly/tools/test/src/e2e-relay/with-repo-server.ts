@@ -13,7 +13,9 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
 import { WebSocketServer } from "ws";
+
 import { createPeerRepoServer, type PeerRepoServer } from "../../../../src/peer";
 
 export interface WithRepoServerResult {

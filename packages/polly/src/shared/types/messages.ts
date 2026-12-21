@@ -9,14 +9,7 @@ export interface BaseMessage {
 }
 
 export type Context =
-  | "background"
-  | "content"
-  | "page"
-  | "devtools"
-  | "popup"
-  | "options"
-  | "sidepanel"
-  | "offscreen";
+  "background" | "content" | "page" | "devtools" | "popup" | "options" | "sidepanel" | "offscreen";
 
 // All contexts (useful for broadcast)
 export const ALL_CONTEXTS: Context[] = [

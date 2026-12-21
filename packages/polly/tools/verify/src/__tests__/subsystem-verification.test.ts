@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { checkNonInterference } from "../analysis/non-interference";
 import { checkPreconditionLocality } from "../analysis/precondition-locality";
 import type { MessageHandler, VerificationCondition } from "../types";

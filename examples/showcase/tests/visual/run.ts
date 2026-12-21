@@ -19,7 +19,9 @@
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
 import puppeteer from "puppeteer";
+
 // Importing from source rather than the package export: the bundled
 // dist drops the `node:fs` import so `mkdirSync` is undefined at
 // runtime. Source-side import sidesteps the bundler issue and is
@@ -151,7 +153,7 @@ try {
           document.documentElement.setAttribute("dir", d);
           document.documentElement.setAttribute("data-polly-theme", t);
         },
-        { d: dir, t: theme },
+        { d: dir, t: theme }
       );
       await new Promise((r) => setTimeout(r, 50));
 

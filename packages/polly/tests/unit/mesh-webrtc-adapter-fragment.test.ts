@@ -11,13 +11,16 @@
  */
 
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import type { Message } from "@automerge/automerge-repo/slim";
+
 import { type MeshSignalingTransport, MeshWebRTCAdapter } from "@/shared/lib/mesh-webrtc-adapter";
 import {
   isSyncFragmentType,
   parseSyncFragment,
   SYNC_FRAGMENT_THRESHOLD,
 } from "@/shared/lib/sync-fragment";
+
 import { toDocumentId, toPeerId } from "../../src/shared/lib/branded";
 
 class FakeDataChannel {

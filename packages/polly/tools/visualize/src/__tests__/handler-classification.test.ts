@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import type { ArchitectureAnalysis } from "../../../analysis/src/types/architecture";
 import type { MessageHandler } from "../../../analysis/src/types/core";
 import { generateStructurizrDSL } from "../codegen/structurizr";

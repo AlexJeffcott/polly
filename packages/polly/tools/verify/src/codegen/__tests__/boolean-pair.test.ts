@@ -3,6 +3,7 @@
 // because `"values" in` is true for any array, through Array.prototype.values.
 
 import { describe, expect, test } from "bun:test";
+
 import { type CodebaseAnalysis, isBooleanPair, type VerificationConfig } from "../../types";
 import { generateTLA } from "../tla";
 

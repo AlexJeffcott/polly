@@ -1,5 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as fs from "node:fs";
+
 import { DockerRunner } from "../../runner/docker";
 import {
   DEFAULT_TLC_MEMORY,
@@ -157,7 +158,9 @@ describe("DockerRunner.runTLC memory ceiling", () => {
   });
 
   test("a memory string docker would reject fails before the run starts", async () => {
-    await expect(captureDockerArgs({ memory: "8gb" })).rejects.toThrow(/Invalid verification.memory/);
+    await expect(captureDockerArgs({ memory: "8gb" })).rejects.toThrow(
+      /Invalid verification.memory/
+    );
   });
 });
 

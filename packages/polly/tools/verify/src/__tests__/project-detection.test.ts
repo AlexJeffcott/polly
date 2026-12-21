@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import path from "node:path";
+
 import { detectProjectConfig } from "../../../analysis/src";
 
 describe("Project Detection for Verify Command", () => {

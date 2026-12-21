@@ -26,6 +26,7 @@ import { join } from "node:path";
 // when an earlier test file happens to have initialised the runtime.
 import "@/shared/lib/wasm-init";
 import { resolveWebSocketPort } from "@fairfox/polly/test";
+
 import { migrationRegistry } from "@/shared/lib/migrate-primitive";
 import { createPeerStateClient } from "@/shared/lib/peer-relay-adapter";
 import { createPeerRepoServer, type PeerRepoServer } from "@/shared/lib/peer-repo-server";

@@ -20,10 +20,11 @@
  */
 import { existsSync, realpathSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
+
 import { type Baseline, measureBaseline } from "./baseline.ts";
 import {
-  type CacheEntry,
   cachedResult,
+  type CacheEntry,
   cacheKey,
   mutantSig,
   readCache,
@@ -32,9 +33,9 @@ import {
   writeCoverageCache,
 } from "./cache.ts";
 import {
-  COVERAGE_VERSION,
-  type Coverage,
   collectCoverage,
+  type Coverage,
+  COVERAGE_VERSION,
   type MutantCoverage,
   type Selection,
   selectionFor,

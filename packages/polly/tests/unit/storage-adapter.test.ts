@@ -13,12 +13,14 @@
  */
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+
 import {
   ChromeStorageAdapter,
   createStorageAdapter,
   IndexedDBAdapter,
   MemoryStorageAdapter,
 } from "@/shared/lib/storage-adapter";
+
 import { clearGlobals, setGlobal } from "./helpers/globals";
 
 // ---------------------------------------------------------------------------

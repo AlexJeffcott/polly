@@ -10,6 +10,7 @@
  *   - expand each Scenario Outline into one concrete scenario per Examples row.
  */
 import type { GherkinDocument, Rule, Scenario } from "@cucumber/messages";
+
 import { BDD_FEATURE, loadToolPackage } from "../../tool-deps/src/index.ts";
 import type { ParsedFeature, ParsedScenario, ParsedStep, StepKeyword } from "./types.ts";
 

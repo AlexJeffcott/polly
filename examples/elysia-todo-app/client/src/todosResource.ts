@@ -1,4 +1,5 @@
 import { $resource } from "@fairfox/polly";
+
 import { clientState } from "./api";
 
 type Todo = { id: number; text: string; completed: boolean };

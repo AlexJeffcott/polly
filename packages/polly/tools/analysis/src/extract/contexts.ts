@@ -21,6 +21,7 @@ import {
   isPropertyAccessExpression,
   isVariableDeclaration,
 } from "typescript-7/ast/is";
+
 import {
   type AnalysisProgram,
   type AnalysisSource,
