@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **`build:lib` sets `development: false` on every `Bun.build` call.**
+  This reverses 0.101.2, which built in development mode. `dist` imports
+  `jsx` from `preact/jsx-runtime`, as 0.101.1 did, where 0.101.0 and
+  0.101.2 import `jsxDEV` from `preact/jsx-dev-runtime`. The mode no longer
+  depends on the Bun default (production from 1.5, development before).
+  `build:lib` fails if a file in `dist` imports `preact/jsx-dev-runtime`.
+  A consumer that serves polly's modules through a hand-written import map
+  must name `preact/jsx-runtime`; naming `preact/jsx-dev-runtime` as well
+  keeps it working with polly 0.101.0 and earlier and with 0.101.2. `@types/bun` is 1.5.0,
+  which types the `development` option.
+
 ## [0.101.2] - 2026-12-21
 
 ### Fixed
