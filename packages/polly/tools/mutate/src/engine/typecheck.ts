@@ -22,7 +22,7 @@
  * have, so a project whose target already fails to type-check still gets a
  * filter, and never a false `CompileError`.
  *
- * `typescript-7` is the npm alias polly depends on (`npm:typescript@7.1.0-beta`,
+ * `typescript-7` is the npm alias polly depends on (`npm:typescript@7.1.2`,
  * exact), so a consumer's own `typescript` can stay on whatever version its
  * other tools need. The sync flavour of the API cannot run under Bun (it reads
  * `child.stdout._handle.fd`, which Bun's child process does not expose); the

@@ -45,7 +45,7 @@
     "publish:public": "bun run --filter @fairfox/polly publish:public"
   },
   "devDependencies": {
-    "typescript": "7.1.0-beta"
+    "typescript": "7.1.2"
   },
   "overrides": {
     "qs": "6.17.1",
@@ -58,5 +58,5 @@
     "minimatch": "11.0.4",
     "glob": "14.0.3"
   },
-  "packageManager": "bun@1.4.4"
+  "packageManager": "bun@1.5.0"
 }

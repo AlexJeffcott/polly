@@ -19,6 +19,6 @@
   },
   "devDependencies": {
     "@elysiajs/eden": "1.4.9",
-    "@types/bun": "1.4.4"
+    "@types/bun": "1.5.0"
   }
 }

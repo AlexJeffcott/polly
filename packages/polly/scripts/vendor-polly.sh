@@ -299,7 +299,7 @@ cat > "$TARGET/package.json" <<'PKG'
     "@preact/signals": "2.9.0",
     "@preact/signals-core": "1.14.2",
     "preact": "10.29.1",
-    "typescript-7": "npm:typescript@7.1.0-beta"
+    "typescript-7": "npm:typescript@7.1.2"
   },
   "peerDependencies": {
     "typescript": ">= 5.9.3",

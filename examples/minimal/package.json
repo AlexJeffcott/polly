@@ -24,7 +24,7 @@
     "@preact/signals": "2.11.4"
   },
   "devDependencies": {
-    "@types/bun": "1.4.4",
+    "@types/bun": "1.5.0",
     "@types/chrome": "0.3.7"
   }
 }

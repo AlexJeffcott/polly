@@ -65,7 +65,7 @@ describe("package.json agrees with TOOL_PACKAGES", () => {
 describe("messages", () => {
   test("installCommand names exact versions for bun and npm", () => {
     expect(installCommand(["typescript-7"])).toBe(
-      "bun add -d typescript-7@npm:typescript@7.1.0-beta"
+      "bun add -d typescript-7@npm:typescript@7.1.2"
     );
     expect(installCommand(["oxc-parser", "weapon-regex"], "npm")).toBe(
       "npm install -D oxc-parser@0.157.0 weapon-regex@2.0.6"
