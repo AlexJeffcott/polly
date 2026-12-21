@@ -1,7 +1,7 @@
 // Shared corpora for the program-module tests. The expected answers were
 // recorded once from ts-morph 28 (TS 6.0) and live in ./oracle/; the tests
-// compare an AnalysisSession's answers against them. The recorder left with
-// ts-morph: `git show a27015c:packages/polly/tools/analysis/src/program/__tests__/oracle/record.ts`.
+// compare an AnalysisSession's answers against them. The recorder is
+// oracle/record.ts; its header says how to run it with ts-morph installed.
 //
 // The inputs are frozen with the answers: the edge project is the text below,
 // and the repository corpora (the types corpus, examples/full-featured,
