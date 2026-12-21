@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.101.1] - 2026-12-21
+
+### Fixed
+
+- **The published tools named a folder on the build machine.** Bun's
+  bundler replaced `__dirname` with the absolute source folder, so
+  `dist/tools/verify/src/main.js`, `dist/tools/visualize/src/main.js` and
+  `dist/tools/test/src/e2e-mesh/index.js` held a path that exists only where
+  polly was built. `polly verify` in a consumer could not find
+  `MessageRouter.tla`, and the Docker runner looked there for its
+  Dockerfile. The tools now find polly's package root from
+  `import.meta.dir` when they run, and `build:lib` fails if a file in
+  `dist` names the build checkout.
+
 ## [0.101.0] - 2026-12-19
 
 ### Added
