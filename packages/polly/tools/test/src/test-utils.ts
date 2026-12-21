@@ -44,12 +44,12 @@ export function expectType<T>(_value: T): void {
  * No-op function for mocks that don't need to do anything
  * Use this instead of empty arrow functions to satisfy linter
  */
-// biome-ignore lint/suspicious/noEmptyBlockStatements: intentional no-op for mocks
+// eslint-disable-next-line @typescript-eslint/no-empty-function -- intentional no-op for mocks
 export function noOp(): void {}
 
 /**
  * Async no-op function for async mocks that don't need to do anything
  * Use this instead of empty async arrow functions to satisfy linter
  */
-// biome-ignore lint/suspicious/noEmptyBlockStatements: intentional no-op for mocks
+// eslint-disable-next-line @typescript-eslint/no-empty-function -- intentional no-op for mocks
 export async function noOpAsync(): Promise<void> {}
