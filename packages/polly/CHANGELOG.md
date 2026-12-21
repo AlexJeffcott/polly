@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Tooling moves to Bun 1.5, TypeScript 7.1.2 and `bun lint`.** Biome is gone:
+  `polly lint` runs `bun lint` and `polly format` runs `bun fmt`, so a project
+  that calls them needs Bun 1.5 or later. The `typescript-7` alias that
+  `polly verify` and `polly visualize` install is now `npm:typescript@7.1.2`.
+
 ## [0.101.2] - 2026-12-21
 
 ### Fixed
