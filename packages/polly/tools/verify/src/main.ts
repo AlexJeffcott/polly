@@ -28,6 +28,7 @@ import {
 } from "./config/types";
 import type { CodebaseAnalysis } from "./core/model";
 import { analyzeCodebase } from "./extract/types";
+import { verifyAssetCandidates } from "./package-root";
 import { runBunChecker, type VerifyEngine } from "./runner/bun-engine";
 import type { DockerRunner, TLCResult, TLCStats, TLCWorkers } from "./runner/docker";
 import {
@@ -2063,8 +2064,7 @@ async function generateAndWriteTLASpecs(
 function findAndCopyBaseSpec(specDir: string): void {
   const possiblePaths = [
     path.join(process.cwd(), "specs", "tla", "MessageRouter.tla"),
-    path.join(__dirname, "..", "specs", "tla", "MessageRouter.tla"),
-    path.join(__dirname, "..", "..", "specs", "tla", "MessageRouter.tla"),
+    ...verifyAssetCandidates(path.join("specs", "tla", "MessageRouter.tla")),
     path.join(
       process.cwd(),
       "external",
@@ -2116,8 +2116,7 @@ function findAndCopyBaseSpec(specDir: string): void {
 function findMeshSeedSpecDir(): string | null {
   const candidates = [
     path.join(process.cwd(), "specs", "tla"),
-    path.join(__dirname, "..", "specs", "tla"),
-    path.join(__dirname, "..", "..", "specs", "tla"),
+    ...verifyAssetCandidates(path.join("specs", "tla")),
     path.join(process.cwd(), "node_modules", "@fairfox", "polly-verify", "specs", "tla"),
   ];
   for (const dir of candidates) {

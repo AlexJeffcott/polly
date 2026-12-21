@@ -3,6 +3,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { verifyAssetCandidates } from "../package-root";
 import { CONTAINER_NAME_PREFIX, mintContainerName } from "./container-name";
 import { DEFAULT_TLC_MEMORY, javaToolOptions, parseMemoryBytes } from "./memory";
 
@@ -90,9 +91,20 @@ export function sweepOrphanedContainers(): string[] {
   }
 }
 
+function dockerfilePath(): string {
+  const candidates = verifyAssetCandidates("Dockerfile");
+  const found = candidates.find((candidate) => fs.existsSync(candidate));
+  if (found !== undefined) return found;
+  const searched =
+    candidates.length > 0
+      ? candidates.join(", ")
+      : `no @fairfox/polly root above ${import.meta.dir}`;
+  throw new Error(`polly verify: its Dockerfile is missing. Searched: ${searched}`);
+}
+
 export class DockerRunner {
   private readonly IMAGE_NAME = "polly-tla:latest";
-  private readonly DOCKERFILE_PATH = path.join(__dirname, "../../Dockerfile");
+  private readonly DOCKERFILE_PATH = dockerfilePath();
 
   /**
    * Check if Docker is available and daemon is responsive

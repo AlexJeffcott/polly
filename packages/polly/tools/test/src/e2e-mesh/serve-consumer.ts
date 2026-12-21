@@ -17,28 +17,33 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { BunPlugin } from "bun";
+import { findPollyRoot } from "../../../verify/src/package-root";
 
-// __dirname here is packages/polly/tools/test/src/e2e-mesh. The consumer
-// lives at packages/polly/examples/e2e-consumer so it inherits polly's
-// node_modules at bundle time; placing it at the monorepo root would
-// require it to declare its own workspace entry plus polly's runtime
-// dependencies, which is more coupling than the test deserves.
-const pollyRoot = resolve(__dirname, "../../../..");
-const consumerEntry = resolve(pollyRoot, "examples/e2e-consumer/main.ts");
-const consumerHtml = resolve(pollyRoot, "examples/e2e-consumer/index.html");
-const automergeBase64Path = resolve(
-  pollyRoot,
-  "node_modules/@automerge/automerge/dist/mjs/entrypoints/fullfat_base64.js"
-);
+function consumerPaths(): { entry: string; html: string; automergeBase64: string } {
+  const pollyRoot = findPollyRoot();
+  if (pollyRoot === null) {
+    throw new Error(`serveConsumer: no @fairfox/polly package root above ${import.meta.dir}`);
+  }
+  return {
+    entry: resolve(pollyRoot, "examples/e2e-consumer/main.ts"),
+    html: resolve(pollyRoot, "examples/e2e-consumer/index.html"),
+    automergeBase64: resolve(
+      pollyRoot,
+      "node_modules/@automerge/automerge/dist/mjs/entrypoints/fullfat_base64.js"
+    ),
+  };
+}
 
-const automergeBase64Plugin: BunPlugin = {
-  name: "automerge-base64",
-  setup(build) {
-    build.onResolve({ filter: /^@automerge\/automerge(\/slim)?$/ }, () => ({
-      path: automergeBase64Path,
-    }));
-  },
-};
+function automergeBase64Plugin(automergeBase64Path: string): BunPlugin {
+  return {
+    name: "automerge-base64",
+    setup(build) {
+      build.onResolve({ filter: /^@automerge\/automerge(\/slim)?$/ }, () => ({
+        path: automergeBase64Path,
+      }));
+    },
+  };
+}
 
 export interface ServeConsumerOptions {
   /** The bootstrap object that the page reads from window.__pollyE2eBootstrap. */
@@ -59,13 +64,14 @@ export interface ServeConsumerResult {
  * is set by the time `main.ts` reads it.
  */
 export async function serveConsumer(options: ServeConsumerOptions): Promise<ServeConsumerResult> {
+  const consumer = consumerPaths();
   const buildResult = await Bun.build({
-    entrypoints: [consumerEntry],
+    entrypoints: [consumer.entry],
     target: "browser",
     format: "esm",
     minify: false,
     sourcemap: "inline",
-    plugins: [automergeBase64Plugin],
+    plugins: [automergeBase64Plugin(consumer.automergeBase64)],
   });
   if (!buildResult.success) {
     const logs = buildResult.logs.map((log) => String(log)).join("\n");
@@ -76,7 +82,7 @@ export async function serveConsumer(options: ServeConsumerOptions): Promise<Serv
     throw new Error("serveConsumer: build produced no output");
   }
 
-  const rawHtml = readFileSync(consumerHtml, "utf-8");
+  const rawHtml = readFileSync(consumer.html, "utf-8");
   const bootstrapJson = JSON.stringify(options.bootstrap);
   const bootstrapShim = `<script>window.__pollyE2eBootstrap = ${bootstrapJson};</script>`;
   const html = rawHtml.replace(

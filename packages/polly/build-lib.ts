@@ -10,8 +10,8 @@
  * 3. Bundles tools with all dependencies inline
  */
 
-import { existsSync, rmSync, cpSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, rmSync, cpSync, mkdirSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { $ } from "bun";
 
 const DIST_DIR = "dist";
@@ -384,6 +384,17 @@ console.log("✅ README.md copied from the repo root");
 
 // Written last: the build deletes dist/ first, so a missing stamp means the
 // build failed part-way. `check typecheck-examples` compares it with the source.
+const checkoutRoot = resolve(import.meta.dir, "..", "..");
+const leaks = Array.from(new Bun.Glob("**/*.{js,mjs,cjs,ts}").scanSync(DIST_DIR)).filter((file) =>
+  readFileSync(join(DIST_DIR, file), "utf-8").includes(checkoutRoot)
+);
+if (leaks.length > 0) {
+  console.error(`❌ ${leaks.length} files in dist name the build checkout ${checkoutRoot}:`);
+  for (const file of leaks) console.error(`   ${file}`);
+  process.exit(1);
+}
+console.log("✅ No absolute build path in dist");
+
 await Bun.write(join(DIST_DIR, ".build-stamp"), `${new Date().toISOString()}\n`);
 
 console.log("\n✨ Build complete!");
