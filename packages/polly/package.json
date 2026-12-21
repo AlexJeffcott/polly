@@ -182,7 +182,7 @@
     "@elysiajs/eden": "1.4.9",
     "@preact/signals": "2.11.4",
     "@preact/signals-core": "1.14.5",
-    "@types/bun": "1.4.4",
+    "@types/bun": "1.5.0",
     "@types/chrome": "0.3.7",
     "@types/pixelmatch": "7.1.0",
     "@types/pngjs": "6.0.5",

@@ -25,6 +25,7 @@ console.log("🔨 Building library (browser target)...");
 
 // Build main library (browser target)
 const libResult = await Bun.build({
+  development: true,
   entrypoints: [
     // Main entry point
     "src/index.ts",
@@ -127,6 +128,7 @@ console.log("🔨 Building mesh-node (node target, keeps node: imports)...");
 // keeps peer and optional deps out of the bundle so consumers supply
 // their own WebRTC implementation.
 const meshNodeResult = await Bun.build({
+  development: true,
   entrypoints: ["src/mesh-node.ts"],
   // Single-entry builds strip the `src/` prefix from the output path
   // otherwise, so write into `dist/src/` directly to match the
@@ -168,6 +170,7 @@ console.log("🔨 Building CLI and tools (node target, fully bundled)...");
 
 // Build CLI and tools (node target) - bundle EVERYTHING
 const toolsResult = await Bun.build({
+  development: true,
   entrypoints: [
     "cli/polly.ts",
     "tools/init/src/cli.ts",
@@ -394,6 +397,18 @@ if (leaks.length > 0) {
   process.exit(1);
 }
 console.log("✅ No absolute build path in dist");
+
+const productionJsx = Array.from(new Bun.Glob("**/*.js").scanSync(DIST_DIR)).filter((file) =>
+  readFileSync(join(DIST_DIR, file), "utf-8").includes('"preact/jsx-runtime"')
+);
+if (productionJsx.length > 0) {
+  console.error(
+    `❌ ${productionJsx.length} files in dist import preact/jsx-runtime; consumers' import maps name preact/jsx-dev-runtime:`
+  );
+  for (const file of productionJsx) console.error(`   ${file}`);
+  process.exit(1);
+}
+console.log("✅ dist imports preact/jsx-dev-runtime only");
 
 await Bun.write(join(DIST_DIR, ".build-stamp"), `${new Date().toISOString()}\n`);
 

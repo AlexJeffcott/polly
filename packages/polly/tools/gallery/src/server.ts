@@ -31,6 +31,7 @@ export interface GalleryBundle {
 /** Bundle the gallery client into a JS string and a CSS string. */
 export async function buildGalleryBundle(): Promise<GalleryBundle> {
   const result = await Bun.build({
+    development: true,
     entrypoints: [CLIENT_ENTRY],
     target: "browser",
     format: "esm",
