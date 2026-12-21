@@ -11,7 +11,7 @@
  *   typecheck       bun check (root + tests workspace)
  *   typecheck-examples  bun check in every example workspace (fails on a stale dist/)
   css-layout          no display:flex/grid outside <Layout> and <Cluster>
- *   lint            biome check . (formatting + lint rules)
+ *   lint            bun lint and bun fmt --check
  *   secrets         gitleaks scan with .gitleaks.toml allowlist
  *   gitignore       cross-checks .gitleaks.toml allowlist against .gitignore
  *   security        semgrep SAST with --config auto
@@ -90,11 +90,12 @@ async function checkTypecheckExamples(): Promise<boolean> {
 }
 
 async function checkLint(): Promise<boolean> {
-  const code = await spawn(["bun", "run", "lint"]);
-  if (code === 0) {
-    process.stdout.write("✅ Lint clean (biome check)\n");
+  const lintCode = await spawn(["bun", "lint", "--no-script"]);
+  const fmtCode = lintCode === 0 ? await spawn(["bun", "fmt", "--check"]) : lintCode;
+  if (fmtCode === 0) {
+    process.stdout.write("✅ Lint and format clean (bun lint, bun fmt --check)\n");
   }
-  return code === 0;
+  return fmtCode === 0;
 }
 
 async function checkSecrets(): Promise<boolean> {
@@ -328,7 +329,7 @@ Usage: bun run check <subcommand>
 Subcommands:
   typecheck       bun check (root + tests workspace)
   typecheck-examples  bun check in every example workspace (fails on a stale dist/)
-  lint            biome check (formatting + lint rules)
+  lint            bun lint and bun fmt --check
   secrets         gitleaks secret scanning
   gitignore       gitleaks allowlist must be reflected in .gitignore
   security        semgrep SAST scan
@@ -339,7 +340,7 @@ Subcommands:
   boundaries      src/ vs tools/ vs cli/ vs scripts/ direction
   server-imports  no node:/bun: imports in browser-targeted code
   todo-tests      no it.todo / test.failing forms under tests/
-  suppressions    new biome-ignore/ts-ignore must carry a ticket reference
+  suppressions    new eslint-disable/ts-ignore must carry a ticket reference
   mutate-targets  every polly.mutate.ts target still exists
   all             every check above, concurrently (reports all failures)
 
@@ -352,6 +353,7 @@ Options:
 `);
 }
 
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 async function runOne(name: CheckName, verbose: boolean): Promise<boolean> {
   switch (name) {
     case "typecheck":

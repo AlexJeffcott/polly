@@ -36,7 +36,7 @@ const dryRun = process.env["DRY_RUN"] === "true";
  * patterns that are already clean (as const, as unknown as, import/export,
  * strings, comments).
  */
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Source-text scanning with many skip rules is inherently branchy.
+// eslint-disable-next-line complexity -- Source-text scanning with many skip rules is inherently branchy.
 function fixLine(line: string): string {
   if (isLineClean(line)) return line;
 

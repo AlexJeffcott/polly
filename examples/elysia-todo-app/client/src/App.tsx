@@ -11,7 +11,7 @@ export function App() {
     try {
       await api.auth.login.post({ username: username.value });
     } catch (error) {
-      // biome-ignore lint/suspicious/noConsole: Error logging is intentional for debugging
+      // eslint-disable-next-line no-console -- Error logging is intentional for debugging
       console.error("Login failed:", error);
       alert("Login failed");
     }
@@ -21,7 +21,7 @@ export function App() {
     try {
       await api.auth.logout.post({});
     } catch (error) {
-      // biome-ignore lint/suspicious/noConsole: Error logging is intentional for debugging
+      // eslint-disable-next-line no-console -- Error logging is intentional for debugging
       console.error("Logout failed:", error);
     }
   }
@@ -38,7 +38,7 @@ export function App() {
       await api.todos.post({ text: newTodoText.value });
       newTodoText.value = "";
     } catch (error) {
-      // biome-ignore lint/suspicious/noConsole: Error logging is intentional for debugging
+      // eslint-disable-next-line no-console -- Error logging is intentional for debugging
       console.error("Failed to add todo:", error);
       alert("Failed to add todo");
     }
@@ -48,7 +48,7 @@ export function App() {
     try {
       await api.todos({ id }).patch({ completed: !completed });
     } catch (error) {
-      // biome-ignore lint/suspicious/noConsole: Error logging is intentional for debugging
+      // eslint-disable-next-line no-console -- Error logging is intentional for debugging
       console.error("Failed to toggle todo:", error);
     }
   }
@@ -57,7 +57,7 @@ export function App() {
     try {
       await api.todos({ id }).delete();
     } catch (error) {
-      // biome-ignore lint/suspicious/noConsole: Error logging is intentional for debugging
+      // eslint-disable-next-line no-console -- Error logging is intentional for debugging
       console.error("Failed to delete todo:", error);
     }
   }

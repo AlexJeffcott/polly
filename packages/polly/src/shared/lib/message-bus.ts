@@ -85,7 +85,7 @@ export class MessageBus<TMessage extends BaseMessage = ExtensionMessage> {
   public pendingRequests = new Map<string, PendingRequest<TMessage>>();
   // Handlers Map stores arrays of functions with varying signatures
   // Type safety is enforced at registration (.on()) and invocation (send())
-  // biome-ignore lint/complexity/noBannedTypes: Function type needed for dynamic handler map
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type -- Function type needed for dynamic handler map
   private handlers = new Map<string, Function[]>();
   private port: ReturnType<ExtensionAdapters["runtime"]["connect"]> | null = null;
   private errorHandler: ErrorHandler;
@@ -243,7 +243,7 @@ export class MessageBus<TMessage extends BaseMessage = ExtensionMessage> {
    * })
    * ```
    */
-  // biome-ignore lint/complexity/noBannedTypes: Need to accept user-defined message types beyond ExtensionMessage
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type -- Need to accept user-defined message types beyond ExtensionMessage
   registerHandlers(handlers: Record<string, Function | undefined>): void {
     for (const [type, handler] of Object.entries(handlers)) {
       if (handler) {
@@ -530,7 +530,7 @@ export class MessageBus<TMessage extends BaseMessage = ExtensionMessage> {
     }
   }
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Message handling requires routing logic for different message types
+  // eslint-disable-next-line complexity -- Message handling requires routing logic for different message types
   public async handleMessage(
     message: RoutedMessage<TMessage> | RoutedResponse<TMessage>,
     _sender?: unknown

@@ -37,7 +37,6 @@ export async function checkCssUnused(options: CssUnusedOptions): Promise<CssChec
 
   await walkDirectory(
     rootDir,
-    // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: filetype dispatch with nested matchAll scans; flat branches.
     async (full) => {
       if (full.endsWith(".module.css")) {
         const content = await Bun.file(full).text();
@@ -101,7 +100,6 @@ export async function checkCssUnused(options: CssUnusedOptions): Promise<CssChec
     return false;
   }
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: three-way reference check (other CSS, same CSS self-count, TS references).
   function variableReferenced(name: string, defFile: string): boolean {
     for (const { file, content } of cssContents) {
       if (file === defFile) continue;

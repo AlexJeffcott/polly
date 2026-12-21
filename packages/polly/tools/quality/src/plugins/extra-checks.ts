@@ -75,7 +75,7 @@ const DEFAULT_FORBIDDEN: Required<ForbiddenDepsConfig> = {
       "tap",
       "uvu",
     ],
-    "Alternative linters/formatters (we use biome)": [
+    "Alternative linters/formatters (we use bun lint and bun fmt)": [
       "eslint",
       "@eslint",
       "prettier",

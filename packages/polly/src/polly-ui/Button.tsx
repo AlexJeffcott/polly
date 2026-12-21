@@ -123,7 +123,7 @@ function sizeClass(size: ButtonSize): string | undefined {
   return undefined;
 }
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: flat prop-to-class composition plus one anchor/button branch; splitting would just hide the mapping.
+// eslint-disable-next-line complexity -- flat prop-to-class composition plus one anchor/button branch; splitting would just hide the mapping.
 export function Button(props: ButtonProps): JSX.Element {
   const {
     id,
@@ -224,6 +224,7 @@ export function Button(props: ButtonProps): JSX.Element {
       id={id}
       class={buttonClass}
       title={resolvedTitle}
+      // eslint-disable-next-line react/button-has-type -- the type is a "button" | "submit" | "reset" union resolved from props, never a free string.
       type={resolvedType}
       disabled={disabled}
       aria-label={ariaLabel}

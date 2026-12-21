@@ -2,7 +2,7 @@
 // Demonstrates Polly Verify for server-side apps via verified state discovery
 import { defineVerification } from "@fairfox/polly/verify";
 
-// biome-ignore lint/style/noDefaultExport: verification configs use default export by convention
+// eslint-disable-next-line import/no-default-export -- verification configs use default export by convention
 export default defineVerification({
   state: {
     // Auth state — field names must match what handler extraction generates

@@ -458,7 +458,7 @@ export class WebExtensionAdapter implements RoutingAdapter<WebExtensionAdapterCo
   /**
    * Recognize a $constraints() call and extract constraint definitions
    */
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Parser logic requires nested conditionals
+  // eslint-disable-next-line complexity -- Parser logic requires nested conditionals
   private recognizeStateConstraint(node: Node): StateConstraint[] {
     if (!isCallExpression(node)) {
       return [];

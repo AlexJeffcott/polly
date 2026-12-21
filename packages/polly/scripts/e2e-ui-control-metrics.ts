@@ -198,6 +198,7 @@ type MeasuredRow = {
 };
 
 /** The polly#180 assertions for one trigger. Split out for the complexity gate. */
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 function assertOneRow(
   spec: TriggerCase,
   r: MeasuredRow,

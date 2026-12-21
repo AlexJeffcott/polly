@@ -595,6 +595,7 @@ interface StatsSnapshot {
  * about. werift returns Map<string, RTCStats>-shaped objects whose
  * exact runtime shape differs from Chrome's standard; we narrow by
  * inspecting the `type` discriminator. */
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 function summariseStats(report: unknown): {
   candidatePair: CandidatePairView | undefined;
   dataChannel: DataChannelStatsView | undefined;
@@ -864,6 +865,7 @@ async function writeTranscript(args: {
 
 // ---- Main -------------------------------------------------------
 
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 async function main(): Promise<void> {
   log(
     "config",

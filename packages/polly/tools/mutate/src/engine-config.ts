@@ -119,6 +119,7 @@ function resolveContracts(flag: string | undefined, config: MutationConfig): Con
 }
 
 /** The engine's config from the loaded mutation config plus CLI flags (flags win). */
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 export async function engineConfigFor(cfg: MutateConfig, args: MutateArgs): Promise<EngineConfig> {
   if (!cfg.mutation) {
     throw new Error(

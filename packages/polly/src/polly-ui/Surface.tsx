@@ -245,7 +245,7 @@ function borderSidesClass(sides: BorderSides): string | undefined {
   return undefined;
 }
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: prop-to-custom-property mapping; flat and linear, mirrors Layout.tsx.
+// eslint-disable-next-line complexity -- prop-to-custom-property mapping; flat and linear, mirrors Layout.tsx.
 export function Surface(props: SurfaceProps): JSX.Element {
   const { variant = "plain" } = props;
   const v = variantDefaults[variant];

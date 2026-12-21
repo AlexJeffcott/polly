@@ -368,6 +368,7 @@ describe("MeshWebRTCAdapter transport-stats parsing (polly#124)", () => {
     expect(all.get("peer-a")?.selectedCandidatePair?.bytesSent).toBe(5);
   });
 
+  // eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
   test("getPeerStateSnapshot serialises a slot's view including its transport", async () => {
     const { adapter, conn } = await buildSlot("peer-a");
     conn.nextStats = makeReport([

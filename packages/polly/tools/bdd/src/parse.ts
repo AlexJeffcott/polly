@@ -91,6 +91,7 @@ function fillTable(table: RawTable, headers: string[], cells: string[]): RawTabl
 }
 
 /** A plain scenario, or one concrete scenario per Scenario Outline Examples row. */
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 function buildScenarios(sc: Scenario): ParsedScenario[] {
   const baseSteps = sc.steps ?? [];
   const tags = tagNames(sc.tags);

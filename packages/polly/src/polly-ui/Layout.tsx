@@ -95,7 +95,7 @@ export type LayoutProps = PassthroughAttrs & {
   "aria-describedby"?: string;
 };
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: sixteen optional prop-to-custom-property mappings; flat and linear.
+// eslint-disable-next-line complexity -- sixteen optional prop-to-custom-property mappings; flat and linear.
 export function Layout(props: LayoutProps): JSX.Element {
   const {
     children,

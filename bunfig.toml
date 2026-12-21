@@ -1,2 +1,146 @@
 [install]
 exact = true
+
+# Formatter: the Biome settings this repo used (lineWidth 100, 2-space indent,
+# double quotes, es5 trailing commas, always semicolons).
+[fmt]
+printWidth = 100
+tabWidth = 2
+useTabs = false
+semi = true
+singleQuote = false
+trailingComma = "es5"
+arrowParens = "always"
+bracketSpacing = true
+bracketSameLine = false
+endOfLine = "lf"
+sortImports = true # Biome organizeImports
+ignorePatterns = [
+  "dist/",
+  "dist-temp/",
+  ".next/",
+  "build/",
+  "coverage/",
+  "reports/",
+  "test-results/",
+  ".polly/",
+  "vendor/",
+  "*.min.js",
+  "*.min.css",
+  "**/scripts/analysis-parity/golden/",
+  "**/scripts/spikes/",
+  "**/scripts/analysis-parity/fixtures/handlers-corpus/",
+  "**/tools/analysis/src/program/__tests__/oracle/",
+  "**/build*.ts",
+  "examples/**/docs/",
+  ".claude/worktrees/",
+  # Biome formatted only JS/TS/JSON; bun fmt also takes these, so skip them.
+  "*.md",
+  "*.mdx",
+  "*.css",
+  "*.html",
+  "*.toml",
+  "*.yml",
+  "*.yaml",
+  "*.jsonl",
+]
+
+[lint]
+ignorePatterns = [
+  "dist/",
+  "dist-temp/",
+  ".next/",
+  "build/",
+  "coverage/",
+  "reports/",
+  "test-results/",
+  ".polly/",
+  "vendor/",
+  "*.min.js",
+  "**/scripts/analysis-parity/golden/",
+  "**/scripts/spikes/",
+  "**/scripts/analysis-parity/fixtures/handlers-corpus/",
+  "**/build*.ts",
+  "examples/**/docs/",
+  ".claude/worktrees/",
+]
+
+# Biome rules this repo set to "error", mapped to the closest bun lint rule.
+# Rules in Biome's `recommended` preset map to bun lint's defaults (ESLint and
+# typescript-eslint recommended).
+[lint.rules]
+"complexity" = ["error", { max = 15 }]              # noExcessiveCognitiveComplexity (cyclomatic, not cognitive)
+"react/jsx-no-useless-fragment" = "error"            # noUselessFragments
+"no-undef-init" = "error"                            # noUselessUndefinedInitialization
+"no-unused-vars" = "error"                           # noUnusedImports, noUnusedVariables, noUnusedFunctionParameters
+"no-unused-private-class-members" = "error"          # noUnusedPrivateClassMembers
+"react-hooks/rules-of-hooks" = "error"               # useHookAtTopLevel
+"oxc/no-accumulating-spread" = "error"               # noAccumulatingSpread
+"no-restricted-syntax" = ["error", { selector = "UnaryExpression[operator='delete'] > MemberExpression[computed=false]", message = "Avoid delete; assign undefined or rebuild the object." }, { selector = "UnaryExpression[operator='delete'] > MemberExpression[property.type='Literal']", message = "Avoid delete; assign undefined or rebuild the object." }] # noDelete (static keys only, as Biome)
+"import/no-default-export" = "error"                 # noDefaultExport
+"no-negated-condition" = "error"                     # noNegationElse
+"typescript/no-non-null-assertion" = "error"         # noNonNullAssertion
+"no-param-reassign" = "error"                        # noParameterAssign
+"no-lonely-if" = "error"                             # useCollapsedElseIf
+"typescript/prefer-for-of" = "error"                 # useForOf
+"operator-assignment" = "error"                      # useShorthandAssign
+"no-empty" = "error"                                 # noEmptyBlockStatements
+"no-empty-function" = "error"                        # noEmptyBlockStatements
+"typescript/no-explicit-any" = "error"               # noExplicitAny
+"bun:test/no-focused-tests" = "error"                # noFocusedTests
+"bun:test/no-disabled-tests" = "error"               # noSkippedTests
+"no-console" = ["error", { allow = ["log"] }]        # noConsole
+"unicorn/no-thenable" = "error"                      # noThenProperty (recommended)
+"no-return-assign" = "error"                         # noAssignInExpressions (recommended)
+"array-callback-return" = "error"                    # useIterableCallbackReturn (recommended)
+"react/button-has-type" = "error"                    # a11y/useButtonType (recommended)
+"jsx_a11y/no-autofocus" = "error"                    # a11y/noAutofocus (recommended)
+"jsx_a11y/label-has-associated-control" = "error"    # a11y/noLabelWithoutControl (recommended)
+"jsx_a11y/mouse-events-have-key-events" = "error"   # a11y/useKeyWithMouseEvents (recommended)
+
+# polly.mutate.ts configs export default by design.
+[[lint.overrides]]
+files = ["**/polly.mutate.ts"]
+rules = { "import/no-default-export" = "off" }
+
+[[lint.overrides]]
+files = [
+  "packages/polly/src/shared/adapters/**",
+  "packages/polly/src/shared/lib/**",
+  "packages/polly/src/popup/**",
+  "examples/todo-list/src/background/handlers.ts",
+]
+rules = { "no-console" = "off" }
+
+[[lint.overrides]]
+files = ["examples/team-task-manager/**", "examples/webrtc-p2p-chat/**", "examples/blob-share/**"]
+rules = { "no-console" = "off", "typescript/no-explicit-any" = "off", "no-empty" = "off", "no-empty-function" = "off", "array-callback-return" = "off", "complexity" = "off", "react/button-has-type" = "off", "jsx_a11y/no-autofocus" = "off", "jsx_a11y/label-has-associated-control" = "off", "jsx_a11y/mouse-events-have-key-events" = "off", "typescript/no-non-null-assertion" = "off", "no-unused-vars" = "off" }
+
+[[lint.overrides]]
+files = ["packages/polly/tools/verify/src/checker/**"]
+rules = { "complexity" = "off" }
+
+[[lint.overrides]]
+files = ["**/__tests__/**", "**/*.test.ts", "**/*.test.tsx"]
+rules = { "typescript/prefer-for-of" = "off", "typescript/no-non-null-assertion" = "off", "typescript/no-explicit-any" = "off", "no-empty" = "off", "no-empty-function" = "off", "no-console" = "off", "no-return-assign" = "off", "no-restricted-syntax" = "off" }
+
+[[lint.overrides]]
+files = ["**/*.browser.ts", "**/*.browser.tsx"]
+rules = { "typescript/no-non-null-assertion" = "off", "typescript/no-explicit-any" = "off", "no-empty" = "off", "no-empty-function" = "off", "no-unused-vars" = "off" }
+
+[[lint.overrides]]
+files = ["**/*.steps.ts", "**/features/steps.ts"]
+rules = { "unicorn/no-thenable" = "off", "no-empty" = "off", "no-empty-function" = "off" }
+
+# examples/full-featured had its own biome.json (root = false): recommended rules
+# only, plus unused-variables at error and two recommended rules off. It did not
+# inherit the root's extra rules, so those are off here.
+[[lint.overrides]]
+files = ["examples/full-featured/**"]
+rules = { "react/button-has-type" = "off", "no-return-assign" = "off", "no-console" = "off", "import/no-default-export" = "off", "complexity" = "off", "no-negated-condition" = "off", "no-param-reassign" = "off", "no-lonely-if" = "off", "operator-assignment" = "off", "typescript/prefer-for-of" = "off", "typescript/no-non-null-assertion" = "off", "no-empty" = "off", "no-empty-function" = "off", "no-undef-init" = "off", "react/jsx-no-useless-fragment" = "off", "oxc/no-accumulating-spread" = "off", "no-restricted-syntax" = "off" }
+
+# examples/mesh-large-initial-sync-turn had its own biome.json (root = false):
+# recommended rules only, cognitive complexity off.
+[[lint.overrides]]
+files = ["examples/mesh-large-initial-sync-turn/**"]
+rules = { "no-console" = "off", "import/no-default-export" = "off", "complexity" = "off", "no-negated-condition" = "off", "no-param-reassign" = "off", "no-lonely-if" = "off", "operator-assignment" = "off", "typescript/prefer-for-of" = "off", "typescript/no-non-null-assertion" = "off", "no-empty" = "off", "no-empty-function" = "off", "no-undef-init" = "off", "react/jsx-no-useless-fragment" = "off", "oxc/no-accumulating-spread" = "off", "no-restricted-syntax" = "off", "typescript/no-explicit-any" = "off" }

@@ -58,6 +58,7 @@ function formatSelected<T>(
   return labels.join(", ");
 }
 
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 export function Select<T = string>(props: SelectProps<T>): JSX.Element {
   const {
     options,

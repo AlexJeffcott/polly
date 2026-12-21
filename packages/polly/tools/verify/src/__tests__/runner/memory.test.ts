@@ -157,7 +157,7 @@ describe("DockerRunner.runTLC memory ceiling", () => {
   });
 
   test("a memory string docker would reject fails before the run starts", async () => {
-    expect(captureDockerArgs({ memory: "8gb" })).rejects.toThrow(/Invalid verification.memory/);
+    await expect(captureDockerArgs({ memory: "8gb" })).rejects.toThrow(/Invalid verification.memory/);
   });
 });
 

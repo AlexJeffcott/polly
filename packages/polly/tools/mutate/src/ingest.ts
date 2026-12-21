@@ -134,7 +134,7 @@ export function buildDb(report: MutationReport, dbPath = ":memory:"): Database {
   );
   const insMeta = db.prepare("INSERT INTO report_meta (key, value) VALUES (?, ?)");
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: two flat insert loops inside one transaction — keeping them together is the point.
+  // eslint-disable-next-line complexity -- two flat insert loops inside one transaction — keeping them together is the point.
   const ingest = db.transaction(() => {
     for (const [file, tf] of Object.entries(report.testFiles ?? {})) {
       for (const t of tf.tests) {

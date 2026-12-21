@@ -61,7 +61,7 @@ export async function checkCssLayout(options: CssLayoutOptions): Promise<CssChec
 
   await walkDirectory(
     rootDir,
-    // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: per-file visitor covers filetype, suppression, and pattern loop.
+    // eslint-disable-next-line complexity -- per-file visitor covers filetype, suppression, and pattern loop.
     async (full) => {
       const isCss = full.endsWith(".module.css");
       const isTsx = full.endsWith(".tsx");

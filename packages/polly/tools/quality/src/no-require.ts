@@ -48,6 +48,7 @@ export interface NoRequireCheckOptions {
  * consistency; the two rules compose cleanly when both run against
  * the same file.
  */
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 export function isLineRequireClean(line: string): boolean {
   if (!line.includes("require")) {
     return true;

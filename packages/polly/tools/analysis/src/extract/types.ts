@@ -70,7 +70,7 @@ export class TypeExtractor {
     const validHandlers = this.filterAndLogHandlers(handlerAnalysis.handlers);
 
     // Ensure handlers have all required properties
-    // biome-ignore lint/suspicious/noExplicitAny: Mapping partial handler objects to complete MessageHandler interface
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Mapping partial handler objects to complete MessageHandler interface
     const completeHandlers: MessageHandler[] = validHandlers.map((h: any) => ({
       messageType: h.messageType,
       node: h.node || "unknown",

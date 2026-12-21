@@ -43,7 +43,6 @@ export async function walkDirectory(
   const skipFiles = new Set(opts.skipFiles ?? []);
   const rootDir = opts.rootDir;
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: recursive walk with skip sets is inherently branchy.
   async function walk(current: string): Promise<void> {
     let entries: Dirent[];
     try {

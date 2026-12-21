@@ -200,7 +200,7 @@ describe("PayloadType domain wiring (issue #72)", () => {
       },
     ];
 
-    expect(generator.generate(config, baseAnalysis)).rejects.toThrow(
+    await expect(generator.generate(config, baseAnalysis)).rejects.toThrow(
       /PayloadType conflict.*"value".*SET_STATUS.*SET_VOLUME/s
     );
   });

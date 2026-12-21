@@ -48,7 +48,7 @@ export async function extractTraces(
         tags: [...feature.tags, ...scenario.tags],
         given: [],
         when: [],
-        // biome-ignore lint/suspicious/noThenProperty: `then` is Gherkin vocabulary here, not a thenable.
+        // eslint-disable-next-line unicorn/no-thenable -- `then` is Gherkin vocabulary here, not a thenable.
         then: [],
         file,
       };

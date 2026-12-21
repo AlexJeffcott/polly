@@ -40,7 +40,7 @@ export interface CheckOptions {
  * Check whether a line contains a forbidden `as` type assertion.
  * Returns true if the line is clean (no violation), false if it violates.
  */
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Source-text scanning with many skip rules is inherently branchy.
+// eslint-disable-next-line complexity -- Source-text scanning with many skip rules is inherently branchy.
 export function isLineClean(line: string): boolean {
   if (!line.includes(" as ")) return true;
 
@@ -161,7 +161,7 @@ function isPlainText(trimmed: string): boolean {
 /**
  * Suggest a concrete fix for a specific violation pattern.
  */
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Pattern-matching advice is a linear chain of if-returns.
+// eslint-disable-next-line complexity -- Pattern-matching advice is a linear chain of if-returns.
 export function suggestFix(line: string): string | undefined {
   if (line.includes("JSON.parse")) {
     return "Use a validation function or type guard to parse and validate the result.";

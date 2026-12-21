@@ -28,7 +28,7 @@ function exportedComponentNames(): string[] {
 
 describe("polly-ui registry", () => {
   // The generator used to read only the FIRST member of each export brace, so
-  // biome's alphabetical sort silently cost it any component whose brace led
+  // the formatter's alphabetical sort silently cost it any component whose brace led
   // with a `type` keyword (`export { type Tab, Tabs, … }`) or a lowercase
   // helper (`export { getOverlayRootNode, OverlayRoot }`). Tabs and OverlayRoot
   // were missing from the registry for the life of the library and no test

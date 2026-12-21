@@ -180,7 +180,7 @@ export class MessageRouter<TMessage extends BaseMessage = BaseMessage> {
     return message.targets.length === 1 ? results[0] : results;
   }
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Message routing requires conditional logic for different targets
+  // eslint-disable-next-line complexity -- Message routing requires conditional logic for different targets
   private async routeToSingleTarget(
     message: RoutedMessage<TMessage>,
     target: Context

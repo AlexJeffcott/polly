@@ -10,8 +10,6 @@
   "scripts": {
     "dev": "bun scripts/dev.ts",
     "typecheck": "bun check",
-    "lint": "biome lint src tests scripts",
-    "format": "biome format --write src tests scripts",
     "test:browser": "polly test:browser tests/browser",
     "test:visual": "bun tests/visual/run.ts",
     "test:visual:update": "POLLY_VISUAL_UPDATE=1 bun tests/visual/run.ts",
@@ -25,7 +23,6 @@
     "@preact/signals": "2.11.4"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.4",
     "@types/bun": "1.5.0",
     "axe-core": "4.14.0",
     "puppeteer": "25.16.0"

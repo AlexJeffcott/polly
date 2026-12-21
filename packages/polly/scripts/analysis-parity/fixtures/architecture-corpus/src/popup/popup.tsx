@@ -38,7 +38,6 @@ export function App(props: { user: string; onLogout: () => void }) {
 /** Just the title. */
 export const Header = ({ title }: { title: string }) => <h1>{title}</h1>;
 
-// biome-ignore lint/complexity/useArrowFunction: a function expression is the case under test
 export const Footer = function (props: MappedProps) {
   if (props.alpha) {
     return <footer />;
@@ -46,7 +45,7 @@ export const Footer = function (props: MappedProps) {
   return null;
 };
 
-// biome-ignore format: the parenthesised body is the case under test
+// prettier-ignore
 export const Wrapped = (props: CounterProps) => (<span>{props.label}</span>);
 
 /**

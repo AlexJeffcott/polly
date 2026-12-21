@@ -113,7 +113,7 @@ export function registerTodoHandlers(bus: MessageBus<TodoMessages>): void {
       // Postcondition - verify todo count unchanged (toggle doesn't remove)
       ensures(todos.value.length > 0, "Todos must not be empty after toggle");
 
-      // biome-ignore lint/style/noNonNullAssertion: todo exists after update
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- todo exists after update
       const updatedTodo = todos.value.find((t) => t.id === payload.id)!;
       return { success: true, todo: updatedTodo };
     }

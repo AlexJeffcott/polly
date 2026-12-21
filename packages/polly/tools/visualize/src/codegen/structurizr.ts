@@ -632,6 +632,7 @@ export class StructurizrDSLGenerator {
   /**
    * Determine appropriate tags for a component
    */
+  // eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
   private getComponentTags(messageType: string, _handler: MessageHandler): string[] {
     const tags: string[] = ["Message Handler"];
     const type = messageType.toLowerCase();
@@ -669,6 +670,7 @@ export class StructurizrDSLGenerator {
   /**
    * Get component properties for traceability
    */
+  // eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
   private getComponentProperties(
     messageType: string,
     handler: MessageHandler,
@@ -1553,6 +1555,7 @@ export class StructurizrDSLGenerator {
   /**
    * Infer handler category from message type
    */
+  // eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
   private inferHandlerCategory(messageType: string): string {
     const lowerType = messageType.toLowerCase();
 

@@ -8,7 +8,6 @@
     "@automerge/automerge-repo-network-websocket": "WebSocket transport for automerge-repo \u2014 used by mesh-node and the peer.ts client.",
     "@automerge/automerge-repo-storage-indexeddb": "Browser-side persistent storage adapter for automerge-repo (IndexedDB).",
     "@automerge/automerge-repo-storage-nodefs": "Node-side persistent storage adapter for automerge-repo (filesystem).",
-    "@biomejs/biome": "Linter and formatter \u2014 replaces ESLint + Prettier. Run via `bun run lint`.",
     "@elysiajs/cors": "CORS plugin for example Elysia servers (server/server.ts examples).",
     "@elysiajs/eden": "Type-safe RPC client generator from Elysia routes \u2014 used by polly's elysia integration and example clients.",
     "@elysiajs/html": "HTML response helper for Elysia servers used in example apps.",

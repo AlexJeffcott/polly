@@ -7,7 +7,6 @@ export function createUser(payload: unknown): { id: number; payload: unknown } {
 
 export const getDatabase = () => db;
 
-// biome-ignore lint/complexity/useArrowFunction: a function expression is the case under test
 export const notifyAll = function (): void {
   getLoggerService();
 };

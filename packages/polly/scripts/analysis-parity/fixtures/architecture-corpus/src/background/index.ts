@@ -61,6 +61,6 @@ export const start = () => bus.send({ type: "USER_CREATE" });
 /** @flow ping-flow */
 bus.send("PING");
 
-// biome-ignore format: the annotated function must start on the sender's line
+// prettier-ignore
 bus.send({ type: "PING", reply: /** @flow ping-reply @trigger Pong arrives @description Replies */ function ()
   { return this !== undefined; } });

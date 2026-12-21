@@ -3,9 +3,9 @@
 /**
  * Bans `it.todo`, `test.todo`, `it.failing`, `test.failing` in tests/**.
  *
- * Biome's `noSkippedTests` covers `.skip` and `noFocusedTests` covers
+ * `bun lint`'s `bun:test/no-disabled-tests` covers `.skip` and `bun:test/no-focused-tests` covers
  * `.only`. The `.todo` and `.failing` forms are not covered by either
- * because Biome treats them as legitimate test-runner features, but
+ * because the linter treats them as legitimate test-runner features, but
  * they corrode the "green CI = correct" signal:
  *
  *   - `.todo` looks like coverage but is a no-op. A reader scanning a

@@ -287,7 +287,6 @@ function createState<T>(
     let previousValue = sig.value;
     let isFirstRun = true;
 
-    // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Sync effect requires coordination of multiple state change scenarios
     effect(() => {
       // Read the signal FIRST, before any early return can happen.
       //

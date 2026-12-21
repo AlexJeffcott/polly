@@ -4,10 +4,10 @@
  * Suppression-justification gate.
  *
  * Polly's lint and type configs already block most "look the other way"
- * shortcuts (noExplicitAny, noSkippedTests, noFocusedTests, noConsole,
- * noNonNullAssertion). The remaining escape hatches are the suppression
- * comments themselves: biome-ignore, ts-ignore, ts-expect-error,
- * eslint-disable. Each is a deliberate choice to downgrade a tool's
+ * shortcuts (no-explicit-any, no-disabled-tests, no-focused-tests, no-console,
+ * no-non-null-assertion). The remaining escape hatches are the suppression
+ * comments themselves: eslint-disable, ts-ignore and ts-expect-error.
+ * Each is a deliberate choice to downgrade a tool's
  * verdict on one line.
  *
  * Every new suppression must carry a tracking reference (matching #NNN,
@@ -33,7 +33,7 @@ const BASELINE_PATH = resolve(ROOT, "suppression-baseline.json");
 const SCAN_DIRS = ["src", "tools", "tests", "scripts", "cli"];
 const SCAN_EXTS = ["ts", "tsx", "js", "jsx"];
 // Analysis fixtures are input to the parity harness, not code: a directive
-// there is part of the case under test (it keeps biome from reshaping what
+// there is part of the case under test (it keeps the formatter from reshaping what
 // the golden records), so it has no path to deletion and no ticket.
 const EXCLUDE_PREFIXES = ["scripts/analysis-parity/fixtures/"];
 
@@ -44,7 +44,7 @@ const EXCLUDE_PREFIXES = ["scripts/analysis-parity/fixtures/"];
 // "the ignore directive...") and help text that mentions the keywords
 // do not count.
 const SUPPRESSION_PATTERN =
-  /(?:^|\s)\/\/\s*(?:biome-ignore|@ts-ignore|@ts-expect-error|eslint-disable)\b|^\s*\/?\*+\s*(?:biome-ignore|@ts-ignore|@ts-expect-error|eslint-disable)\b/;
+  /(?:^|\s)\/\/\s*(?:@ts-ignore|@ts-expect-error|eslint-disable)\b|^\s*\/?\*+\s*(?:@ts-ignore|@ts-expect-error|eslint-disable)\b/;
 
 // Acceptable ticket-reference shapes: #NNN, polly#NNN, issue-NNN.
 const TICKET_PATTERN = /(?:polly)?#\d+|issue-\d+/;

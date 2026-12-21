@@ -36,7 +36,7 @@ export class ManifestParser {
       const content = fs.readFileSync(this.manifestPath, "utf-8");
       this.manifestData = readRecord(JSON.parse(content)) ?? null;
     } catch (error) {
-      throw new Error(`Failed to parse manifest.json: ${error}`);
+      throw new Error(`Failed to parse manifest.json: ${error}`, { cause: error });
     }
   }
 

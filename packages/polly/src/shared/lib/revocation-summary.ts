@@ -67,7 +67,8 @@ export function decodeRevocationSummary(bytes: Uint8Array): RevocationSummaryEnt
     raw = JSON.parse(text);
   } catch (err) {
     throw new Error(
-      `decodeRevocationSummary: invalid JSON: ${err instanceof Error ? err.message : String(err)}`
+      `decodeRevocationSummary: invalid JSON: ${err instanceof Error ? err.message : String(err)}`,
+      { cause: err }
     );
   }
   if (!Array.isArray(raw)) {

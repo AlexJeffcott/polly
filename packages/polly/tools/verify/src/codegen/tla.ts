@@ -1002,7 +1002,7 @@ export class TLAGenerator {
     }
   }
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Complex filtering logic needed for optimization
+  // eslint-disable-next-line complexity -- Complex filtering logic needed for optimization
   private addMessageTypes(config: VerificationConfig, analysis: CodebaseAnalysis): void {
     if (analysis.messageTypes.length === 0) {
       // No message types found, skip
@@ -1148,7 +1148,6 @@ export class TLAGenerator {
    * This is the standard approach used in real TLA+ specs (e.g., Paxos, SimpleAllocator).
    * It preserves independent group semantics while using a single SYMMETRY declaration.
    */
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: branches reflect distinct symmetry-group cases
   private addSymmetrySets(symmetryGroups: string[][], validMessageTypes: string[]): void {
     const validTypes = new Set(validMessageTypes);
 
@@ -3623,7 +3622,7 @@ export class TLAGenerator {
    * Generate StateConstraint with per-message bounds support (Tier 1 optimization),
    * bounded exploration (Tier 2 optimization), and user-defined state constraints
    */
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Multiple constraint types require nested conditionals
+  // eslint-disable-next-line complexity -- Multiple constraint types require nested conditionals
   private addStateConstraint(config: VerificationConfig, analysis: CodebaseAnalysis): void {
     const hasPerMessageBounds =
       config.messages.perMessageBounds && Object.keys(config.messages.perMessageBounds).length > 0;
@@ -3924,6 +3923,7 @@ export class TLAGenerator {
     return "NULL";
   }
 
+  // eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
   private inferTLATypeFromAnalysis(fieldAnalysis: FieldAnalysis): string {
     const typeInfo = fieldAnalysis.type;
 
@@ -3997,7 +3997,7 @@ export class TLAGenerator {
     }
   }
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Config type discrimination requires multiple conditionals
+  // eslint-disable-next-line complexity -- Config type discrimination requires multiple conditionals
   private getInitialValue(fieldConfig: FieldConfig): string {
     // Handle abstract fields - use value from bounded Value set
     if ("abstract" in fieldConfig && fieldConfig.abstract === true) {

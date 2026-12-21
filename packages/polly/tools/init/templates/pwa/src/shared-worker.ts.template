@@ -65,7 +65,7 @@ sw.addEventListener("connect", (event) => {
 	});
 });
 
-// biome-ignore lint/suspicious/noExplicitAny: Worker message data is dynamic
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Worker message data is dynamic
 function handleMessage(data: any, sourcePort: MessagePort) {
 	console.log("[Shared Worker] Received:", data);
 
@@ -122,7 +122,7 @@ function handleMessage(data: any, sourcePort: MessagePort) {
 }
 
 // Broadcast message to all connected tabs
-// biome-ignore lint/suspicious/noExplicitAny: Worker message data is dynamic
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Worker message data is dynamic
 function broadcast(message: any) {
 	console.log(
 		`[Shared Worker] Broadcasting to ${ports.length} ports:`,

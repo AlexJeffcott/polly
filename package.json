@@ -26,9 +26,6 @@
   "scripts": {
     "build": "bun run --filter @fairfox/polly build",
     "build:lib": "bun run --filter @fairfox/polly build:lib",
-    "lint": "bun run --filter @fairfox/polly lint",
-    "lint:fix": "bun run --filter @fairfox/polly lint:fix",
-    "format": "bun run --filter @fairfox/polly format",
     "typecheck": "bun run --filter @fairfox/polly typecheck",
     "test": "bun run --filter @fairfox/polly test",
     "test:tiers": "bun run --filter @fairfox/polly test:tiers",

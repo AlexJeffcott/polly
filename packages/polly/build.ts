@@ -273,7 +273,6 @@ async function copyHTML(entry: EntryPoint) {
   }
 }
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Build function requires sequential operations
 async function buildTypeScript() {
   // Group entries by type
   const tsEntries = entryPoints

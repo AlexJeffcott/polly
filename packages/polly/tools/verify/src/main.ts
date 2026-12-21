@@ -698,22 +698,22 @@ async function verifyCommand() {
   try {
     await runFullVerification(configPath);
   } catch (error) {
-    // biome-ignore lint/suspicious/noConsole: CLI tool needs console output for error reporting
+    // eslint-disable-next-line no-console -- CLI tool needs console output for error reporting
     console.error(color("\n❌ Verification error:", COLORS.red));
     if (error instanceof Error) {
-      // biome-ignore lint/suspicious/noConsole: CLI tool needs console output for error reporting
+      // eslint-disable-next-line no-console -- CLI tool needs console output for error reporting
       console.error(color(error.message, COLORS.red));
       if (process.env["POLLY_DEBUG"]) {
-        // biome-ignore lint/suspicious/noConsole: CLI tool needs console output for error reporting
+        // eslint-disable-next-line no-console -- CLI tool needs console output for error reporting
         console.error(color("\nStack trace:", COLORS.gray));
-        // biome-ignore lint/suspicious/noConsole: CLI tool needs console output for error reporting
+        // eslint-disable-next-line no-console -- CLI tool needs console output for error reporting
         console.error(error.stack);
       }
     } else {
-      // biome-ignore lint/suspicious/noConsole: CLI tool needs console output for error reporting
+      // eslint-disable-next-line no-console -- CLI tool needs console output for error reporting
       console.error(String(error));
     }
-    // biome-ignore lint/suspicious/noConsole: CLI tool needs console output for error reporting
+    // eslint-disable-next-line no-console -- CLI tool needs console output for error reporting
     console.error();
     process.exit(1);
   }
@@ -1287,7 +1287,7 @@ function displayHandlerCoverage(reading: HandlerCoverageReading): void {
   );
 }
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Subsystem orchestration requires sequential steps with branching
+// eslint-disable-next-line complexity -- Subsystem orchestration requires sequential steps with branching
 async function runSubsystemVerification(
   config: LegacyVerificationConfig,
   analysis: import("./core/model").CodebaseAnalysis
@@ -1576,7 +1576,7 @@ async function globAbsolute(cwd: string, pattern: string): Promise<string[]> {
  * exploration (StateConstraint keeps the space finite). If TLC times out first,
  * the verdict is inconclusive — reported, never silently passed or failed.
  */
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: a flat per-scenario classify loop — the branches are the verdict surface.
+// eslint-disable-next-line complexity -- a flat per-scenario classify loop — the branches are the verdict surface.
 async function runWitnessVerification(config: UnifiedVerificationConfig): Promise<void> {
   console.log(color("Reachability witnesses (--witness)\n", COLORS.blue));
 

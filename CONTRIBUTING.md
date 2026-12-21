@@ -83,7 +83,7 @@ polly/
 
    This runs:
    - TypeScript type checking
-   - Biome linter
+   - `bun lint` and `bun fmt --check`
    - Unit tests
    - Build verification
 
@@ -99,9 +99,9 @@ polly/
 
 5. **Format and lint**:
    ```bash
-   bun run format                # Format code
-   bun run lint                  # Check linting
-   bun run lint:fix              # Auto-fix lint issues
+   bun fmt                       # Format code (bun fmt --check only checks)
+   bun lint                      # Check linting
+   bun lint --fix                # Auto-fix lint issues
    ```
 
 ### Testing
@@ -236,14 +236,15 @@ if (isSettings(stored.settings)) {
 
 ### Formatting
 
-- Biome handles formatting; see `biome.json`.
+- `bun fmt` handles formatting and import sorting; the settings are in the
+  `[fmt]` section of `bunfig.toml`. Lint rules are in `[lint]`.
 - 2-space indentation.
 - Double quotes for strings.
 - Semicolons always.
 - Trailing commas where ES5 permits them (objects, arrays).
 
-Run `bun run format` before committing — or rely on biome via your
-editor.
+Run `bun fmt` before committing. To silence a lint rule on one line, use
+`// eslint-disable-next-line <rule> -- <reason>`.
 
 ### Naming Conventions
 

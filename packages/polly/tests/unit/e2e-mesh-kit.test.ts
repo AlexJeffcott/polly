@@ -46,9 +46,9 @@ describe("withRelay", () => {
     }
   });
 
-  test("env mode requires SIGNALING_URL", () => {
+  test("env mode requires SIGNALING_URL", async () => {
     Reflect.deleteProperty(process.env, "SIGNALING_URL");
-    expect(withRelay({ mode: "env" })).rejects.toThrow(/SIGNALING_URL/);
+    await expect(withRelay({ mode: "env" })).rejects.toThrow(/SIGNALING_URL/);
   });
 
   test("env mode returns the supplied URL without booting", async () => {

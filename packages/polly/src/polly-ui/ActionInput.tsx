@@ -66,7 +66,7 @@ export type ActionInputProps = PassthroughAttrs & {
   className?: string;
 };
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: two render branches times two variants times five saveOn triggers; branching is inherent to the primitive.
+// eslint-disable-next-line complexity -- two render branches times two variants times five saveOn triggers; branching is inherent to the primitive.
 export function ActionInput(props: ActionInputProps): JSX.Element {
   const variant = props.variant ?? "single";
   const saveOn = props.saveOn ?? "blur";
@@ -113,7 +113,6 @@ export function ActionInput(props: ActionInputProps): JSX.Element {
     if (!live) setMode("view");
   }, [props.value, live]);
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: keyboard handler encodes the saveOn × variant matrix.
   const onKeyDown = (event: TargetedKeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     if (event.key === "Escape") {
       event.preventDefault();
@@ -144,7 +143,6 @@ export function ActionInput(props: ActionInputProps): JSX.Element {
     const rendered = props.renderView ? props.renderView(props.value) : props.value;
     const isEmpty = props.value.length === 0;
     return (
-      // biome-ignore lint/a11y/useSemanticElements: <button> would swallow text selection and add default styling; div with role=button is the inline-edit idiom.
       <div
         {...passthrough}
         class={`${className} ${classes["view"]}`}

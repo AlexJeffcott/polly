@@ -123,7 +123,7 @@ export function TextInput(props: TextInputProps): JSX.Element {
         title={props.title}
         data-polly-input-variant="multi"
         rows={props.rows}
-        // biome-ignore lint/a11y/noAutofocus: opt-in prop — caller requests autofocus explicitly (e.g. form opens to this field).
+        // eslint-disable-next-line jsx-a11y/no-autofocus -- opt-in prop — caller requests autofocus explicitly (e.g. form opens to this field).
         autoFocus={props.autoFocus}
         value={stringValue}
         defaultValue={defaultValue}
@@ -139,7 +139,7 @@ export function TextInput(props: TextInputProps): JSX.Element {
         min={props.min}
         max={props.max}
         step={props.step}
-        // biome-ignore lint/a11y/noAutofocus: opt-in prop — caller requests autofocus explicitly (e.g. form opens to this field).
+        // eslint-disable-next-line jsx-a11y/no-autofocus -- opt-in prop — caller requests autofocus explicitly (e.g. form opens to this field).
         autoFocus={props.autoFocus}
         value={stringValue}
         defaultValue={defaultValue}

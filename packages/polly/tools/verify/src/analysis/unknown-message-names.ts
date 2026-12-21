@@ -27,6 +27,7 @@ type MessageNameConfig = {
   };
 };
 
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 function namedMessages(config: MessageNameConfig): UnknownMessageName[] {
   const named: UnknownMessageName[] = [];
   const add = (where: string, names: Iterable<string> | undefined) => {

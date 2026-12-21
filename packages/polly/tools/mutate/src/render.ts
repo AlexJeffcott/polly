@@ -23,11 +23,11 @@ export function defineImportSpecifier(dir: string): string {
   }
 }
 
-/** Biome's default line width; a longer line is left one-element-per-line. */
+/** `printWidth` in bunfig.toml; a longer line is left one-element-per-line. */
 const LINE_WIDTH = 100;
 
 /**
- * Render a value as a TypeScript object literal in the shape biome's formatter
+ * Render a value as a TypeScript object literal in the shape `bun fmt`
  * produces: unquoted keys, trailing commas, and an array of primitives on one
  * line when it fits in LINE_WIDTH, so `polly mutate init` passes `polly lint`.
  */

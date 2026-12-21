@@ -1034,7 +1034,7 @@ if (JSON_OUT) {
       log(`  --fix: left ${r.file} unchanged; the removals together ${why}`);
     }
     if (result.fixed.length > 0) {
-      log("  --fix: run `bun run typecheck` and `biome check --write` (imports may now be unused)");
+      log("  --fix: run `bun run typecheck` and `bun lint --fix` (imports may now be unused)");
     }
   }
   if (UPDATE) log(`  --update: wrote ${violations.length} entr(ies) to casts-baseline.json`);

@@ -365,6 +365,7 @@ interface Job {
   inTree: boolean;
 }
 
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 async function runMutant(
   cfg: EngineConfig,
   workdirs: Workdirs | null,

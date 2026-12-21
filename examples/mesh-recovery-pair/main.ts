@@ -94,13 +94,13 @@ function refuseIfFalsePositiveConditions(args: {
     );
   }
   if (reasons.length > 0) {
-    // biome-ignore lint/suspicious/noConsole: Example output to stderr is the user-visible refusal message.
+    // eslint-disable-next-line no-console -- Example output to stderr is the user-visible refusal message.
     console.error("[mesh-recovery-pair] REFUSING TO RUN — false-positive surface detected:");
     for (const reason of reasons) {
-      // biome-ignore lint/suspicious/noConsole: Example output to stderr is the user-visible refusal message.
+      // eslint-disable-next-line no-console -- Example output to stderr is the user-visible refusal message.
       console.error(`  - ${reason}`);
     }
-    // biome-ignore lint/suspicious/noConsole: Example output to stderr is the user-visible refusal message.
+    // eslint-disable-next-line no-console -- Example output to stderr is the user-visible refusal message.
     console.error(
       "\nThe ticket explicitly forbids running under these conditions because\n" +
         "the existing working e2e in fairfox already passes under them while the\n" +
@@ -264,6 +264,7 @@ async function waitFor(
   return false;
 }
 
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 async function main(): Promise<void> {
   refuseIfFalsePositiveConditions({
     cliFillerCount: FILLER_KNOWN_PEERS,
@@ -404,7 +405,7 @@ async function main(): Promise<void> {
 }
 
 main().catch((err) => {
-  // biome-ignore lint/suspicious/noConsole: Top-level unhandled rejection prints to stderr by design.
+  // eslint-disable-next-line no-console -- Top-level unhandled rejection prints to stderr by design.
   console.error("[mesh-recovery-pair] fatal error:", err);
   process.exit(1);
 });

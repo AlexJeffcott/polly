@@ -324,7 +324,6 @@ export class MeshNetworkAdapter extends NetworkAdapter {
   // mesh-diagnostics; the per-branch mapping is the contract that module
   // advertises, which is why the function reads as seven sequential
   // checks rather than a collapsed helper.
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: seven silent-drop branches each emit one typed diagnostic — the per-branch contract is the source of truth the mesh-diagnostics stream advertises.
   private tryUnwrap(message: Message): Message | undefined {
     if (!message.data) return undefined;
 

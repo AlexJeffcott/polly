@@ -407,6 +407,7 @@ describe("$meshState — concurrent first-time seed race (#113)", () => {
    * Setting `POLLY_113_DISABLE_FIX=1` in the environment falsifies the fix and
    * restores the fresh-actor behaviour — used by this test's pre-fix arm to
    * prove the test actually catches the regression. */
+  // eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
   test("both peers' per-key writes survive after sync over a loopback", async () => {
     type UserDirectory = VersionedDoc & {
       users: Record<string, { name: string }>;
@@ -498,6 +499,7 @@ describe("$meshState — concurrent first-time seed race (#113)", () => {
    * With the deterministic seed (#113) phone's seed bytes are
    * byte-identical to admin's, so Automerge dedupes on merge and
    * admin's write survives onto phone's view. */
+  // eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
   test("late-joining peer with empty storage receives admin's write (#112 ordering)", async () => {
     type UserDirectory = VersionedDoc & {
       users: Record<string, { name: string; revoked?: boolean }>;

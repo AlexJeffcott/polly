@@ -184,11 +184,11 @@ export function createPollyClient<T extends AnyElysia>(
       });
 
       ws.addEventListener("error", (error) => {
-        // biome-ignore lint/suspicious/noConsole: Error logging is intentional
+        // eslint-disable-next-line no-console -- Error logging is intentional
         console.error("[Polly] WebSocket error:", error);
       });
     } catch (error) {
-      // biome-ignore lint/suspicious/noConsole: Error logging is intentional
+      // eslint-disable-next-line no-console -- Error logging is intentional
       console.error("[Polly] Failed to create WebSocket:", error);
     }
   }
@@ -263,7 +263,7 @@ export function createPollyClient<T extends AnyElysia>(
         if (metadata?.clock) clock.update(metadata.clock);
         runClientEffect(req.method, req.path, req.body, result, metadata?.clock ?? clock.now());
       } catch (error) {
-        // biome-ignore lint/suspicious/noConsole: Error logging is intentional
+        // eslint-disable-next-line no-console -- Error logging is intentional
         console.error("[Polly] Failed to replay request:", req, error);
         // Re-queue on failure
         clientState.queuedRequests.value.push(req);

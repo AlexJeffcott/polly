@@ -74,7 +74,7 @@ async function main() {
 
   const docker = new DockerRunner();
   if (!(await docker.isDockerAvailable()) || !(await docker.hasImage())) {
-    // biome-ignore lint/suspicious/noConsole: e2e script needs console output
+    // eslint-disable-next-line no-console -- e2e script needs console output
     console.error(
       "❌ Docker or the polly-tla:latest image is unavailable. Build it via `polly verify` setup first."
     );

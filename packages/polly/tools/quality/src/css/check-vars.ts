@@ -46,7 +46,6 @@ export async function checkCssVars(options: CssVarsOptions): Promise<CssCheckRes
   // Pass 2 — scan var(--name) references
   await walkDirectory(
     rootDir,
-    // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: nested for + matchAll per file is linear and readable as written.
     async (full) => {
       if (full.endsWith(".css.d.ts")) return;
       if (!scanExts.some((ext) => full.endsWith(ext))) return;

@@ -45,7 +45,7 @@ describe("gallery registry coverage", () => {
   test("no section covers something outside the registry", () => {
     // `extra` used to be allowed to hold Tabs and OverlayRoot: both were real
     // polly-ui exports that the registry generator dropped, because it read
-    // only the first member of each export brace and biome's sort put a `type`
+    // only the first member of each export brace and the formatter's sort put a `type`
     // keyword and a lowercase helper at the head of theirs. The generator reads
     // every member now, so the registry covers every exported component and
     // this set is empty. An entry here is a `component` field that matches no
