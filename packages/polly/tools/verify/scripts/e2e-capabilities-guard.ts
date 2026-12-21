@@ -18,6 +18,7 @@
 import { copyFileSync, existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+
 import { analyzeCodebase } from "../../analysis/src";
 import { generateTLA } from "../src/codegen/tla";
 import { DockerRunner } from "../src/runner/docker";
@@ -74,7 +75,7 @@ async function main() {
 
   const docker = new DockerRunner();
   if (!(await docker.isDockerAvailable()) || !(await docker.hasImage())) {
-    // biome-ignore lint/suspicious/noConsole: e2e script needs console output
+    // eslint-disable-next-line no-console -- e2e script needs console output
     console.error(
       "❌ Docker or the polly-tla:latest image is unavailable. Build it via `polly verify` setup first."
     );

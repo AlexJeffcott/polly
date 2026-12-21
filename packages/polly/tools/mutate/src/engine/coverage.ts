@@ -38,6 +38,7 @@
 import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
 import { isRecord } from "../../../../src/shared/lib/guards";
 import { type JunitCase, parseJunit, testId } from "./junit.ts";
 import { instrument } from "./probes.ts";
@@ -59,8 +60,7 @@ export interface MutantCoverage {
 }
 
 export type TargetCoverage =
-  | { kind: "dynamic"; mutants: Record<string, MutantCoverage> }
-  | { kind: "static"; reason: string };
+  { kind: "dynamic"; mutants: Record<string, MutantCoverage> } | { kind: "static"; reason: string };
 
 export interface CoverageTest extends TestRef {
   /** The full name `bun test -t` matches. */

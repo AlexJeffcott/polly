@@ -14,7 +14,9 @@
  */
 
 import type { ComponentChildren, JSX } from "preact";
+
 import { collectPassthrough, type PassthroughAttrs } from "./internal/passthrough.ts";
+
 import classes from "./Output.module.css";
 
 export type OutputProps = PassthroughAttrs & {

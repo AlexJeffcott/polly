@@ -6,12 +6,14 @@
  */
 
 import { afterEach, beforeEach, expect, test } from "bun:test";
+
 import {
   createMockAdapters,
   createMockPort,
   type MockLogger,
   type MockRuntime,
 } from "@fairfox/polly/test";
+
 import { LogStore } from "@/background/log-store";
 import { MessageRouter } from "@/background/message-router";
 import type { ExtensionAdapters } from "@/shared/adapters";

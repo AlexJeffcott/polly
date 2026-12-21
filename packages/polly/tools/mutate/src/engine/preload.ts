@@ -31,7 +31,9 @@
  * BDD runner drains the list itself.
  */
 import { readFileSync, writeFileSync } from "node:fs";
+
 import { plugin } from "bun";
+
 import { exactly, loaderFor, mutatedText, parseSpan } from "./mutant-text.ts";
 
 const target = process.env["POLLY_MUTATE_FILE"];

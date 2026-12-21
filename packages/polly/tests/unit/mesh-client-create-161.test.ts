@@ -18,16 +18,18 @@
  * lifecycle wired onto the network adapter.
  */
 import { afterEach, describe, expect, test } from "bun:test";
+
 import {
   type Message,
   NetworkAdapter,
   type PeerId,
   type StorageAdapterInterface,
 } from "@automerge/automerge-repo/slim";
+
 import { generateDocumentKey } from "@/shared/lib/encryption";
 import {
-  type CreateMeshClientOptions,
   createMeshClient,
+  type CreateMeshClientOptions,
   type MeshClient,
 } from "@/shared/lib/mesh-client";
 import { type MeshDiagnostic, subscribeToMeshDiagnostics } from "@/shared/lib/mesh-diagnostics";
@@ -42,6 +44,7 @@ import { meshWebRTCAdapterInternals } from "@/shared/lib/mesh-webrtc-adapter";
 import { createRevocation, encodeRevocation } from "@/shared/lib/revocation";
 import { encodeRevocationSummary } from "@/shared/lib/revocation-summary";
 import { generateSigningKeyPair, type SigningKeyPair } from "@/shared/lib/signing";
+
 import { peerId as asPeerId } from "./helpers/branded";
 
 // ─── Fakes ───────────────────────────────────────────────────────────────────

@@ -10,6 +10,7 @@
  *   - expand each Scenario Outline into one concrete scenario per Examples row.
  */
 import type { GherkinDocument, Rule, Scenario } from "@cucumber/messages";
+
 import { BDD_FEATURE, loadToolPackage } from "../../tool-deps/src/index.ts";
 import type { ParsedFeature, ParsedScenario, ParsedStep, StepKeyword } from "./types.ts";
 
@@ -91,6 +92,7 @@ function fillTable(table: RawTable, headers: string[], cells: string[]): RawTabl
 }
 
 /** A plain scenario, or one concrete scenario per Scenario Outline Examples row. */
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 function buildScenarios(sc: Scenario): ParsedScenario[] {
   const baseSteps = sc.steps ?? [];
   const tags = tagNames(sc.tags);

@@ -8,8 +8,10 @@
 
 import { effect } from "@preact/signals";
 import { useEffect, useRef } from "preact/hooks";
+
 import { hasOpenOverlay } from "../actions/overlay.ts";
 import { acquireScrollLock } from "./internal/scroll-lock.ts";
+
 import classes from "./OverlayRoot.module.css";
 
 export function OverlayRoot() {

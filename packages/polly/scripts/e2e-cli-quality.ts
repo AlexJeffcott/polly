@@ -25,6 +25,7 @@ export const capability = "cli.quality" as const;
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+
 import { runCli, withTempDir } from "../tools/test/src/e2e-cli";
 import { assert, selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";
 

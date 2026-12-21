@@ -13,7 +13,9 @@
  */
 
 import { describe, expect, test } from "bun:test";
+
 import type { Message } from "@automerge/automerge-repo/slim";
+
 import {
   type MeshSignalingTransport,
   MeshWebRTCAdapter,
@@ -22,6 +24,7 @@ import {
   type SyncProgressEvent,
 } from "@/shared/lib/mesh-webrtc-adapter";
 import { chunkSyncMessage } from "@/shared/lib/sync-fragment";
+
 import { documentId, peerId } from "./helpers/branded";
 
 function createSignalingStub(): MeshSignalingTransport {

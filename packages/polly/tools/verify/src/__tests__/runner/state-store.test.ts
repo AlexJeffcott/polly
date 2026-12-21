@@ -6,6 +6,7 @@
  */
 
 import { describe, expect, test } from "bun:test";
+
 import { PackedStateStore, StateCodec } from "../../checker/state-store";
 
 function state(...ids: number[]): Int32Array {

@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test";
+
 import type { PeerId } from "@automerge/automerge-repo";
+
 import { MemoryBlobCache } from "@/shared/lib/blob-cache";
 import { computeBlobHash, createBlobRef } from "@/shared/lib/blob-ref";
 import type { BlobProgressEvent } from "@/shared/lib/blob-store";

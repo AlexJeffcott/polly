@@ -16,12 +16,14 @@
  */
 
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import {
   type MeshIceCandidate,
   type MeshSignalingTransport,
   MeshWebRTCAdapter,
   meshWebRTCAdapterInternals,
 } from "@/shared/lib/mesh-webrtc-adapter";
+
 import { peerId } from "./helpers/branded";
 
 type SentSignal = { target: string; payload: { kind: string; [k: string]: unknown } };

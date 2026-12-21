@@ -3,7 +3,9 @@
  */
 import { availableParallelism } from "node:os";
 import { dirname, join, resolve } from "node:path";
+
 import { Glob } from "bun";
+
 import type { MutateArgs } from "./args.ts";
 import type { MutateConfig } from "./config.ts";
 import { isContractsMode, MUTATION_CONFIG_FILE, type MutationConfig } from "./define.ts";
@@ -119,6 +121,7 @@ function resolveContracts(flag: string | undefined, config: MutationConfig): Con
 }
 
 /** The engine's config from the loaded mutation config plus CLI flags (flags win). */
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 export async function engineConfigFor(cfg: MutateConfig, args: MutateArgs): Promise<EngineConfig> {
   if (!cfg.mutation) {
     throw new Error(

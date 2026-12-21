@@ -41,8 +41,8 @@ import {
   decodeSignedEnvelope,
   encodeSignedEnvelope,
   openEnvelope as openSignedEnvelope,
-  type SigningKeyPair,
   signEnvelope,
+  type SigningKeyPair,
 } from "./signing";
 
 /** Current revocation-record format version. */

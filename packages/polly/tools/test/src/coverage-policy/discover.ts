@@ -11,6 +11,7 @@
 
 import { existsSync } from "node:fs";
 import { isAbsolute, join, resolve } from "node:path";
+
 import type { CoverageConfig } from "./types";
 
 export interface LoadedConfig {

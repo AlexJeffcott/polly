@@ -2,6 +2,7 @@
 // 50 tests for compound assignment detection
 
 import { describe, expect, test } from "bun:test";
+
 import { TLAGenerator } from "../../codegen/tla";
 import type { CodebaseAnalysis, StateAssignment, VerificationConfig } from "../../types";
 

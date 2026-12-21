@@ -25,6 +25,7 @@
  */
 import type { Database } from "bun:sqlite";
 import { createHash } from "node:crypto";
+
 import { isRecord } from "../../../src/shared/lib/guards";
 import { buildDb, loadMutationReport, queryAll } from "./ingest.ts";
 
@@ -136,7 +137,6 @@ function staleReason(
   return null;
 }
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: a linear join of signals against decisions — clearer as one pass than split.
 export async function status(db: Database, logPath: string = DEFAULT_LOG): Promise<string> {
   const signals = fileSignals(db);
   const decisions = await loadDecisions(logPath);

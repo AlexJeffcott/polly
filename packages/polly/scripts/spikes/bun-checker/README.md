@@ -7,8 +7,8 @@ as `polly verify --engine bun`; its CLI for the scripts here is
 `scripts/e2e-verify-bun-parity.ts` (tier case `verify.bun-parity`), and
 `tlc-counts.json` became `scripts/e2e-verify-bun-parity.counts.json`. What
 stays here is the history: the hand-written minimal checker (`check.ts`), the
-bench scripts and their logs. `scripts/spikes` is excluded from typecheck, biome and semgrep
-(`packages/polly/tsconfig.json`, `biome.json`, `scripts/check.ts`), not from
+bench scripts and their logs. `scripts/spikes` is excluded from typecheck, `bun lint`, `bun fmt` and semgrep
+(`packages/polly/tsconfig.json`, `bunfig.toml`, `scripts/check.ts`), not from
 the casts gate.
 
 An explicit-state breadth-first checker for the TLA+ spec that `polly verify`

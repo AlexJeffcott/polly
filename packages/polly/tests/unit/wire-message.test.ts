@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { messageFromWireHeader } from "@/shared/lib/wire-message";
 
 const data = new Uint8Array([1, 2]);

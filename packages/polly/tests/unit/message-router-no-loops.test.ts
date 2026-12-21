@@ -6,11 +6,13 @@
  */
 
 import { beforeEach, expect, test } from "bun:test";
+
 import {
   createMockAdapters,
   createMockPort,
   type MockExtensionAdapters,
 } from "@fairfox/polly/test";
+
 import { MessageRouter } from "@/background/message-router";
 import { MessageBus } from "@/shared/lib/message-bus";
 import { ALL_CONTEXTS, type ExtensionMessage } from "@/shared/types/messages";
@@ -32,7 +34,7 @@ beforeEach(() => {
 // Prove: No Infinite Loops When Routing Messages
 // ============================================================================
 
-test("Routing a message does NOT cause infinite loop", () => {
+test("Routing a message does NOT cause infinite loop", async () => {
   const port = createMockPort("content-123");
   for (const listener of adapters.runtime._connectListeners) {
     listener(port);
@@ -52,7 +54,7 @@ test("Routing a message does NOT cause infinite loop", () => {
   });
 
   // Should resolve without error
-  expect(routePromise).resolves.toBeUndefined();
+  await expect(routePromise).resolves.toBeUndefined();
 });
 
 test("Multiple sequential routes do NOT cause loops", async () => {
@@ -78,7 +80,7 @@ test("Multiple sequential routes do NOT cause loops", async () => {
   expect(true).toBe(true);
 });
 
-test("Broadcasting does NOT cause infinite loop", () => {
+test("Broadcasting does NOT cause infinite loop", async () => {
   const port1 = createMockPort("content-111");
   const port2 = createMockPort("content-222");
   const port3 = createMockPort("devtools-111");
@@ -109,7 +111,7 @@ test("Broadcasting does NOT cause infinite loop", () => {
   });
 
   // Just verify it completes without throwing (no infinite loop)
-  expect(broadcastPromise).resolves.toBeDefined();
+  await expect(broadcastPromise).resolves.toBeDefined();
 });
 
 test("Routing to multiple targets sequentially does NOT loop", async () => {

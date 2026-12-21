@@ -42,6 +42,7 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import { stripVTControlCharacters } from "node:util";
+
 import { selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";
 import { fullModel } from "../tools/visualize/src/__tests__/declared-model.fixture";
 import { readDeclaredModel } from "../tools/visualize/src/model/check";

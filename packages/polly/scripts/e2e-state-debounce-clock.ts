@@ -46,7 +46,9 @@ export const capability = "state.debounce-clock" as const;
 
 import { rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+
 import puppeteer, { type Browser, type Page } from "puppeteer";
+
 import { assert, selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";
 
 const packageRoot = resolve(import.meta.dir, "..");

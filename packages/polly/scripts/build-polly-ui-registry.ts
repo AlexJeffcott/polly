@@ -112,7 +112,7 @@ function parseTokens(themeCss: string): TokenEntry[] {
 function parseComponentNames(indexTs: string): string[] {
   // Read EVERY member of each `export { … } from "./X.tsx";` block, not just
   // the first. Reading only the first silently lost a component whenever
-  // biome's alphabetical sort put something else at the head of the brace:
+  // the formatter's alphabetical sort put something else at the head of the brace:
   // `export { type Tab, Tabs, … }` led with the `type` keyword and
   // `export { getOverlayRootNode, OverlayRoot }` with a lowercase helper, so
   // Tabs and OverlayRoot were exported and absent from the registry — and the
@@ -238,11 +238,11 @@ async function main(): Promise<void> {
   const output = emitOutput(tokens, components);
   await writeFile(OUTPUT_PATH, output, "utf8");
 
-  // Format the output through biome so re-running the generator does
+  // Format the output through bun fmt so re-running the generator does
   // not churn against the project's canonical TS style (unquoted keys,
   // trailing commas). Without this, every regen flips the file back to
   // JSON.stringify shape and lint fails.
-  await $`bunx @biomejs/biome format --write ${OUTPUT_PATH}`.quiet();
+  await $`bun fmt --no-script ${OUTPUT_PATH}`.quiet();
 
   process.stdout.write(
     `polly-ui registry: ${tokens.length} token(s), ${components.length} component(s) → ${OUTPUT_PATH}\n`

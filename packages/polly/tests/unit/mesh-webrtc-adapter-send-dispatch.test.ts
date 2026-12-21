@@ -15,7 +15,9 @@
  */
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+
 import type { Message } from "@automerge/automerge-repo/slim";
+
 import { generateDocumentKey } from "@/shared/lib/encryption";
 import { clearMeshDiagnosticListeners, recordMeshDiagnostics } from "@/shared/lib/mesh-diagnostics";
 import {
@@ -32,6 +34,7 @@ import {
 } from "@/shared/lib/mesh-webrtc-adapter";
 import { generateSigningKeyPair } from "@/shared/lib/signing";
 import { chunkSyncMessage } from "@/shared/lib/sync-fragment";
+
 import { documentId, peerId } from "./helpers/branded";
 import { instanceOf } from "./helpers/instance";
 

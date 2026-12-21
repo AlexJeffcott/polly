@@ -1,5 +1,6 @@
 // Test fixture: WebSocket server entry point
 import { WebSocketServer } from "ws";
+
 import type { ServerState } from "./types/state";
 
 const server = new WebSocketServer({ port: 8080 });

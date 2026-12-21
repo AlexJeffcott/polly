@@ -6,6 +6,7 @@
 // the live path and is covered by codegen/__tests__/capability-invariants.ts.
 
 import { describe, expect, test } from "bun:test";
+
 import { TLAGenerator } from "../../codegen/tla";
 import type { CodebaseAnalysis, VerificationConfig } from "../../types";
 

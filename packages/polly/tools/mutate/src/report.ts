@@ -13,6 +13,7 @@
  * file level (stable identity); case level is the drill-down.
  */
 import type { Database } from "bun:sqlite";
+
 import { buildDb, loadMutationReport, queryAll, queryGet, type SqlRow } from "./ingest.ts";
 
 type SubsumedCase = { file: string; name: string; total: number };
@@ -135,7 +136,6 @@ function contractsSection(db: Database, p: (s?: string) => void): void {
 }
 
 /** Greedy set cover: smallest set of `units` whose kill-sets cover all killed mutants. */
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: a textbook greedy set-cover loop — clearer whole than split.
 function greedyCover(units: Map<string, Set<string>>, universe: Set<string>): string[] {
   const remaining = new Set(universe);
   const chosen: string[] = [];
@@ -159,7 +159,7 @@ function greedyCover(units: Map<string, Set<string>>, universe: Set<string>): st
   return chosen;
 }
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one report builder emitting all sections in order — splitting would scatter the shared db/out.
+// eslint-disable-next-line complexity -- one report builder emitting all sections in order — splitting would scatter the shared db/out.
 export function report(db: Database, opts: { matrixComplete?: boolean } = {}): string {
   // Defaults to true so `report(db)` is byte-identical to before (the parity
   // guard depends on this). When false — the kill matrix is partial (an

@@ -9,6 +9,7 @@
 
 import { type DocumentId, interpretAsDocumentId } from "@automerge/automerge-repo/slim";
 import nacl from "tweetnacl";
+
 import { deriveDocumentIdWith } from "./derive-document-id-core";
 
 /**

@@ -12,7 +12,9 @@
  */
 
 import { afterEach, describe, expect, test } from "bun:test";
+
 import type { PeerId } from "@automerge/automerge-repo";
+
 import type { BlobRef } from "@/shared/lib/blob-ref";
 import { computeBlobHash } from "@/shared/lib/blob-ref";
 import { type BlobTransport, createBlobStore } from "@/shared/lib/blob-store-impl";

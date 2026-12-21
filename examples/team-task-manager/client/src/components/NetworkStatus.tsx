@@ -1,4 +1,5 @@
 import { Surface } from "@fairfox/polly/ui";
+
 import { isOnline, isSyncing, pendingSync, syncStatus } from "../network";
 
 export function NetworkStatus() {

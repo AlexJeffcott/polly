@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { type CheckRunResult, digestRun, summariseRunReport } from "@fairfox/polly/quality";
 
 function r(id: string, ok: boolean, messages: string[] = []): CheckRunResult {

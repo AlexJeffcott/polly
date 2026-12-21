@@ -20,6 +20,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+
 import { pollyUiComponents } from "../../../src/polly-ui/registry.generated.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));

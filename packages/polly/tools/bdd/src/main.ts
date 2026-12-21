@@ -11,6 +11,7 @@
  * Thin verb dispatcher over the reusable functions in this directory.
  */
 import { resolve } from "node:path";
+
 import { parseBddArgs } from "./args.ts";
 import { checkAgainstVerify } from "./check-verify.ts";
 import { resolveBddConfig } from "./config.ts";
@@ -42,7 +43,7 @@ Scenarios tagged @formal cover precondition-only behaviour (requires() is a
 runtime no-op) — the runner defers them; 'polly verify' checks them, since the
 requires() guard is extracted into the TLA+ model.`;
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: a flat verb dispatcher — the branches are the command surface.
+// eslint-disable-next-line complexity -- a flat verb dispatcher — the branches are the command surface.
 async function main(): Promise<number> {
   const args = parseBddArgs(process.argv.slice(2));
   if (args.help || args.verb === "help") {

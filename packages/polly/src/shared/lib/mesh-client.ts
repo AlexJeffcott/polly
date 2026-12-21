@@ -21,6 +21,7 @@
  */
 
 import { type PeerId, Repo, type StorageAdapterInterface } from "@automerge/automerge-repo/slim";
+
 import { toPeerId } from "./branded";
 import type { KeyringStorage } from "./keyring-storage";
 import { emitMeshDiagnostic } from "./mesh-diagnostics";
@@ -862,6 +863,7 @@ export interface MeshClient {
  * connection is open and the Repo is ready to mutate documents; WebRTC
  * peer connections negotiate asynchronously in the background.
  */
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 export async function createMeshClient(options: CreateMeshClientOptions): Promise<MeshClient> {
   const keyringSource = await resolveKeyringSource(options.keyring);
   const keyring = keyringSource();

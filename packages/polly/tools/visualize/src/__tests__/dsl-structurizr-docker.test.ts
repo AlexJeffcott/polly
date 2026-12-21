@@ -9,6 +9,7 @@ import { spawnSync } from "node:child_process";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
+
 import type { ArchitectureAnalysis, ContextInfo } from "../../../analysis/src/types/architecture";
 import type { MessageHandler } from "../../../analysis/src/types/core";
 import { generateStructurizrDSL, type StructurizrDSLOptions } from "../codegen/structurizr";
@@ -150,9 +151,13 @@ const cases: Array<[string, ArchitectureAnalysis, StructurizrDSLOptions?]> = [
 
 describe.skipIf(!dockerAvailable())("Structurizr accepts the generated DSL", () => {
   for (const [name, input, options] of cases) {
-    test(name, () => {
-      expect(validate(name, generateStructurizrDSL(input, options))).toEqual([]);
-    }, 120_000);
+    test(
+      name,
+      () => {
+        expect(validate(name, generateStructurizrDSL(input, options))).toEqual([]);
+      },
+      120_000
+    );
   }
 
   test("ADRs", () => {

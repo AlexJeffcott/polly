@@ -10,6 +10,7 @@ import { validateShape } from "@fairfox/polly";
 import type { MessageBus } from "@fairfox/polly/message-bus";
 import { $sharedState } from "@fairfox/polly/state";
 import { ensures, requires } from "@fairfox/polly/verify";
+
 import type { AllMessages, Bookmark, Settings } from "../shared/types/messages";
 
 // Application state with automatic persistence and validation
@@ -33,7 +34,7 @@ export const settings = $sharedState<Settings>(
       apiEndpoint: "string",
       refreshInterval: "number",
     }),
-  },
+  }
 );
 
 export const bookmarks = $sharedState<Bookmark[]>("bookmarks", []);
@@ -51,14 +52,12 @@ export const loginState = $sharedState<{
   {
     loggedIn: false,
   },
-  { verify: true }, // Enable verification tracking
+  { verify: true } // Enable verification tracking
 );
 
 // Enhancement #1: Export verification state - automatically syncs with loginState
 if (!loginState.verify) {
-  throw new Error(
-    "Verification mirror not created - ensure verify: true is set",
-  );
+  throw new Error("Verification mirror not created - ensure verify: true is set");
 }
 export const state = loginState.verify;
 
@@ -105,10 +104,7 @@ export function registerHandlers(bus: MessageBus<AllMessages>): void {
     loginState.value = { loggedIn: true, username };
 
     // Postcondition - verify login state was updated
-    ensures(
-      loginState.value.loggedIn === true,
-      "User must be logged in after login",
-    );
+    ensures(loginState.value.loggedIn === true, "User must be logged in after login");
 
     return {
       success: true,
@@ -126,10 +122,7 @@ export function registerHandlers(bus: MessageBus<AllMessages>): void {
     loginState.value = { loggedIn: false };
 
     // Postcondition - verify logout state
-    ensures(
-      loginState.value.loggedIn === false,
-      "User must be logged out after logout",
-    );
+    ensures(loginState.value.loggedIn === false, "User must be logged out after logout");
 
     return { success: true };
   });
@@ -137,10 +130,7 @@ export function registerHandlers(bus: MessageBus<AllMessages>): void {
   // Bookmark management
   bus.on("BOOKMARK_ADD", async (payload) => {
     // Precondition: must be logged in to add bookmarks
-    requires(
-      loginState.value.loggedIn === true,
-      "Must be logged in to add bookmarks",
-    );
+    requires(loginState.value.loggedIn === true, "Must be logged in to add bookmarks");
 
     const { url, title } = payload;
 
@@ -160,10 +150,7 @@ export function registerHandlers(bus: MessageBus<AllMessages>): void {
     bookmarkCount.value++;
     // $sharedState automatically persists to storage
 
-    ensures(
-      bookmarkCount.value > 0,
-      "Bookmark count must be positive after add",
-    );
+    ensures(bookmarkCount.value > 0, "Bookmark count must be positive after add");
 
     return { success: true, bookmark };
   });
@@ -207,10 +194,7 @@ export function registerHandlers(bus: MessageBus<AllMessages>): void {
   // Settings management
   bus.on("SETTINGS_UPDATE", async (payload) => {
     // Precondition: must be logged in to update settings
-    requires(
-      loginState.value.loggedIn === true,
-      "Must be logged in to update settings",
-    );
+    requires(loginState.value.loggedIn === true, "Must be logged in to update settings");
 
     // Strip the message type so it is not stored as a setting.
     const { type: _type, ...updates } = payload;

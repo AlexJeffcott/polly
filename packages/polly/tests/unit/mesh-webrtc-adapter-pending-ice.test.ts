@@ -25,6 +25,7 @@
  */
 
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import { isRecord } from "@/shared/lib/guards";
 import {
   type MeshPeerConnectionConstructor,

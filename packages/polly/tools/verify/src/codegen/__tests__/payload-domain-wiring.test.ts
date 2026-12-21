@@ -3,6 +3,7 @@
 // via a `param:X` assignment.
 
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import type { CodebaseAnalysis, VerificationConfig } from "../../types";
 import { TLAGenerator } from "../tla";
 
@@ -200,7 +201,7 @@ describe("PayloadType domain wiring (issue #72)", () => {
       },
     ];
 
-    expect(generator.generate(config, baseAnalysis)).rejects.toThrow(
+    await expect(generator.generate(config, baseAnalysis)).rejects.toThrow(
       /PayloadType conflict.*"value".*SET_STATUS.*SET_VOLUME/s
     );
   });

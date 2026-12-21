@@ -22,12 +22,14 @@
 
 import { useSignal } from "@preact/signals";
 import type { JSX } from "preact";
+
 import { Dropdown } from "./Dropdown.tsx";
 import { dispatchAction } from "./internal/dispatch-action.ts";
 import { collectPassthrough, type PassthroughAttrs } from "./internal/passthrough.ts";
 import { SelectTrigger } from "./internal/select-trigger.tsx";
-import classes from "./Select.module.css";
 import type { SelectOption } from "./Select.tsx";
+
+import classes from "./Select.module.css";
 
 export type ActionSelectProps = PassthroughAttrs & {
   /** Current value — matched against `options` to render the trigger label. */

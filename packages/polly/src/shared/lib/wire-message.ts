@@ -5,6 +5,7 @@
  */
 
 import type { Message } from "@automerge/automerge-repo/slim";
+
 import { toDocumentId, toPeerId } from "./branded";
 import { isRecord, readString } from "./guards";
 

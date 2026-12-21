@@ -4,9 +4,11 @@
 
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import * as path from "node:path";
+
 import type { Node, SourceFile } from "typescript-7/ast";
 import { isCallExpression, isIdentifier } from "typescript-7/ast/is";
 import type { Type } from "typescript-7/async";
+
 import { type AnalysisProgram, AnalysisSession, isDefinitionSite } from "../analysis-program";
 import {
   forEachDescendant,

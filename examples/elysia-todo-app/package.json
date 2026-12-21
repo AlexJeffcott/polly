@@ -10,14 +10,10 @@
     "test": "bun test",
     "test:server": "bun run --filter server test",
     "test:client": "bun run --filter client test",
-    "lint": "biome check .",
-    "lint:fix": "biome check --write .",
-    "format": "biome format --write .",
     "typecheck": "bun run --filter server typecheck && bun run --filter client typecheck",
     "verify": "bun run --filter server verify"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.4",
-    "@types/bun": "1.4.4"
+    "@types/bun": "1.5.0"
   }
 }

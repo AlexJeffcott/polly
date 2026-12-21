@@ -4,6 +4,7 @@
 // scripts/e2e-bdd-witness.ts (with a falsification gate).
 
 import { describe, expect, test } from "bun:test";
+
 import {
   bareFieldRenderer,
   bddPredicateToTLA,
@@ -14,9 +15,9 @@ import {
   parseModuleName,
   routeWitness,
   WITNESS_INVARIANT,
-  WitnessTranslationError,
   witnessPolarity,
   witnessSpecLocation,
+  WitnessTranslationError,
   witnessVerdict,
 } from "../witness";
 

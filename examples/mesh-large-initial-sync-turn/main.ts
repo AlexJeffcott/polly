@@ -56,12 +56,9 @@ import { createHmac } from "node:crypto";
 import { existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { resolve as resolvePath } from "node:path";
+
 import * as Automerge from "@automerge/automerge";
-import type {
-  AutomergeUrl,
-  DocHandle,
-  DocumentId,
-} from "@automerge/automerge-repo/slim";
+import type { AutomergeUrl, DocHandle, DocumentId } from "@automerge/automerge-repo/slim";
 import { signalingServer } from "@fairfox/polly/elysia";
 import {
   createMeshClient,
@@ -71,7 +68,7 @@ import {
   type MeshClient,
   type MeshKeyring,
 } from "@fairfox/polly/mesh";
-import { type Subprocess, spawn } from "bun";
+import { spawn, type Subprocess } from "bun";
 import { Elysia } from "elysia";
 import { RTCPeerConnection as WeriftRTCPeerConnection } from "werift";
 
@@ -80,9 +77,7 @@ import { RTCPeerConnection as WeriftRTCPeerConnection } from "werift";
 // budget we control.
 process.on("unhandledRejection", (reason) => {
   const msg = reason instanceof Error ? reason.message : String(reason);
-  console.error(
-    `[mesh-large-initial-sync-turn] unhandled rejection (continuing): ${msg}`,
-  );
+  console.error(`[mesh-large-initial-sync-turn] unhandled rejection (continuing): ${msg}`);
 });
 
 // ---- Constants ---------------------------------------------------
@@ -122,8 +117,8 @@ const TURN_SHARED_SECRET = crypto.randomUUID();
 const VERBOSE = process.env.POLLY_105_TRACE_VERBOSE === "1";
 const TURN_MODE = process.env.POLLY_105_TURN_MODE ?? "";
 const DISABLE_TURN_FIX = process.env.POLLY_105_DISABLE_TURN_FIX === "1";
-const ICE_TRANSPORT_POLICY = (process.env.POLLY_105_ICE_TRANSPORT_POLICY ??
-  "relay") as "all" | "relay";
+const ICE_TRANSPORT_POLICY = (process.env.POLLY_105_ICE_TRANSPORT_POLICY ?? "relay") as
+  "all" | "relay";
 
 // ---- Logging -----------------------------------------------------
 
@@ -147,22 +142,22 @@ function refuseIfFalsePositiveConditions(args: {
   const reasons: string[] = [];
   if (args.turnMode !== "real") {
     reasons.push(
-      `POLLY_105_TURN_MODE is '${args.turnMode}'; this harness exists because in-process throttles are the false-positive surface for polly#105. Set POLLY_105_TURN_MODE=real (or run the harness via 'bun run start', which sets it for you).`,
+      `POLLY_105_TURN_MODE is '${args.turnMode}'; this harness exists because in-process throttles are the false-positive surface for polly#105. Set POLLY_105_TURN_MODE=real (or run the harness via 'bun run start', which sets it for you).`
     );
   }
   if (args.iceTransportPolicy !== "relay") {
     reasons.push(
-      `POLLY_105_ICE_TRANSPORT_POLICY is '${args.iceTransportPolicy}'; allowing host or srflx candidates would let ICE pick a direct loopback path and the relay would never be exercised. The whole point of this harness is the relay.`,
+      `POLLY_105_ICE_TRANSPORT_POLICY is '${args.iceTransportPolicy}'; allowing host or srflx candidates would let ICE pick a direct loopback path and the relay would never be exercised. The whole point of this harness is the relay.`
     );
   }
   if (args.seedSnapshotBytes < REFUSAL_MIN_SNAPSHOT_BYTES) {
     reasons.push(
-      `Seeded snapshot would be ${args.seedSnapshotBytes} bytes; the bar (carried over from polly#104) is at least ${REFUSAL_MIN_SNAPSHOT_BYTES} bytes. Below that the fragmentation+reassembly path is not exercised.`,
+      `Seeded snapshot would be ${args.seedSnapshotBytes} bytes; the bar (carried over from polly#104) is at least ${REFUSAL_MIN_SNAPSHOT_BYTES} bytes. Below that the fragmentation+reassembly path is not exercised.`
     );
   }
   if (reasons.length === 0) return;
   console.error(
-    "[mesh-large-initial-sync-turn] REFUSING TO RUN — false-positive surface detected:",
+    "[mesh-large-initial-sync-turn] REFUSING TO RUN — false-positive surface detected:"
   );
   for (const reason of reasons) {
     console.error(`  - ${reason}`);
@@ -170,7 +165,7 @@ function refuseIfFalsePositiveConditions(args: {
   console.error(
     "\npolly#105 item 3 forbids running under these conditions because each\n" +
       "is a known false-positive surface for the failing shape the ticket\n" +
-      "describes. See the ticket body for the full rationale.",
+      "describes. See the ticket body for the full rationale."
   );
   process.exit(2);
 }
@@ -236,7 +231,7 @@ async function startPionTurn(): Promise<TurnHandle> {
   } else {
     log(
       "pion",
-      `prebuilt binary not found at ${binPath} — falling back to 'go run .' (slower first start)`,
+      `prebuilt binary not found at ${binPath} — falling back to 'go run .' (slower first start)`
     );
     command = ["go", "run", ".", "-secret", TURN_SHARED_SECRET];
   }
@@ -287,9 +282,7 @@ async function startPionTurn(): Promise<TurnHandle> {
 
   if (!firstLine.startsWith("listening")) {
     proc.kill("SIGTERM");
-    throw new Error(
-      `pion: expected 'listening udp=...' on stdout, got: '${firstLine}'`,
-    );
+    throw new Error(`pion: expected 'listening udp=...' on stdout, got: '${firstLine}'`);
   }
   const match = firstLine.match(/udp=([^\s]+) realm=([^\s]+)/);
   if (!match) {
@@ -320,7 +313,7 @@ async function startPionTurn(): Promise<TurnHandle> {
 async function forwardStream(
   stream: ReadableStream<Uint8Array>,
   channel: string,
-  unfiltered = false,
+  unfiltered = false
 ): Promise<void> {
   const reader = stream.getReader();
   const decoder = new TextDecoder();
@@ -383,10 +376,7 @@ function makeRandomPrintableString(bytes: number): string {
   return chars.join("");
 }
 
-function buildLargeSnapshotBytes(args: {
-  sentinel: string;
-  targetBytes: number;
-}): {
+function buildLargeSnapshotBytes(args: { sentinel: string; targetBytes: number }): {
   snapshotBytes: Uint8Array;
   actualBytes: number;
 } {
@@ -405,19 +395,14 @@ function buildLargeSnapshotBytes(args: {
  * moment it is assigned, so a second copy of this script running at the
  * same time cannot collide with it (polly#174). */
 function startSignalingServer(): { url: string; stop: () => Promise<void> } {
-  const app = new Elysia()
-    .use(signalingServer({ path: "/polly/signaling" }))
-    .listen(0);
+  const app = new Elysia().use(signalingServer({ path: "/polly/signaling" })).listen(0);
   const port = (app as unknown as { server?: { port?: number } }).server?.port;
-  if (typeof port !== "number")
-    throw new Error("signalling server failed to bind a port");
+  if (typeof port !== "number") throw new Error("signalling server failed to bind a port");
   log("signal-server", `listening at ws://127.0.0.1:${port}/polly/signaling`);
   return {
     url: `ws://127.0.0.1:${port}/polly/signaling`,
     stop: async () => {
-      (
-        app as unknown as { server?: { stop?: (force?: boolean) => void } }
-      ).server?.stop?.(true);
+      (app as unknown as { server?: { stop?: (force?: boolean) => void } }).server?.stop?.(true);
     },
   };
 }
@@ -438,19 +423,14 @@ async function buildPeer(args: {
   otherPeerId: string;
   iceServers: RTCIceServer[];
 }): Promise<{ client: MeshClient }> {
-  const knownPeers = new Map<string, Uint8Array>([
-    [args.otherPeerId, args.otherPublicKey],
-  ]);
+  const knownPeers = new Map<string, Uint8Array>([[args.otherPeerId, args.otherPublicKey]]);
   const keyring: MeshKeyring = {
     identity: args.identity,
     knownPeers,
     documentKeys: new Map([[DEFAULT_MESH_KEY_ID, args.sharedDocumentKey]]),
     revokedPeers: new Set(),
   };
-  log(
-    args.label,
-    `bootstrapping (peerId=${args.peerId}) with other in keyring`,
-  );
+  log(args.label, `bootstrapping (peerId=${args.peerId}) with other in keyring`);
 
   const client = await createMeshClient({
     signaling: {
@@ -459,12 +439,11 @@ async function buildPeer(args: {
       onError: (reason, targetPeerId) =>
         log(
           `${args.label}:signal`,
-          `error from server: reason=${reason} target=${targetPeerId ?? "-"}`,
+          `error from server: reason=${reason} target=${targetPeerId ?? "-"}`
         ),
     },
     rtc: {
-      RTCPeerConnection:
-        WeriftRTCPeerConnection as unknown as typeof globalThis.RTCPeerConnection,
+      RTCPeerConnection: WeriftRTCPeerConnection as unknown as typeof globalThis.RTCPeerConnection,
       iceServers: args.iceServers,
       iceTransportPolicy: ICE_TRANSPORT_POLICY,
       // The polly#104 yield always stays on for this harness — the bug
@@ -488,11 +467,11 @@ async function buildPeer(args: {
   client.webrtcAdapter.on("peer-candidate", (event) =>
     log(
       `${args.label}:webrtc`,
-      `peer-candidate ↑ ${String(event.peerId)} (connectionState=connected)`,
-    ),
+      `peer-candidate ↑ ${String(event.peerId)} (connectionState=connected)`
+    )
   );
   client.webrtcAdapter.on("peer-disconnected", (event) =>
-    log(`${args.label}:webrtc`, `peer-disconnected ↓ ${String(event.peerId)}`),
+    log(`${args.label}:webrtc`, `peer-disconnected ↓ ${String(event.peerId)}`)
   );
   return { client };
 }
@@ -500,7 +479,7 @@ async function buildPeer(args: {
 async function waitFor(
   predicate: () => boolean | Promise<boolean>,
   timeoutMs: number,
-  intervalMs = 100,
+  intervalMs = 100
 ): Promise<boolean> {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
@@ -525,7 +504,7 @@ async function acquireSentinelOnPeerB(args: {
     .catch((err: unknown) => {
       logVerbose(
         "sentinel",
-        `repo.find background rejection (expected): ${(err as Error).message}`,
+        `repo.find background rejection (expected): ${(err as Error).message}`
       );
     });
 
@@ -533,9 +512,7 @@ async function acquireSentinelOnPeerB(args: {
   let handle: DocHandle<LargeDocShape> | undefined;
   const ready = await waitFor(
     () => {
-      const h = args.repo.handles[documentId] as
-        | DocHandle<LargeDocShape>
-        | undefined;
+      const h = args.repo.handles[documentId] as DocHandle<LargeDocShape> | undefined;
       handle = h;
       if (!h) return false;
       if (h.state === "ready") return true;
@@ -548,12 +525,12 @@ async function acquireSentinelOnPeerB(args: {
       return false;
     },
     SYNC_BUDGET_MS,
-    250,
+    250
   );
   if (!ready) {
     log(
       "sentinel",
-      `peer B did not surface the sentinel within ${SYNC_BUDGET_MS}ms; handle.state=${handle?.state ?? "missing"}`,
+      `peer B did not surface the sentinel within ${SYNC_BUDGET_MS}ms; handle.state=${handle?.state ?? "missing"}`
     );
   }
   let sentinel: string | undefined;
@@ -595,6 +572,7 @@ interface StatsSnapshot {
  * about. werift returns Map<string, RTCStats>-shaped objects whose
  * exact runtime shape differs from Chrome's standard; we narrow by
  * inspecting the `type` discriminator. */
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 function summariseStats(report: unknown): {
   candidatePair: CandidatePairView | undefined;
   dataChannel: DataChannelStatsView | undefined;
@@ -625,17 +603,14 @@ function summariseStats(report: unknown): {
   for (const stat of all) {
     const t = stat.type;
     if (t === "local-candidate") localCandidatesById.set(String(stat.id), stat);
-    else if (t === "remote-candidate")
-      remoteCandidatesById.set(String(stat.id), stat);
+    else if (t === "remote-candidate") remoteCandidatesById.set(String(stat.id), stat);
     else if (t === "candidate-pair") pairsById.set(String(stat.id), stat);
     else if (t === "transport") {
       const id = stat.selectedCandidatePairId;
       if (typeof id === "string") selectedPairId = id;
     }
   }
-  const selectedPair = selectedPairId
-    ? pairsById.get(selectedPairId)
-    : undefined;
+  const selectedPair = selectedPairId ? pairsById.get(selectedPairId) : undefined;
   // Prefer the selected pair when the transport names one; otherwise
   // fall back to whichever pair is currently nominated or, lacking
   // that, the first pair we saw. The fallbacks matter when ICE is
@@ -652,9 +627,7 @@ function summariseStats(report: unknown): {
     }
   }
   if (chosen === undefined) {
-    chosen = pairsById.values().next().value as
-      | Record<string, unknown>
-      | undefined;
+    chosen = pairsById.values().next().value as Record<string, unknown> | undefined;
   }
   if (chosen) {
     const local = localCandidatesById.get(String(chosen.localCandidateId));
@@ -682,10 +655,7 @@ function summariseStats(report: unknown): {
   return { candidatePair, dataChannel };
 }
 
-function getDataChannel(
-  client: MeshClient,
-  otherPeerId: string,
-): RTCDataChannel | undefined {
+function getDataChannel(client: MeshClient, otherPeerId: string): RTCDataChannel | undefined {
   // The adapter exposes the underlying slot's data channel only via
   // its internal `slots` Map. We read through a typed cast — both
   // peers in this harness sit in the same process, so the cast is a
@@ -722,8 +692,7 @@ async function pollStats(args: {
           at: performance.now(),
           candidatePair: summary.candidatePair,
           dataChannel: summary.dataChannel,
-          bufferedAmount: getDataChannel(args.client, args.otherPeerId)
-            ?.bufferedAmount,
+          bufferedAmount: getDataChannel(args.client, args.otherPeerId)?.bufferedAmount,
         };
       } catch (err) {
         logVerbose("stats", `getStats threw: ${(err as Error).message}`);
@@ -794,9 +763,7 @@ async function writeTranscript(args: {
       maxTickGap: args.outcome.maxTickGap,
       bSentinelPreview: args.outcome.bSentinel?.slice(0, 24),
       syncElapsedMs: args.outcome.syncElapsedMs,
-      failureReason: args.outcome.contractHolds
-        ? null
-        : namedFailureReason(args.outcome),
+      failureReason: args.outcome.contractHolds ? null : namedFailureReason(args.outcome),
     },
     publicSurface: {
       transportA_for_B: args.publicTransportA,
@@ -864,10 +831,11 @@ async function writeTranscript(args: {
 
 // ---- Main -------------------------------------------------------
 
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 async function main(): Promise<void> {
   log(
     "config",
-    `mode=${DISABLE_TURN_FIX ? "pre-fix-emulated (POLLY_105_DISABLE_TURN_FIX=1)" : "post-fix"} verbose=${VERBOSE} turn=${TURN_MODE} policy=${ICE_TRANSPORT_POLICY}`,
+    `mode=${DISABLE_TURN_FIX ? "pre-fix-emulated (POLLY_105_DISABLE_TURN_FIX=1)" : "post-fix"} verbose=${VERBOSE} turn=${TURN_MODE} policy=${ICE_TRANSPORT_POLICY}`
   );
 
   // 1. Build the large snapshot. We do this before the refusal-gate
@@ -882,7 +850,7 @@ async function main(): Promise<void> {
   });
   log(
     "seed",
-    `built snapshot bytes=${seed.actualBytes} elapsed=${(performance.now() - seedStart).toFixed(0)}ms sentinel=${sentinel}`,
+    `built snapshot bytes=${seed.actualBytes} elapsed=${(performance.now() - seedStart).toFixed(0)}ms sentinel=${sentinel}`
   );
 
   // 2. Refusal gates.
@@ -925,16 +893,14 @@ async function main(): Promise<void> {
   const documentUrl = handleA.url;
   log(
     "seed",
-    `imported into peer-A repo: ${documentUrl} elapsed=${(performance.now() - importStart).toFixed(0)}ms`,
+    `imported into peer-A repo: ${documentUrl} elapsed=${(performance.now() - importStart).toFixed(0)}ms`
   );
 
   // 8. Start tick-gap probe before peer B comes up.
   const tickProbe = new TickGapProbe();
   tickProbe.start();
   if (!tickProbe.isRunning()) {
-    console.error(
-      "[mesh-large-initial-sync-turn] REFUSING TO RUN — tick-gap probe failed",
-    );
+    console.error("[mesh-large-initial-sync-turn] REFUSING TO RUN — tick-gap probe failed");
     process.exit(2);
   }
 
@@ -1008,7 +974,7 @@ async function main(): Promise<void> {
   const bSawPeer = await waitFor(() => b.client.repo.peers.length > 0, 30_000);
   log(
     "repo",
-    `A.repo.peers=${a.client.repo.peers.length} B.repo.peers=${b.client.repo.peers.length} A.sawPeer=${aSawPeer} B.sawPeer=${bSawPeer}`,
+    `A.repo.peers=${a.client.repo.peers.length} B.repo.peers=${b.client.repo.peers.length} A.sawPeer=${aSawPeer} B.sawPeer=${bSawPeer}`
   );
 
   // 13. The load-bearing sentinel acquisition.
@@ -1044,12 +1010,8 @@ async function main(): Promise<void> {
   // transcript for forensics.
   const finalAtoB = statsAtoB[statsAtoB.length - 1];
   const finalBtoA = statsBtoA[statsBtoA.length - 1];
-  const snapAforB = a.client
-    .getPeerStateSnapshot()
-    .peers.find((p) => p.peerId === PEER_B_ID);
-  const snapBforA = b.client
-    .getPeerStateSnapshot()
-    .peers.find((p) => p.peerId === PEER_A_ID);
+  const snapAforB = a.client.getPeerStateSnapshot().peers.find((p) => p.peerId === PEER_B_ID);
+  const snapBforA = b.client.getPeerStateSnapshot().peers.find((p) => p.peerId === PEER_A_ID);
   const transportAforB = snapAforB?.slot?.transport;
   const transportBforA = snapBforA?.slot?.transport;
   // The contract requires "negotiated candidate pair is (relay, relay)
@@ -1057,19 +1019,17 @@ async function main(): Promise<void> {
   // local, so we accept (relay, *) on either peer's view.
   const candidatePairRelay = Boolean(
     transportAforB?.selectedCandidatePair?.localCandidateType === "relay" ||
-      transportBforA?.selectedCandidatePair?.localCandidateType === "relay",
+    transportBforA?.selectedCandidatePair?.localCandidateType === "relay"
   );
   const sawInFlightSyncMidRun = snapshotSamples.some(
-    (s) => (s.inFlightSyncChunks ?? 0) > 0 || (s.inFlightSyncBytes ?? 0) > 0,
+    (s) => (s.inFlightSyncChunks ?? 0) > 0 || (s.inFlightSyncBytes ?? 0) > 0
   );
   const sentinelPropagated = acquired.sentinel === sentinel;
   const channelA = getDataChannel(a.client, PEER_B_ID);
   const channelB = getDataChannel(b.client, PEER_A_ID);
-  const dataChannelOpen =
-    channelA?.readyState === "open" && channelB?.readyState === "open";
+  const dataChannelOpen = channelA?.readyState === "open" && channelB?.readyState === "open";
   const outcome: OutcomeArgs = {
-    contractHolds:
-      sentinelPropagated && sawInFlightSyncMidRun && candidatePairRelay,
+    contractHolds: sentinelPropagated && sawInFlightSyncMidRun && candidatePairRelay,
     sentinelPropagated,
     sawInFlightSyncMidRun,
     candidatePairRelay,
@@ -1086,33 +1046,33 @@ async function main(): Promise<void> {
 
   log(
     "wire",
-    `A→B selected: ${transportAforB?.selectedCandidatePair?.localCandidateType ?? "?"}→${transportAforB?.selectedCandidatePair?.remoteCandidateType ?? "?"} state=${transportAforB?.selectedCandidatePair?.state ?? "?"} nominated=${transportAforB?.selectedCandidatePair?.nominated ?? false} bs=${transportAforB?.selectedCandidatePair?.bytesSent ?? 0} br=${transportAforB?.selectedCandidatePair?.bytesReceived ?? 0}`,
+    `A→B selected: ${transportAforB?.selectedCandidatePair?.localCandidateType ?? "?"}→${transportAforB?.selectedCandidatePair?.remoteCandidateType ?? "?"} state=${transportAforB?.selectedCandidatePair?.state ?? "?"} nominated=${transportAforB?.selectedCandidatePair?.nominated ?? false} bs=${transportAforB?.selectedCandidatePair?.bytesSent ?? 0} br=${transportAforB?.selectedCandidatePair?.bytesReceived ?? 0}`
   );
   log(
     "wire",
-    `B→A selected: ${transportBforA?.selectedCandidatePair?.localCandidateType ?? "?"}→${transportBforA?.selectedCandidatePair?.remoteCandidateType ?? "?"} state=${transportBforA?.selectedCandidatePair?.state ?? "?"} nominated=${transportBforA?.selectedCandidatePair?.nominated ?? false} bs=${transportBforA?.selectedCandidatePair?.bytesSent ?? 0} br=${transportBforA?.selectedCandidatePair?.bytesReceived ?? 0}`,
+    `B→A selected: ${transportBforA?.selectedCandidatePair?.localCandidateType ?? "?"}→${transportBforA?.selectedCandidatePair?.remoteCandidateType ?? "?"} state=${transportBforA?.selectedCandidatePair?.state ?? "?"} nominated=${transportBforA?.selectedCandidatePair?.nominated ?? false} bs=${transportBforA?.selectedCandidatePair?.bytesSent ?? 0} br=${transportBforA?.selectedCandidatePair?.bytesReceived ?? 0}`
   );
   log(
     "wire",
-    `A retransmits: packets=${transportAforB?.retransmittedPacketsSent ?? "?"} bytes=${transportAforB?.retransmittedBytesSent ?? "?"} lastDcError=${transportAforB?.lastDataChannelError ?? "(none)"}`,
+    `A retransmits: packets=${transportAforB?.retransmittedPacketsSent ?? "?"} bytes=${transportAforB?.retransmittedBytesSent ?? "?"} lastDcError=${transportAforB?.lastDataChannelError ?? "(none)"}`
   );
   log(
     "wire",
-    `A→B dc: state=${finalAtoB?.dataChannel?.state ?? "?"} bytesSent=${finalAtoB?.dataChannel?.bytesSent ?? 0} messagesSent=${finalAtoB?.dataChannel?.messagesSent ?? 0}`,
+    `A→B dc: state=${finalAtoB?.dataChannel?.state ?? "?"} bytesSent=${finalAtoB?.dataChannel?.bytesSent ?? 0} messagesSent=${finalAtoB?.dataChannel?.messagesSent ?? 0}`
   );
   log(
     "wire",
-    `B→A dc: state=${finalBtoA?.dataChannel?.state ?? "?"} bytesReceived=${finalBtoA?.dataChannel?.bytesReceived ?? 0} messagesReceived=${finalBtoA?.dataChannel?.messagesReceived ?? 0}`,
+    `B→A dc: state=${finalBtoA?.dataChannel?.state ?? "?"} bytesReceived=${finalBtoA?.dataChannel?.bytesReceived ?? 0} messagesReceived=${finalBtoA?.dataChannel?.messagesReceived ?? 0}`
   );
   log(
     "probe",
-    `live-count=${outcome.liveTickCount} max-tick-gap-ms=${outcome.maxTickGap.toFixed(1)} threshold=${TICK_GAP_THRESHOLD_MS}`,
+    `live-count=${outcome.liveTickCount} max-tick-gap-ms=${outcome.maxTickGap.toFixed(1)} threshold=${TICK_GAP_THRESHOLD_MS}`
   );
 
   if (outcome.contractHolds) {
     log(
       "result",
-      `SUCCESS — sentinel propagated via TURN relay in ${syncElapsedMs.toFixed(0)}ms; inFlightSync observed mid-run; candidate pair includes relay.`,
+      `SUCCESS — sentinel propagated via TURN relay in ${syncElapsedMs.toFixed(0)}ms; inFlightSync observed mid-run; candidate pair includes relay.`
     );
   } else {
     log("result", `FAILURE — REASON: ${namedFailureReason(outcome)}`);

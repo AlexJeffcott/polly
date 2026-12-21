@@ -78,10 +78,10 @@ type ThemeMode = "light" | "dark" | "system";
 type Direction = "ltr" | "rtl";
 
 const themeMode = signal<ThemeMode>(
-  (localStorage.getItem("showcase-theme") as ThemeMode | null) ?? "system",
+  (localStorage.getItem("showcase-theme") as ThemeMode | null) ?? "system"
 );
 const direction = signal<Direction>(
-  (localStorage.getItem("showcase-dir") as Direction | null) ?? "ltr",
+  (localStorage.getItem("showcase-dir") as Direction | null) ?? "ltr"
 );
 
 function applyTheme(mode: ThemeMode): void {
@@ -321,12 +321,7 @@ function Showcase() {
           <Select options={fruits} selected={singleSelect} wide />
         </Row>
         <Row label="clearable (hover the trigger for the full value)">
-          <Select
-            options={fruits}
-            selected={singleSelect}
-            clearable
-            placeholder="Any fruit"
-          />
+          <Select options={fruits} selected={singleSelect} clearable placeholder="Any fruit" />
         </Row>
         <Row label="disabled">
           <Select options={fruits} selected={singleSelect} disabled />

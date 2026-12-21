@@ -4,6 +4,7 @@
 import { spawn } from "node:child_process";
 import * as fs from "node:fs";
 import * as path from "node:path";
+
 import { mintContainerName } from "../../../verify/src/runner/container-name";
 import { removeContainer } from "../../../verify/src/runner/docker";
 import { withDetailsPanel } from "./details-panel";

@@ -1,6 +1,7 @@
 // State-mutating functions with verification primitives
 // These are called from route handlers in index.ts
 import { ensures, requires } from "@fairfox/polly/verify";
+
 import { authState, todoCount } from "./state";
 
 export function login(userId: string) {

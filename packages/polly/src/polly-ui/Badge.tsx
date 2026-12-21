@@ -11,6 +11,7 @@
  */
 
 import type { ComponentChildren, JSX } from "preact";
+
 import classes from "./Badge.module.css";
 
 export type BadgeVariant = "default" | "info" | "success" | "warning" | "danger";

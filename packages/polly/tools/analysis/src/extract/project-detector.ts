@@ -3,6 +3,7 @@
 
 import * as fs from "node:fs";
 import * as path from "node:path";
+
 import {
   readRecord,
   readRecordArray,
@@ -58,7 +59,7 @@ export class ProjectDetector {
    * the first type whose marker it has. A project with no marker throws a
    * ProjectDetectionError naming each check; it is never assumed generic.
    */
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Project detection requires checking many project types
+  // eslint-disable-next-line complexity -- Project detection requires checking many project types
   detect(): ProjectConfig {
     const declared = this.declaredType();
     if (declared === DECLARED_TYPE) {
@@ -758,7 +759,7 @@ export class ProjectDetector {
   /**
    * Detect monorepo from workspaces field in package.json
    */
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Monorepo detection requires iterating workspaces and scoring candidates
+  // eslint-disable-next-line complexity -- Monorepo detection requires iterating workspaces and scoring candidates
   private detectMonorepo(packageJson: Record<string, unknown>): ProjectConfig | null {
     const workspacesRaw = packageJson["workspaces"];
     // `workspaces` is either a list of globs or `{ packages: [...] }` (yarn).
@@ -882,7 +883,6 @@ export class ProjectDetector {
   /**
    * Resolve workspace glob patterns to actual directories
    */
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: glob resolution with error handling
   resolveWorkspaceGlobs(patterns: string[]): string[] {
     const dirs: string[] = [];
 

@@ -6,6 +6,7 @@
  */
 
 import path from "node:path";
+
 import { type CheckCounts, type CheckResult, checkSpec } from "../checker/check";
 import type { TLCResult, TLCStats } from "./docker";
 

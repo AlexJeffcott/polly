@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { applyMutant, generateMutants, lineIndex } from "../engine/generate.ts";
 import type { Mutant } from "../engine/types.ts";
 

@@ -55,7 +55,7 @@ import { RTCPeerConnection as WeriftRTCPeerConnection } from "werift";
 // `repo.handles` ourselves on a longer budget.
 process.on("unhandledRejection", (reason) => {
   const msg = reason instanceof Error ? reason.message : String(reason);
-  // biome-ignore lint/suspicious/noConsole: tracing harness rejections is the user-visible behaviour.
+  // eslint-disable-next-line no-console -- tracing harness rejections is the user-visible behaviour.
   console.error(`[mesh-large-initial-sync] unhandled rejection (continuing): ${msg}`);
 });
 
@@ -141,13 +141,13 @@ function refuseIfFalsePositiveConditions(args: {
     );
   }
   if (reasons.length > 0) {
-    // biome-ignore lint/suspicious/noConsole: Refusal message goes to stderr.
+    // eslint-disable-next-line no-console -- Refusal message goes to stderr.
     console.error("[mesh-large-initial-sync] REFUSING TO RUN — false-positive surface detected:");
     for (const reason of reasons) {
-      // biome-ignore lint/suspicious/noConsole: Refusal message goes to stderr.
+      // eslint-disable-next-line no-console -- Refusal message goes to stderr.
       console.error(`  - ${reason}`);
     }
-    // biome-ignore lint/suspicious/noConsole: Refusal message goes to stderr.
+    // eslint-disable-next-line no-console -- Refusal message goes to stderr.
     console.error(
       "\nThe ticket explicitly forbids running under these conditions because each\n" +
         "of them is a known false-positive surface for the failing shape #104\n" +
@@ -817,7 +817,7 @@ async function main(): Promise<void> {
   const tickProbe = new TickGapProbe();
   tickProbe.start();
   if (!tickProbe.isRunning()) {
-    // biome-ignore lint/suspicious/noConsole: Refusal message goes to stderr.
+    // eslint-disable-next-line no-console -- Refusal message goes to stderr.
     console.error("[mesh-large-initial-sync] REFUSING TO RUN — tick-gap probe failed to start");
     process.exit(2);
   }
@@ -893,8 +893,7 @@ async function main(): Promise<void> {
       const slotForA = snap.peers.find((p) => p.peerId === PEER_A_ID);
       const inFlightSync = (
         slotForA?.slot as unknown as
-          | { inFlightSync?: { chunksReceived: number; bytesReceived: number } | null }
-          | undefined
+          { inFlightSync?: { chunksReceived: number; bytesReceived: number } | null } | undefined
       )?.inFlightSync;
       snapshotSamples.push({
         at: performance.now(),
@@ -954,7 +953,7 @@ async function main(): Promise<void> {
 }
 
 main().catch((err) => {
-  // biome-ignore lint/suspicious/noConsole: Top-level unhandled rejection prints to stderr by design.
+  // eslint-disable-next-line no-console -- Top-level unhandled rejection prints to stderr by design.
   console.error("[mesh-large-initial-sync] fatal error:", err);
   process.exit(1);
 });

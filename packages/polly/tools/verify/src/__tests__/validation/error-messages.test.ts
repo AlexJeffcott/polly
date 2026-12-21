@@ -2,6 +2,7 @@
 // 20 tests for validation error quality
 
 import { describe, expect, test } from "bun:test";
+
 import { RoundTripValidator } from "../../codegen/round-trip";
 import { TLAGenerator } from "../../codegen/tla";
 import { TLAValidator } from "../../codegen/tla-validator";

@@ -110,9 +110,7 @@ export interface OfflineConfig<TBody = unknown, TResult = unknown> {
    * Conflict resolution if multiple devices edited offline
    */
   conflictResolution?:
-    | "last-write-wins"
-    | "server-wins"
-    | ((client: TResult, server: TResult) => TResult);
+    "last-write-wins" | "server-wins" | ((client: TResult, server: TResult) => TResult);
 }
 
 /**

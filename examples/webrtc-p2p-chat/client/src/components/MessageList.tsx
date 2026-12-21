@@ -1,5 +1,6 @@
 import { Surface } from "@fairfox/polly/ui";
 import { useEffect, useRef } from "preact/hooks";
+
 import { displayName } from "../state";
 import type { ChatMessage } from "../types";
 

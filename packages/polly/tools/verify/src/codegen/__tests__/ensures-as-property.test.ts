@@ -11,6 +11,7 @@
 // the runner integration tests.
 
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import type { CodebaseAnalysis, VerificationConfig } from "../../types";
 import { TLAGenerator } from "../tla";
 

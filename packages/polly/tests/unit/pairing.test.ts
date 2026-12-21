@@ -1,12 +1,13 @@
 import { describe, expect, test } from "bun:test";
+
 import { generateDocumentKey } from "@/shared/lib/encryption";
 import { DEFAULT_MESH_KEY_ID, type MeshKeyring } from "@/shared/lib/mesh-network-adapter";
 import {
   applyPairingToken,
   createPairingToken,
   createPairingTokenWithFreshIdentity,
-  DEFAULT_PAIRING_TTL_MS,
   decodePairingToken,
+  DEFAULT_PAIRING_TTL_MS,
   encodePairingToken,
   isPairingTokenExpired,
   PAIRING_NONCE_BYTES,
@@ -19,6 +20,7 @@ import {
   generateSigningKeyPair,
   PUBLIC_KEY_BYTES as SIGNING_PUBLIC_KEY_BYTES,
 } from "@/shared/lib/signing";
+
 import { caughtAs } from "./helpers/caught";
 
 function makeKeyring(): MeshKeyring {

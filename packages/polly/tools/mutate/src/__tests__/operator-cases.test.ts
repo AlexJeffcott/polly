@@ -13,6 +13,7 @@
  * because Stryker's tables list them too.
  */
 import { describe, expect, test } from "bun:test";
+
 import { applyMutant, generateMutants } from "../engine/generate.ts";
 import type { MutatorName } from "../engine/types.ts";
 

@@ -10,7 +10,9 @@
  * Tier-aware: exports `run(ctx)`; also runnable standalone (`bun scripts/e2e-bdd.ts`).
  */
 import { resolve } from "node:path";
+
 import { Glob } from "bun";
+
 import { checkAgainstVerify } from "../tools/bdd/src/check-verify.ts";
 import { runFeatures } from "../tools/bdd/src/run.ts";
 import {

@@ -26,9 +26,6 @@
   "scripts": {
     "build": "bun run --filter @fairfox/polly build",
     "build:lib": "bun run --filter @fairfox/polly build:lib",
-    "lint": "bun run --filter @fairfox/polly lint",
-    "lint:fix": "bun run --filter @fairfox/polly lint:fix",
-    "format": "bun run --filter @fairfox/polly format",
     "typecheck": "bun run --filter @fairfox/polly typecheck",
     "test": "bun run --filter @fairfox/polly test",
     "test:tiers": "bun run --filter @fairfox/polly test:tiers",
@@ -45,18 +42,18 @@
     "publish:public": "bun run --filter @fairfox/polly publish:public"
   },
   "devDependencies": {
-    "typescript": "7.1.0-beta"
+    "typescript": "7.1.2"
   },
   "overrides": {
     "qs": "6.17.1",
     "uuid": "11.1.1",
-    "ws": "8.22.1",
+    "ws": "8.23.4",
     "js-yaml": "4.3.2",
     "brace-expansion": "5.0.12",
     "fast-uri": "3.1.9",
     "ip-address": "10.7.5",
-    "minimatch": "11.0.4",
-    "glob": "14.0.3"
+    "minimatch": "11.0.20",
+    "glob": "14.0.9"
   },
-  "packageManager": "bun@1.4.4"
+  "packageManager": "bun@1.5.0"
 }

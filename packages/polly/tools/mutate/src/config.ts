@@ -7,6 +7,7 @@
  */
 import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+
 import type { MutateArgs } from "./args.ts";
 import { loadMutationConfig, MUTATION_CONFIG_FILE, type MutationConfig } from "./define.ts";
 

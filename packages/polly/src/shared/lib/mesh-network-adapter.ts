@@ -46,6 +46,7 @@ import {
   type PeerId,
   type PeerMetadata,
 } from "@automerge/automerge-repo/slim";
+
 import { toPeerId } from "./branded";
 import {
   decodeEncryptedEnvelope,
@@ -58,8 +59,8 @@ import {
   decodeSignedEnvelope,
   encodeSignedEnvelope,
   openEnvelope as openSignedEnvelope,
-  type SigningKeyPair,
   signEnvelope,
+  type SigningKeyPair,
 } from "./signing";
 import { messageFromWireHeader } from "./wire-message";
 
@@ -199,8 +200,7 @@ export class MeshNetworkAdapter extends NetworkAdapter {
   readonly keyringSource: () => MeshKeyring;
   readonly encryptionEnabled: boolean;
   readonly onControlMessage:
-    | ((tag: number, body: Uint8Array, senderId: string) => void)
-    | undefined;
+    ((tag: number, body: Uint8Array, senderId: string) => void) | undefined;
 
   /** Read-only view of the current keyring. Each access calls
    * {@link MeshNetworkAdapterOptions.keyringSource}, so the value
@@ -324,7 +324,6 @@ export class MeshNetworkAdapter extends NetworkAdapter {
   // mesh-diagnostics; the per-branch mapping is the contract that module
   // advertises, which is why the function reads as seven sequential
   // checks rather than a collapsed helper.
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: seven silent-drop branches each emit one typed diagnostic — the per-branch contract is the source of truth the mesh-diagnostics stream advertises.
   private tryUnwrap(message: Message): Message | undefined {
     if (!message.data) return undefined;
 

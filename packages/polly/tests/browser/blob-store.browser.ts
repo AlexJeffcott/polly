@@ -12,6 +12,7 @@
  */
 
 import { type PeerId, Repo } from "@automerge/automerge-repo";
+
 import { computeBlobHash, createBlobRef } from "../../src/shared/lib/blob-ref";
 import { createBlobStore } from "../../src/shared/lib/blob-store-impl";
 import { toPeerId } from "../../src/shared/lib/branded";

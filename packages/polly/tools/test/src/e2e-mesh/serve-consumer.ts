@@ -16,7 +16,9 @@
 
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+
 import type { BunPlugin } from "bun";
+
 import { findPollyRoot } from "../../../verify/src/package-root";
 
 function consumerPaths(): { entry: string; html: string; automergeBase64: string } {

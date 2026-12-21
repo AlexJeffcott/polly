@@ -101,7 +101,8 @@ export function deserialiseKeyring(text: string): MeshKeyring {
     raw = JSON.parse(text);
   } catch (err) {
     throw new Error(
-      `KeyringStorage: keyring payload is not valid JSON: ${err instanceof Error ? err.message : String(err)}`
+      `KeyringStorage: keyring payload is not valid JSON: ${err instanceof Error ? err.message : String(err)}`,
+      { cause: err }
     );
   }
   if (!isRecord(raw)) {

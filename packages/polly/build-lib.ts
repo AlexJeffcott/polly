@@ -1,5 +1,4 @@
 #!/usr/bin/env bun
-// biome-ignore lint/suspicious/noConsoleLog: Build script needs console output
 
 /**
  * Build script for npm library publishing

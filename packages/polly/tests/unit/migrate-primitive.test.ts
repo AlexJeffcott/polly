@@ -1,12 +1,14 @@
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import {
   type MigratableState,
+  migratePrimitive,
   MigrationError,
   MigrationRegistry,
-  migratePrimitive,
   migrationRegistry,
 } from "@/shared/lib/migrate-primitive";
 import type { PrimitiveKind } from "@/shared/lib/primitive-registry";
+
 import { caughtAs } from "./helpers/caught";
 
 function makeState<T>(key: string, primitive: PrimitiveKind, initial: T): MigratableState<T> {

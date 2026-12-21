@@ -17,7 +17,9 @@ import {
   type MouseEventHandler,
   type Ref,
 } from "preact";
+
 import { collectPassthrough, type PassthroughAttrs } from "./internal/passthrough.ts";
+
 import classes from "./Layout.module.css";
 
 export type LayoutProps = PassthroughAttrs & {
@@ -95,7 +97,7 @@ export type LayoutProps = PassthroughAttrs & {
   "aria-describedby"?: string;
 };
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: sixteen optional prop-to-custom-property mappings; flat and linear.
+// eslint-disable-next-line complexity -- sixteen optional prop-to-custom-property mappings; flat and linear.
 export function Layout(props: LayoutProps): JSX.Element {
   const {
     children,

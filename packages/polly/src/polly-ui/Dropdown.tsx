@@ -19,8 +19,10 @@
 import { type Signal, useSignalEffect } from "@preact/signals";
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useRef } from "preact/hooks";
-import classes from "./Dropdown.module.css";
+
 import { Layout } from "./Layout.tsx";
+
+import classes from "./Dropdown.module.css";
 
 export type DropdownProps = {
   isOpen: Signal<boolean>;

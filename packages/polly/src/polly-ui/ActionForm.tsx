@@ -10,7 +10,9 @@
  */
 
 import type { ComponentChildren, JSX } from "preact";
+
 import type { FormStore } from "../actions/form.ts";
+
 import classes from "./ActionForm.module.css";
 
 export type ActionFormProps<TValues extends Record<string, string>, TStores> = {

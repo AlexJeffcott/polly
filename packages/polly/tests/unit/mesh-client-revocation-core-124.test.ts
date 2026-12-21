@@ -11,6 +11,7 @@
  * Hand-built stubs only; no real keyring, network adapter, or client.
  */
 import { describe, expect, test } from "bun:test";
+
 import { __test__ } from "@/shared/lib/mesh-client";
 import type { RevocationRecord } from "@/shared/lib/revocation";
 import type { RevocationSummaryEntry } from "@/shared/lib/revocation-summary";

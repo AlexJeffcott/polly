@@ -3,9 +3,9 @@
  * max-width + ellipsis behaviour and the disabled/circle modifiers.
  */
 
-import { render } from "preact";
 import { describe, done, expect, flush, test } from "@fairfox/polly/test/browser";
 import { Button } from "@fairfox/polly/ui";
+import { render } from "preact";
 import "@fairfox/polly/ui/theme.css";
 import "@fairfox/polly/ui/components.css";
 

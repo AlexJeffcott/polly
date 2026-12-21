@@ -5,6 +5,7 @@
  * assertions below would fail — that is what makes this the injection proof.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+
 import { mutationScore, runEngine } from "../engine/index.ts";
 import type { EngineResult, MutantStatus } from "../engine/types.ts";
 import { buildDb, type MutationReport } from "../ingest.ts";

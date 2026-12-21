@@ -9,6 +9,7 @@
  */
 
 import type { JSX } from "preact";
+
 import { Surface, type SurfaceProps } from "./Surface.tsx";
 
 export type CardProps = SurfaceProps;

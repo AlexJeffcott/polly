@@ -25,12 +25,15 @@
  */
 
 import { afterEach, describe, expect, test } from "bun:test";
+
 import type { PeerId } from "@automerge/automerge-repo/slim";
+
 import {
   type MeshSignalingTransport,
   MeshWebRTCAdapter,
   meshWebRTCAdapterInternals,
 } from "@/shared/lib/mesh-webrtc-adapter";
+
 import { toPeerId } from "../../src/shared/lib/branded";
 import { instanceOf } from "./helpers/instance";
 

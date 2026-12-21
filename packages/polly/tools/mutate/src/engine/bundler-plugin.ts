@@ -11,7 +11,9 @@
  * unset it does nothing, so a build can keep it on.
  */
 import { readFileSync } from "node:fs";
+
 import type { BunPlugin } from "bun";
+
 import { exactly, loaderFor, mutatedText, parseSpan } from "./mutant-text.ts";
 
 export function pollyMutatePlugin(

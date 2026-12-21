@@ -2,6 +2,7 @@
 // All state automatically persists to IndexedDB and syncs across tabs via BroadcastChannel
 
 import { $sharedState, $state } from "@fairfox/polly/state";
+
 import type { Activity, Comment, Task, User, Workspace } from "../../shared/types";
 
 // User identity (keypair stored as base64 strings)

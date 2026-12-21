@@ -20,6 +20,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
 import { selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";
 
 export const capability = "coverage.consumer" as const;

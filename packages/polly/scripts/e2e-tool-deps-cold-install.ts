@@ -48,6 +48,7 @@ export const capability = "cli.tool-deps-cold-install" as const;
 
 import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
+
 import { POLLY_PKG_DIR, withTempDir } from "../tools/test/src/e2e-cli";
 import { assert, selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";
 import {
@@ -81,7 +82,7 @@ const CLI_ALARM_S = 120;
 const TOOLS = Object.keys(TOOL_PACKAGES).filter((k): k is ToolPackage => k in TOOL_PACKAGES);
 const RUNTIME_ENTRIES = ["@fairfox/polly", "@fairfox/polly/elysia", "@fairfox/polly/state"];
 
-/** `name@spec` → the spec part (`typescript-7@npm:typescript@7.1.0-beta` → `npm:typescript@7.1.0-beta`). */
+/** `name@spec` → the spec part (`typescript-7@npm:typescript@7.1.2` → `npm:typescript@7.1.2`). */
 function specOf(pkg: ToolPackage): string {
   return TOOL_PACKAGES[pkg].install.slice(pkg.length + 1);
 }

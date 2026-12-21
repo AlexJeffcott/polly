@@ -15,7 +15,9 @@
 
 import { readdir } from "node:fs/promises";
 import { join, relative } from "node:path";
+
 import { Glob } from "bun";
+
 import { readRecord } from "../../../../src/shared/lib/guards";
 import type { Check } from "../types";
 

@@ -31,6 +31,7 @@ export const capability = "browser-runner.stall" as const;
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+
 import { assert, selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";
 
 const PROJECT_ROOT = resolve(import.meta.dir, "..");

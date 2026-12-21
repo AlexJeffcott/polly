@@ -16,7 +16,9 @@
  */
 
 import type { JSX } from "preact";
+
 import { Layout } from "../Layout.tsx";
+
 import classes from "../Select.module.css";
 
 export type SelectTriggerProps = {

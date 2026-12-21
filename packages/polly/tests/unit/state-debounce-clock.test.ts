@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
+
 import { $sharedState, $syncedState, clearStateRegistry } from "@/shared/lib/state";
 import { MemoryStorageAdapter, type StorageAdapter } from "@/shared/lib/storage-adapter";
 import type { StateSyncMessage, SyncAdapter } from "@/shared/lib/sync-adapter";

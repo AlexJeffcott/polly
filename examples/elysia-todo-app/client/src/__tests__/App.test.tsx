@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 
 // These tests require @fairfox/polly to be linked through the workspace. The
@@ -7,9 +8,9 @@ import { GlobalRegistrator } from "@happy-dom/global-registrator";
 // still false there and every suite skipped unconditionally.
 
 interface Modules {
-  clientState: typeof import("../api")["clientState"];
-  App: typeof import("../App")["App"];
-  render: typeof import("preact")["render"];
+  clientState: (typeof import("../api"))["clientState"];
+  App: (typeof import("../App"))["App"];
+  render: (typeof import("preact"))["render"];
 }
 
 async function loadModules(): Promise<Modules | null> {

@@ -1,4 +1,5 @@
 import { beforeEach, expect, test } from "bun:test";
+
 import {
   createMockContextMenus,
   createMockFetch,
@@ -9,6 +10,7 @@ import {
   createMockTabs,
   createMockWindow,
 } from "@fairfox/polly/test";
+
 import { createBackground } from "@/background";
 import { MessageRouter } from "@/background/message-router";
 import type { ExtensionAdapters } from "@/shared/adapters";

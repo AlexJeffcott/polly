@@ -797,6 +797,7 @@ class Compiler {
     return { ...sc, locals };
   }
   private letMacros(defs: Def[], sc: Scope): Scope {
+    // eslint-disable-next-line oxc/no-accumulating-spread -- each macro closes over the scope before it, so the scope is the accumulator.
     let scope = sc;
     for (const d of defs) {
       const locals = new Map(scope.locals);

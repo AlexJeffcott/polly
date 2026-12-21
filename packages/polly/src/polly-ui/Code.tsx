@@ -8,8 +8,10 @@
  */
 
 import type { ComponentChildren, JSX } from "preact";
-import classes from "./Code.module.css";
+
 import { collectPassthrough, type PassthroughAttrs } from "./internal/passthrough.ts";
+
+import classes from "./Code.module.css";
 
 export type CodeProps = PassthroughAttrs & {
   children: ComponentChildren;

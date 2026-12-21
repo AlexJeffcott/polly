@@ -5,6 +5,7 @@
 
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import * as path from "node:path";
+
 import type { Node, SourceFile } from "typescript-7/ast";
 import {
   isArrowFunction,
@@ -20,6 +21,7 @@ import {
   isVariableDeclaration,
   isVariableDeclarationList,
 } from "typescript-7/ast/is";
+
 import { AnalysisSession } from "../analysis-program";
 import {
   declarationKind,

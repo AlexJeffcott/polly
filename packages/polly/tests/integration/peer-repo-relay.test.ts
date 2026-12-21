@@ -2,9 +2,11 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
 import { Repo } from "@automerge/automerge-repo";
 import { WebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket";
 import { resolveWebSocketPort } from "@fairfox/polly/test";
+
 import { createPeerRepoServer, type PeerRepoServer } from "@/shared/lib/peer-repo-server";
 
 type Doc = {

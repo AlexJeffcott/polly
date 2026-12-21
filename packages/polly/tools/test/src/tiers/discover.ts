@@ -15,6 +15,7 @@
  */
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
+
 import type { CaseSpec, Tier, TierPlan } from "./types";
 
 /** Files matching `pattern` under `root`, excluding node_modules, sorted. */

@@ -46,7 +46,9 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join, relative } from "node:path";
+
 import { Glob } from "bun";
+
 import { POLLY_PKG_DIR, type RunResult, withTempDir } from "../tools/test/src/e2e-cli";
 import { assert, selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";
 import { TOOL_PACKAGES } from "../tools/tool-deps/src/index.ts";

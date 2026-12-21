@@ -1,5 +1,5 @@
 import { cors } from "@elysiajs/cors";
-import { type PollyConfig, polly } from "@fairfox/polly/elysia";
+import { polly, type PollyConfig } from "@fairfox/polly/elysia";
 import { Elysia, t } from "elysia";
 
 // Pure local-first server - NO DATA STORAGE

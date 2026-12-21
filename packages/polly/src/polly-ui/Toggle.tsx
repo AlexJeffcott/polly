@@ -10,7 +10,9 @@
  */
 
 import type { JSX } from "preact";
+
 import { Layout } from "./Layout.tsx";
+
 import classes from "./Toggle.module.css";
 
 export type ToggleProps = {

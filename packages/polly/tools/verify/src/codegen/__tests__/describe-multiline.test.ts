@@ -4,7 +4,8 @@
 // capability's `message` (tla.ts addCapabilityInvariants), so it was a live
 // defect, not one gated behind the dead JSDoc path.
 
-import { expect, describe as group, test } from "bun:test";
+import { describe as group, expect, test } from "bun:test";
+
 import { describe } from "../invariants";
 import { TemporalTLAGenerator } from "../temporal";
 

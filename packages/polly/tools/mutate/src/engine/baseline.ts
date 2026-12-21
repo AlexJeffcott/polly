@@ -19,6 +19,7 @@
  * command fails only through a contract.
  */
 import { relative } from "node:path";
+
 import { type ContractKill, contractKills, parseJunit, testId } from "./junit.ts";
 import { type BunTestOutcome, runBunTest } from "./runner.ts";
 import type { EngineConfig, TestRef } from "./types.ts";

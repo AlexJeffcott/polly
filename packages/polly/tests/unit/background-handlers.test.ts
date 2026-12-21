@@ -1,4 +1,5 @@
 import { beforeEach, expect, mock, test } from "bun:test";
+
 import {
   createMockContextMenus,
   createMockFetch,
@@ -11,12 +12,14 @@ import {
   type MockFetch,
   noOpAsync,
 } from "@fairfox/polly/test";
+
 import { ApiClient } from "@/background/api-client";
 import { ContextMenuManager } from "@/background/context-menu";
 import { OffscreenManager } from "@/background/offscreen-manager";
 import type { ExtensionAdapters } from "@/shared/adapters";
 import type { OffscreenAdapter } from "@/shared/adapters/offscreen.adapter";
 import { MessageBus } from "@/shared/lib/message-bus";
+
 import { clearGlobals, setGlobal } from "./helpers/globals";
 
 let mockFetch: MockFetch;

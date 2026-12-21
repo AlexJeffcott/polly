@@ -29,7 +29,9 @@
 
 import { readdir } from "node:fs/promises";
 import { join, relative } from "node:path";
+
 import { Glob } from "bun";
+
 import { checkSharedComponents } from "../check-shared-components";
 import { checkCssLayout } from "../css/check-layout";
 import { checkCssQuality } from "../css/check-quality";

@@ -322,13 +322,14 @@ async function typecheck() {
 }
 
 /**
- * Lint command - run Biome linter
+ * Lint command - run `bun lint` (Bun 1.5 or later). `--no-script` keeps a
+ * project whose `lint` script is `polly lint` from calling itself.
  */
 async function lint() {
   const fix = commandArgs.includes("--fix");
-  const lintArgs = fix ? ["check", "--write", "."] : ["check", "."];
+  const lintArgs = fix ? ["lint", "--no-script", "--fix"] : ["lint", "--no-script"];
 
-  const exitCode = await runChild(["bunx", "@biomejs/biome", ...lintArgs], {
+  const exitCode = await runChild(["bun", ...lintArgs], {
     cwd,
     stdout: "inherit",
     stderr: "inherit",
@@ -339,10 +340,10 @@ async function lint() {
 }
 
 /**
- * Format command - run Biome formatter
+ * Format command - run `bun fmt` (Bun 1.4.4 or later).
  */
 async function format() {
-  const exitCode = await runChild(["bunx", "@biomejs/biome", "format", "--write", "."], {
+  const exitCode = await runChild(["bun", "fmt", "--no-script"], {
     cwd,
     stdout: "inherit",
     stderr: "inherit",
@@ -573,6 +574,7 @@ Options:
 /**
  * Main entry point
  */
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 async function main() {
   try {
     switch (command) {

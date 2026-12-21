@@ -31,7 +31,7 @@ const app = new Elysia()
     });
 
     if (!result.success) {
-      // biome-ignore lint/suspicious/noConsole: Error logging is intentional for debugging
+      // eslint-disable-next-line no-console -- Error logging is intentional for debugging
       console.error("Build failed:", result.logs);
       return new Response("Build failed", { status: 500 });
     }

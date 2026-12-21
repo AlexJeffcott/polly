@@ -9,6 +9,7 @@
 import type { Dirent } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { join, relative } from "node:path";
+
 import { logger } from "../logger.ts";
 
 export type CssViolation = {
@@ -43,7 +44,6 @@ export async function walkDirectory(
   const skipFiles = new Set(opts.skipFiles ?? []);
   const rootDir = opts.rootDir;
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: recursive walk with skip sets is inherently branchy.
   async function walk(current: string): Promise<void> {
     let entries: Dirent[];
     try {

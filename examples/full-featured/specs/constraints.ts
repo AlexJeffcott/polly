@@ -31,7 +31,7 @@ declare const loginState: { value: { loggedIn: boolean; username?: string } };
 stateConstraint(
   "BookmarksRequireLogin",
   () => bookmarkCount.value <= 0 || loginState.value.loggedIn === true,
-  { message: "Cannot have bookmarks without being logged in" },
+  { message: "Cannot have bookmarks without being logged in" }
 );
 
 /**

@@ -1,11 +1,12 @@
 import { describe, expect, test } from "bun:test";
+
 import {
   decodeEncryptedEnvelope,
   decrypt,
   decryptOrThrow,
-  EncryptionError,
   encodeEncryptedEnvelope,
   encrypt,
+  EncryptionError,
   generateDocumentKey,
   KEY_BYTES,
   NONCE_BYTES,

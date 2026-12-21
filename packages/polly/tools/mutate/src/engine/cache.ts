@@ -23,6 +23,7 @@
  */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+
 import type { Coverage } from "./coverage.ts";
 import type { Mutant, MutantResult, MutantStatus, TestRef } from "./types.ts";
 

@@ -4,6 +4,7 @@
  * check every route broadcasts to exactly the workspace members it should.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+
 import { createApp } from "../src/app";
 
 type Json = Record<string, unknown>;

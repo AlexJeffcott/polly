@@ -33,6 +33,7 @@ export const capability = "verify.liveness" as const;
 import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+
 import { analyzeCodebase } from "../tools/analysis/src/extract/types";
 import { assert, selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";
 import { generateTLA } from "../tools/verify/src/codegen/tla";

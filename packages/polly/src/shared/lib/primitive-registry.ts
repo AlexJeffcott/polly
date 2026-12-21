@@ -32,12 +32,7 @@
  * uses these as opaque labels; nothing else in Polly needs to match them.
  */
 export type PrimitiveKind =
-  | "sharedState"
-  | "syncedState"
-  | "persistedState"
-  | "state"
-  | "peerState"
-  | "meshState";
+  "sharedState" | "syncedState" | "persistedState" | "state" | "peerState" | "meshState";
 
 /**
  * Thrown when a logical key is registered under more than one primitive.

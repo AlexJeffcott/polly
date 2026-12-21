@@ -16,6 +16,7 @@
  */
 
 import { describe, expect, test } from "bun:test";
+
 import { __test__ } from "@/shared/lib/mesh-client";
 
 const { buildSyncView, EMPTY_SYNC_VIEW } = __test__;

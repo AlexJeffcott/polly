@@ -10,10 +10,13 @@
  * __test__ seam.
  */
 import { describe, expect, test } from "bun:test";
+
 import type { Repo } from "@automerge/automerge-repo/slim";
+
 import { __test__ } from "@/shared/lib/mesh-client";
 import type { HandleSyncSnapshot } from "@/shared/lib/mesh-webrtc-adapter";
-import { type AdapterPeerSnapshot, adapterPeer, adapterSlot } from "./helpers/adapter-peer";
+
+import { adapterPeer, type AdapterPeerSnapshot, adapterSlot } from "./helpers/adapter-peer";
 
 const { enrichPeerSlot, getCollectionSynchronizer } = __test__;
 

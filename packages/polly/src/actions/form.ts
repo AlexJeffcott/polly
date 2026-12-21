@@ -19,6 +19,7 @@
  */
 
 import { computed, effect, type ReadonlySignal, type Signal, signal } from "@preact/signals";
+
 import { submitError } from "./error.ts";
 import type { ActionRegistry } from "./registry.ts";
 
@@ -144,7 +145,6 @@ export function createForm<TValues extends Record<string, string>, TStores>(
     openParams.value = {};
   }
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: submit funnels FormData, validate, onSubmit, errorState, and close — one-path-per-stage by design.
   async function submit(event?: Event): Promise<void> {
     if (event) event.preventDefault();
     if (event && isFormElement(event.target)) {

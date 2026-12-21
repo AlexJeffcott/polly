@@ -6,9 +6,11 @@
  */
 
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import { createBackground, MessageRouter } from "@fairfox/polly/background";
 import type { MessageBus } from "@fairfox/polly/message-bus";
 import { createMockAdapters } from "@fairfox/polly/test";
+
 import { type AllMessages, registerHandlers, user } from "../src/background/handlers";
 
 type Response = { success: boolean; data?: unknown; error?: string };

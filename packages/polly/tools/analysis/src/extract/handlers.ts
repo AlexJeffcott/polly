@@ -55,6 +55,7 @@
 // https://github.com/anthropics/polly/issues
 
 import { basename } from "node:path";
+
 import type {
   ArrayLiteralExpression,
   ArrowFunction,
@@ -115,6 +116,7 @@ import {
   isVariableDeclaration,
   isVariableDeclarationList,
 } from "typescript-7/ast/is";
+
 import {
   type AnalysisProgram,
   type AnalysisSource,
@@ -341,7 +343,7 @@ export class HandlerExtractor {
     });
   }
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Handler extraction requires analyzing multiple patterns and file boundaries
+  // eslint-disable-next-line complexity -- Handler extraction requires analyzing multiple patterns and file boundaries
   private async extractFrom(program: AnalysisProgram): Promise<HandlerAnalysis> {
     const handlers: MessageHandler[] = [];
     const messageTypes = new Set<string>();
@@ -546,7 +548,6 @@ export class HandlerExtractor {
    * to discover all reachable code, including files outside src/
    * that are imported from analyzed files.
    */
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Import following requires conditional logic for package boundaries, caching, and recursion
   private analyzeFileAndImports(
     sourceFile: SourceFile,
     handlers: MessageHandler[],
@@ -830,7 +831,7 @@ export class HandlerExtractor {
   /**
    * Extract handler details from a .on() call expression
    */
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: handler extraction requires branching logic
+  // eslint-disable-next-line complexity -- handler extraction requires branching logic
   private extractHandler(
     callExpr: CallExpression,
     context: string,
@@ -926,7 +927,7 @@ export class HandlerExtractor {
   /**
    * Extract handlers from Elysia .ws() call
    */
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: WebSocket handler extraction requires analyzing multiple callback patterns
+  // eslint-disable-next-line complexity -- WebSocket handler extraction requires analyzing multiple callback patterns
   private extractElysiaWsHandlers(
     node: CallExpression,
     context: string,
@@ -1824,7 +1825,7 @@ export class HandlerExtractor {
   /**
    * Handle the regular `{ field: value }` form within an object literal.
    * Splits the literal-extraction and payload-property-tracing paths so the
-   * outer dispatcher stays simple and biome's cognitive-complexity budget
+   * outer dispatcher stays simple and the lint complexity budget
    * holds.
    */
   private extractRegularPropertyAssignment(
@@ -3492,7 +3493,7 @@ export class HandlerExtractor {
   /**
    * Recognize a stateConstraint() call and extract the constraint definition
    */
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Parser logic requires nested conditionals
+  // eslint-disable-next-line complexity -- Parser logic requires nested conditionals
   private recognizeGlobalStateConstraint(
     node: Node,
     filePath: string
@@ -3578,7 +3579,7 @@ export class HandlerExtractor {
   /**
    * Recognize a $constraints() call and extract constraint definitions
    */
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Parser logic requires nested conditionals
+  // eslint-disable-next-line complexity -- Parser logic requires nested conditionals
   private recognizeStateConstraint(node: Node, filePath: string): StateConstraint[] {
     if (!isCallExpression(node)) {
       return [];
@@ -3777,7 +3778,6 @@ export class HandlerExtractor {
    * Extract field names from an initial value expression
    * Handles object literals and identifier references
    */
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Field extraction requires traversing nested object structures
   private extractFieldNames(node: Node): string[] {
     const fields: string[] = [];
 
@@ -3810,7 +3810,7 @@ export class HandlerExtractor {
    *   - authState.value = { ... }
    *   - authState.value.field = value
    */
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: State mutation detection requires complex AST pattern matching
+  // eslint-disable-next-line complexity -- State mutation detection requires complex AST pattern matching
   async findStateMutatingFunctions(
     sourceFile: SourceFile,
     verifiedStates: VerifiedStateInfo[]
@@ -3957,7 +3957,6 @@ export class HandlerExtractor {
     // a synthetic handler, so writes within it are on-surface.
     this.recordOnSurfaceSpan(func);
 
-    // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: AST traversal for state mutations requires multiple pattern checks
     forEachDescendant(func, (node) => {
       if (!isBinaryExpression(node)) return;
 

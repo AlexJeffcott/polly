@@ -10,6 +10,7 @@
  */
 
 import { createElement, type JSX } from "preact";
+
 import { collectPassthrough, type PassthroughAttrs } from "./internal/passthrough.ts";
 
 export type HtmlProps = PassthroughAttrs & {

@@ -10,8 +10,10 @@
  */
 
 import type { ComponentChildren, JSX, TargetedKeyboardEvent } from "preact";
-import classes from "./Collapsible.module.css";
+
 import { Layout } from "./Layout.tsx";
+
+import classes from "./Collapsible.module.css";
 
 export type CollapsibleProps = {
   /** Disclosure header. A string for the common case, or any node —

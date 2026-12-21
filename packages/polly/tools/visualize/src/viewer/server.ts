@@ -52,8 +52,8 @@ export class ViewerServer {
         port,
         fetch: (req: Request) => this.handleRequest(req, dsl, docsDir),
       });
-    } catch (_error) {
-      throw new Error(`Failed to start server. Is port ${port} in use?`);
+    } catch (error) {
+      throw new Error(`Failed to start server. Is port ${port} in use?`, { cause: error });
     }
 
     const url = `http://localhost:${this.port}`;

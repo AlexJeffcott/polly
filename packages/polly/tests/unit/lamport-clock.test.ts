@@ -6,6 +6,7 @@
  * send/receive between two clocks.
  */
 import { describe, expect, test } from "bun:test";
+
 import { createLamportClock } from "@/core/clock";
 
 describe("createLamportClock", () => {

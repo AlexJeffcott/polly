@@ -9,8 +9,10 @@
 
 import type { Signal } from "@preact/signals";
 import type { JSX, TargetedEvent } from "preact";
-import classes from "./Checkbox.module.css";
+
 import { Layout } from "./Layout.tsx";
+
+import classes from "./Checkbox.module.css";
 
 export type CheckboxProps = {
   checked?: boolean | Signal<boolean>;

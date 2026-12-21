@@ -178,7 +178,6 @@ export async function checkCssQuality(options: CssQualityOptions): Promise<CssCh
 
   await walkDirectory(
     rootDir,
-    // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: per-file nested rule loop; readable as written.
     async (full) => {
       if (!extensions.some((ext) => full.endsWith(ext))) return;
       const content = await Bun.file(full).text();

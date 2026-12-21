@@ -414,6 +414,7 @@ function regexPatterns(pattern: string, flags: string | undefined): string[] {
   }
 }
 
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 const regex: Operator = (node, ctx) => {
   if (node.type !== "Literal") return;
   const literal = node["regex"];

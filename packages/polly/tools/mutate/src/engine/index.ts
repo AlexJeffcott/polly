@@ -20,10 +20,11 @@
  */
 import { existsSync, realpathSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
+
 import { type Baseline, measureBaseline } from "./baseline.ts";
 import {
-  type CacheEntry,
   cachedResult,
+  type CacheEntry,
   cacheKey,
   mutantSig,
   readCache,
@@ -32,9 +33,9 @@ import {
   writeCoverageCache,
 } from "./cache.ts";
 import {
-  COVERAGE_VERSION,
-  type Coverage,
   collectCoverage,
+  type Coverage,
+  COVERAGE_VERSION,
   type MutantCoverage,
   type Selection,
   selectionFor,
@@ -365,6 +366,7 @@ interface Job {
   inTree: boolean;
 }
 
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 async function runMutant(
   cfg: EngineConfig,
   workdirs: Workdirs | null,

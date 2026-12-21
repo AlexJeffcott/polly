@@ -23,6 +23,7 @@ export const capability = "verify.checked-in-specs" as const;
 import { copyFileSync, existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
+
 import { assert, selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";
 import { mintContainerName } from "../tools/verify/src/runner/container-name";
 import { removeContainer } from "../tools/verify/src/runner/docker";

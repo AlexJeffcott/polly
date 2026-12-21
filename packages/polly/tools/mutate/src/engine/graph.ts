@@ -10,6 +10,7 @@
  */
 import { realpathSync } from "node:fs";
 import { dirname, extname } from "node:path";
+
 import { Glob } from "bun";
 
 const SOURCE_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".mjs", ".cjs"]);

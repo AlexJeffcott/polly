@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import type { CodebaseAnalysis } from "../../../../analysis/src/types";
 import { TLAGenerator } from "../../codegen/tla";
 import type { VerificationConfig } from "../../types";

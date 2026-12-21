@@ -3,6 +3,7 @@
  * the bundle carries the mutated text; without them it carries the original.
  */
 import { afterAll, expect, test } from "bun:test";
+
 import { pollyMutatePlugin } from "../engine/bundler-plugin.ts";
 import { createFixtureProject } from "./fixture-project.ts";
 

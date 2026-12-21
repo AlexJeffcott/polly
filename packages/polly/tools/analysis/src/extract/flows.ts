@@ -1,6 +1,7 @@
 // Message flow analysis - trace messages between contexts
 
 import * as path from "node:path";
+
 import type { CallExpression, Node } from "typescript-7/ast";
 import {
   isCallExpression,
@@ -10,6 +11,7 @@ import {
   isPropertyAssignment,
   isStringLiteral,
 } from "typescript-7/ast/is";
+
 import {
   type AnalysisProgram,
   type AnalysisSource,

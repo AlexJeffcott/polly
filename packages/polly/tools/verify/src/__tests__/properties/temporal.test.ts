@@ -1,6 +1,7 @@
 // Tests for temporal property generation
 
 import { describe, expect, test } from "bun:test";
+
 import {
   always,
   eventually,

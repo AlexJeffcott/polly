@@ -1,4 +1,5 @@
 import type { ServerWebSocket } from "bun";
+
 import type { PeerInfo, SignalingMessage } from "./types";
 
 /**

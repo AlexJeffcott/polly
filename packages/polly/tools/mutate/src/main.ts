@@ -87,7 +87,7 @@ async function init(cwd: string, force: boolean): Promise<number> {
   return 0;
 }
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: a flat verb dispatcher — the branches are the command surface.
+// eslint-disable-next-line complexity -- a flat verb dispatcher — the branches are the command surface.
 async function main(): Promise<number> {
   const args = parseMutateArgs(process.argv.slice(2));
   if (args.help) {

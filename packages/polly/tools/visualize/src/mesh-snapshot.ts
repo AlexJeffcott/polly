@@ -2,6 +2,7 @@
 // for the visualiser's runtime sync-state overlay.
 
 import * as fs from "node:fs";
+
 import type {
   MeshClientHandleSnapshot,
   MeshClientPeerStateSnapshot,
@@ -22,8 +23,10 @@ export interface OverlayPeerSnapshot {
  * captured snapshot is assignable to it; a hand-authored one need only carry
  * these fields.
  */
-export interface OverlaySnapshot
-  extends Pick<MeshClientPeerStateSnapshot, "localPeerId" | "knownPeerIds" | "presentPeerIds"> {
+export interface OverlaySnapshot extends Pick<
+  MeshClientPeerStateSnapshot,
+  "localPeerId" | "knownPeerIds" | "presentPeerIds"
+> {
   peers: OverlayPeerSnapshot[];
 }
 

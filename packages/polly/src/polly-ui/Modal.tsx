@@ -9,15 +9,16 @@
  */
 
 import type { ReadonlySignal } from "@preact/signals";
-import { type ComponentChildren, type CSSProperties, createContext, createPortal } from "preact";
-
+import { type ComponentChildren, createContext, createPortal, type CSSProperties } from "preact";
 import { useContext, useEffect, useId, useRef, useState } from "preact/hooks";
+
 import { popOverlay, pushOverlay } from "../actions/overlay.ts";
 import { installFocusTrap } from "./internal/focus-trap.ts";
 import { Layout } from "./Layout.tsx";
-import classes from "./Modal.module.css";
 import { getOverlayRootNode } from "./OverlayRoot.tsx";
 import { Surface } from "./Surface.tsx";
+
+import classes from "./Modal.module.css";
 
 type ModalContext = {
   id: string;

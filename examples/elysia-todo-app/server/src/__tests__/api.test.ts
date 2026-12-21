@@ -1,5 +1,7 @@
 import { beforeAll, describe, expect, test } from "bun:test";
+
 import { treaty } from "@elysiajs/eden";
+
 import { app } from "../app";
 
 // Eden drives the app in process (`treaty(app)` calls `app.handle`), so these

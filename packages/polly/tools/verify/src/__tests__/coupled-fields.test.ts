@@ -1,6 +1,7 @@
 // polly#160 (A2): coupled-field write-coupling lint.
 
 import { describe, expect, test } from "bun:test";
+
 import { checkCoupledFields } from "../analysis/coupled-fields";
 import type { MessageHandler } from "../types";
 

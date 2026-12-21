@@ -12,6 +12,7 @@
  */
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+
 import {
   createBackgroundHelpers,
   createContentScriptHelpers,
@@ -20,6 +21,7 @@ import {
   createPopupHelpers,
   createSidePanelHelpers,
 } from "@/shared/lib/context-specific-helpers";
+
 import { clearGlobals, setGlobal } from "./helpers/globals";
 
 type AnyGlobal = Record<string, unknown>;

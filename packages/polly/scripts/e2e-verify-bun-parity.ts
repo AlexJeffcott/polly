@@ -51,6 +51,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { stripVTControlCharacters } from "node:util";
+
 import { runCli } from "../tools/test/src/e2e-cli";
 import { selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";
 import { DockerRunner } from "../tools/verify/src/runner/docker";

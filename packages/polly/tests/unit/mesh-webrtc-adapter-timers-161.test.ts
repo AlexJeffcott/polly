@@ -13,7 +13,9 @@
  * survived every mutation. These tests pin the boundaries.
  */
 import { afterEach, describe, expect, test } from "bun:test";
+
 import type { PeerMetadata } from "@automerge/automerge-repo/slim";
+
 import type { MeshKeyring } from "@/shared/lib/mesh-network-adapter";
 import {
   type MeshSignalingTransport,
@@ -21,6 +23,7 @@ import {
   meshWebRTCAdapterInternals,
 } from "@/shared/lib/mesh-webrtc-adapter";
 import { generateSigningKeyPair } from "@/shared/lib/signing";
+
 import { toStorageId } from "../../src/shared/lib/branded";
 import { peerId } from "./helpers/branded";
 import { instanceOf } from "./helpers/instance";

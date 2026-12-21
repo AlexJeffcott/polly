@@ -9,10 +9,4 @@ export * from "./core";
 
 // Extension-specific context types
 export type Context =
-  | "background"
-  | "content"
-  | "popup"
-  | "devtools"
-  | "options"
-  | "offscreen"
-  | "sidepanel";
+  "background" | "content" | "popup" | "devtools" | "options" | "offscreen" | "sidepanel";

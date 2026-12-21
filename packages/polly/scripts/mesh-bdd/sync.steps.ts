@@ -20,12 +20,12 @@ import {
   type LaunchedPeer,
   launchPeer,
   prebakeKeyringSet,
-  type ServeConsumerResult,
   serveConsumer,
-  type WithRelayResult,
+  type ServeConsumerResult,
   waitForConvergence,
   waitForMeshConnected,
   withRelay,
+  type WithRelayResult,
 } from "../../tools/test/src/e2e-mesh/index.ts";
 
 interface MeshContext {

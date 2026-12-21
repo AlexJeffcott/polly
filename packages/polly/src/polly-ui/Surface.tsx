@@ -14,36 +14,24 @@
 import {
   type AriaRole,
   type ComponentChildren,
-  type CSSProperties,
   createElement,
+  type CSSProperties,
   type JSX,
   type KeyboardEventHandler,
   type MouseEventHandler,
 } from "preact";
+
 import classes from "./Surface.module.css";
 
 export type SurfaceVariant =
-  | "plain"
-  | "raised"
-  | "sunken"
-  | "bubble"
-  | "chip"
-  | "callout"
-  | "floating"
-  | "sticky-bar";
+  "plain" | "raised" | "sunken" | "bubble" | "chip" | "callout" | "floating" | "sticky-bar";
 
 type Background = "raised" | "sunken" | "transparent" | (string & {});
 type Radius = "none" | "sm" | "md" | "lg" | "full";
 type Border = "none" | "default" | "strong";
 type BorderWidth = "none" | "default" | "medium" | "thick";
 type BorderSides =
-  | "all"
-  | "block-start"
-  | "block-end"
-  | "inline-start"
-  | "inline-end"
-  | "block"
-  | "inline";
+  "all" | "block-start" | "block-end" | "inline-start" | "inline-end" | "block" | "inline";
 type Shadow = "none" | "sm" | "md" | "lg";
 type Position = "static" | "relative" | "absolute" | "sticky" | "fixed";
 type BorderStyle = "solid" | "dashed";
@@ -245,7 +233,7 @@ function borderSidesClass(sides: BorderSides): string | undefined {
   return undefined;
 }
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: prop-to-custom-property mapping; flat and linear, mirrors Layout.tsx.
+// eslint-disable-next-line complexity -- prop-to-custom-property mapping; flat and linear, mirrors Layout.tsx.
 export function Surface(props: SurfaceProps): JSX.Element {
   const { variant = "plain" } = props;
   const v = variantDefaults[variant];

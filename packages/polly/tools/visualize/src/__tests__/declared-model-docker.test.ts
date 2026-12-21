@@ -8,6 +8,7 @@ import { spawnSync } from "node:child_process";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
+
 import { readDeclaredModel } from "../model/check";
 import { declaredModelDSL, declaredModelFragment } from "../model/dsl";
 import { STRUCTURIZR_IMAGE as IMAGE } from "../runner/export";

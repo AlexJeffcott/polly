@@ -1,119 +1,91 @@
 [
   {
-    "file": "scripts/check-suppression-justifications.ts",
-    "text": "* eslint-disable. Each is a deliberate choice to downgrade a tool's"
+    "file": "cli/polly.ts",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
+  },
+  {
+    "file": "scripts/check.ts",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
+  },
+  {
+    "file": "scripts/e2e-ui-control-metrics.ts",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
   },
   {
     "file": "scripts/fix-as-casting.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Source-text scanning with many skip rules is inherently branchy."
-  },
-  {
-    "file": "src/actions/form.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: open applies two layers of overrides plus optional onOpen — branchy by design."
-  },
-  {
-    "file": "src/actions/form.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: submit funnels FormData, validate, onSubmit, errorState, and close — one-path-per-stage by design."
+    "text": "// eslint-disable-next-line complexity -- Source-text scanning with many skip rules is inherently branchy."
   },
   {
     "file": "src/background/message-router.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Message routing requires conditional logic for different targets"
+    "text": "// eslint-disable-next-line complexity -- Message routing requires conditional logic for different targets"
   },
   {
     "file": "src/client/wrapper.ts",
-    "text": "// biome-ignore lint/suspicious/noConsole: Error logging is intentional"
+    "text": "// eslint-disable-next-line no-console -- Error logging is intentional"
   },
   {
     "file": "src/client/wrapper.ts",
-    "text": "// biome-ignore lint/suspicious/noConsole: Error logging is intentional"
+    "text": "// eslint-disable-next-line no-console -- Error logging is intentional"
   },
   {
     "file": "src/client/wrapper.ts",
-    "text": "// biome-ignore lint/suspicious/noConsole: Error logging is intentional"
-  },
-  {
-    "file": "src/elysia/plugin.ts",
-    "text": "// @ts-expect-error - Elysia context types from optional peer dependency"
-  },
-  {
-    "file": "src/elysia/plugin.ts",
-    "text": "// @ts-expect-error - Elysia context types from optional peer dependency"
-  },
-  {
-    "file": "src/elysia/plugin.ts",
-    "text": "// @ts-expect-error - Elysia WebSocket types from optional peer dependency"
-  },
-  {
-    "file": "src/elysia/plugin.ts",
-    "text": "// @ts-expect-error - Elysia WebSocket types from optional peer dependency"
-  },
-  {
-    "file": "src/elysia/plugin.ts",
-    "text": "// @ts-expect-error - Elysia WebSocket types from optional peer dependency"
+    "text": "// eslint-disable-next-line no-console -- Error logging is intentional"
   },
   {
     "file": "src/polly-ui/ActionInput.tsx",
-    "text": "// biome-ignore lint/a11y/useSemanticElements: <button> would swallow text selection and add default styling; div with role=button is the inline-edit idiom."
-  },
-  {
-    "file": "src/polly-ui/ActionInput.tsx",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: keyboard handler encodes the saveOn × variant matrix."
-  },
-  {
-    "file": "src/polly-ui/ActionInput.tsx",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: two render branches times two variants times five saveOn triggers; branching is inherent to the primitive."
+    "text": "// eslint-disable-next-line complexity -- two render branches times two variants times five saveOn triggers; branching is inherent to the primitive."
   },
   {
     "file": "src/polly-ui/Button.tsx",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: flat prop-to-class composition plus one anchor/button branch; splitting would just hide the mapping."
+    "text": "// eslint-disable-next-line complexity -- flat prop-to-class composition plus one anchor/button branch; splitting would just hide the mapping."
+  },
+  {
+    "file": "src/polly-ui/Button.tsx",
+    "text": "// eslint-disable-next-line react/button-has-type -- the type is a \"button\" | \"submit\" | \"reset\" union resolved from props, never a free string."
   },
   {
     "file": "src/polly-ui/css-modules.d.ts",
-    "text": "// biome-ignore lint/style/noDefaultExport: CSS-module imports are default-exported by convention."
+    "text": "// eslint-disable-next-line import/no-default-export -- CSS-module imports are default-exported by convention."
   },
   {
     "file": "src/polly-ui/Layout.tsx",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: sixteen optional prop-to-custom-property mappings; flat and linear."
+    "text": "// eslint-disable-next-line complexity -- sixteen optional prop-to-custom-property mappings; flat and linear."
+  },
+  {
+    "file": "src/polly-ui/Select.tsx",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
   },
   {
     "file": "src/polly-ui/Surface.tsx",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: prop-to-custom-property mapping; flat and linear, mirrors Layout.tsx."
+    "text": "// eslint-disable-next-line complexity -- prop-to-custom-property mapping; flat and linear, mirrors Layout.tsx."
   },
   {
     "file": "src/polly-ui/TextInput.tsx",
-    "text": "// biome-ignore lint/a11y/noAutofocus: opt-in prop — caller requests autofocus explicitly (e.g. form opens to this field)."
+    "text": "// eslint-disable-next-line jsx-a11y/no-autofocus -- opt-in prop — caller requests autofocus explicitly (e.g. form opens to this field)."
   },
   {
     "file": "src/polly-ui/TextInput.tsx",
-    "text": "// biome-ignore lint/a11y/noAutofocus: opt-in prop — caller requests autofocus explicitly (e.g. form opens to this field)."
+    "text": "// eslint-disable-next-line jsx-a11y/no-autofocus -- opt-in prop — caller requests autofocus explicitly (e.g. form opens to this field)."
   },
   {
-    "file": "src/polly-ui/Toast.tsx",
-    "text": "// biome-ignore lint/a11y/noStaticElementInteractions: viewport pauses auto-dismiss on hover; it is a container, not an interactive control itself."
-  },
-  {
-    "file": "src/shared/lib/mesh-network-adapter.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: seven silent-drop branches each emit one typed diagnostic — the per-branch contract is the source of truth the mesh-diagnostics stream advertises."
+    "file": "src/shared/lib/mesh-client.ts",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
   },
   {
     "file": "src/shared/lib/message-bus.ts",
-    "text": "// biome-ignore lint/complexity/noBannedTypes: Function type needed for dynamic handler map"
+    "text": "// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type -- Function type needed for dynamic handler map"
   },
   {
     "file": "src/shared/lib/message-bus.ts",
-    "text": "// biome-ignore lint/complexity/noBannedTypes: Need to accept user-defined message types beyond ExtensionMessage"
+    "text": "// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type -- Need to accept user-defined message types beyond ExtensionMessage"
   },
   {
     "file": "src/shared/lib/message-bus.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Message handling requires routing logic for different message types"
-  },
-  {
-    "file": "src/shared/lib/state.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Sync effect requires coordination of multiple state change scenarios"
+    "text": "// eslint-disable-next-line complexity -- Message handling requires routing logic for different message types"
   },
   {
     "file": "src/wasm.d.ts",
-    "text": "// biome-ignore lint/style/noDefaultExport: TypeScript module declarations for asset imports require default export."
+    "text": "// eslint-disable-next-line import/no-default-export -- TypeScript module declarations for asset imports require default export."
   },
   {
     "file": "tests/setup.ts",
@@ -136,235 +108,211 @@
     "text": "// @ts-expect-error — removing the global to exercise the guard"
   },
   {
+    "file": "tests/unit/mesh-state.test.ts",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
+  },
+  {
+    "file": "tests/unit/mesh-state.test.ts",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
+  },
+  {
+    "file": "tests/unit/mesh-webrtc-adapter-transport-stats.test.ts",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
+  },
+  {
     "file": "tests/unit/messages.test.ts",
     "text": "// @ts-expect-error - should not have endpoint property"
   },
   {
-    "file": "tools/analysis/src/extract/flows.ts",
-    "text": "// biome-ignore lint/suspicious/noExplicitAny: Type guard for dynamic JSDoc support"
+    "file": "tools/analysis/src/extract/handlers.ts",
+    "text": "// eslint-disable-next-line complexity -- Handler extraction requires analyzing multiple patterns and file boundaries"
   },
   {
     "file": "tools/analysis/src/extract/handlers.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: AST traversal for state mutations requires multiple pattern checks"
+    "text": "// eslint-disable-next-line complexity -- handler extraction requires branching logic"
   },
   {
     "file": "tools/analysis/src/extract/handlers.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Field extraction requires traversing nested object structures"
+    "text": "// eslint-disable-next-line complexity -- Parser logic requires nested conditionals"
   },
   {
     "file": "tools/analysis/src/extract/handlers.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Handler extraction requires analyzing multiple patterns and file boundaries"
+    "text": "// eslint-disable-next-line complexity -- Parser logic requires nested conditionals"
   },
   {
     "file": "tools/analysis/src/extract/handlers.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: handler extraction requires branching logic"
+    "text": "// eslint-disable-next-line complexity -- State mutation detection requires complex AST pattern matching"
   },
   {
     "file": "tools/analysis/src/extract/handlers.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Import following requires conditional logic for package boundaries, caching, and recursion"
-  },
-  {
-    "file": "tools/analysis/src/extract/handlers.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Parser logic requires nested conditionals"
-  },
-  {
-    "file": "tools/analysis/src/extract/handlers.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Parser logic requires nested conditionals"
-  },
-  {
-    "file": "tools/analysis/src/extract/handlers.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: State mutation detection requires complex AST pattern matching"
-  },
-  {
-    "file": "tools/analysis/src/extract/handlers.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: WebSocket handler extraction requires analyzing multiple callback patterns"
+    "text": "// eslint-disable-next-line complexity -- WebSocket handler extraction requires analyzing multiple callback patterns"
   },
   {
     "file": "tools/analysis/src/extract/project-detector.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: glob resolution with error handling"
+    "text": "// eslint-disable-next-line complexity -- Monorepo detection requires iterating workspaces and scoring candidates"
   },
   {
     "file": "tools/analysis/src/extract/project-detector.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Monorepo detection requires iterating workspaces and scoring candidates"
-  },
-  {
-    "file": "tools/analysis/src/extract/project-detector.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Project detection requires checking many project types"
+    "text": "// eslint-disable-next-line complexity -- Project detection requires checking many project types"
   },
   {
     "file": "tools/analysis/src/extract/types.ts",
-    "text": "// biome-ignore lint/suspicious/noExplicitAny: Mapping partial handler objects to complete MessageHandler interface"
-  },
-  {
-    "file": "tools/bdd/src/main.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: a flat verb dispatcher — the branches are the command surface."
+    "text": "// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Mapping partial handler objects to complete MessageHandler interface"
   },
   {
     "file": "tools/bdd/src/extract.ts",
-    "text": "// biome-ignore lint/suspicious/noThenProperty: `then` is Gherkin vocabulary here, not a thenable."
+    "text": "// eslint-disable-next-line unicorn/no-thenable -- `then` is Gherkin vocabulary here, not a thenable."
   },
   {
-    "file": "tools/mutate/src/main.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: a flat verb dispatcher — the branches are the command surface."
+    "file": "tools/bdd/src/main.ts",
+    "text": "// eslint-disable-next-line complexity -- a flat verb dispatcher — the branches are the command surface."
   },
   {
-    "file": "tools/mutate/src/decisions.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: a linear join of signals against decisions — clearer as one pass than split."
+    "file": "tools/bdd/src/parse.ts",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
+  },
+  {
+    "file": "tools/mutate/src/engine-config.ts",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
+  },
+  {
+    "file": "tools/mutate/src/engine/index.ts",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
+  },
+  {
+    "file": "tools/mutate/src/engine/operators.ts",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
   },
   {
     "file": "tools/mutate/src/ingest.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: two flat insert loops inside one transaction — keeping them together is the point."
+    "text": "// eslint-disable-next-line complexity -- two flat insert loops inside one transaction — keeping them together is the point."
+  },
+  {
+    "file": "tools/mutate/src/main.ts",
+    "text": "// eslint-disable-next-line complexity -- a flat verb dispatcher — the branches are the command surface."
   },
   {
     "file": "tools/mutate/src/report.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: a textbook greedy set-cover loop — clearer whole than split."
-  },
-  {
-    "file": "tools/mutate/src/report.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one report builder emitting all sections in order — splitting would scatter the shared db/out."
+    "text": "// eslint-disable-next-line complexity -- one report builder emitting all sections in order — splitting would scatter the shared db/out."
   },
   {
     "file": "tools/quality/src/css/check-layout.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: per-file visitor covers filetype, suppression, and pattern loop."
-  },
-  {
-    "file": "tools/quality/src/css/check-quality.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: per-file nested rule loop; readable as written."
-  },
-  {
-    "file": "tools/quality/src/css/check-unused.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: filetype dispatch with nested matchAll scans; flat branches."
-  },
-  {
-    "file": "tools/quality/src/css/check-unused.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: three-way reference check (other CSS, same CSS self-count, TS references)."
-  },
-  {
-    "file": "tools/quality/src/css/check-vars.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: nested for + matchAll per file is linear and readable as written."
-  },
-  {
-    "file": "tools/quality/src/css/shared.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: recursive walk with skip sets is inherently branchy."
+    "text": "// eslint-disable-next-line complexity -- per-file visitor covers filetype, suppression, and pattern loop."
   },
   {
     "file": "tools/quality/src/logger.ts",
-    "text": "// biome-ignore lint/suspicious/noConsole: CLI output is the whole point of the default sink."
+    "text": "// eslint-disable-next-line no-console -- CLI output is the whole point of the default sink."
   },
   {
     "file": "tools/quality/src/logger.ts",
-    "text": "// biome-ignore lint/suspicious/noConsole: CLI output is the whole point of the default sink."
+    "text": "// eslint-disable-next-line no-console -- CLI output is the whole point of the default sink."
   },
   {
     "file": "tools/quality/src/logger.ts",
-    "text": "// biome-ignore lint/suspicious/noConsole: CLI output is the whole point of the default sink."
+    "text": "// eslint-disable-next-line no-console -- CLI output is the whole point of the default sink."
   },
   {
     "file": "tools/quality/src/no-as-casting.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Pattern-matching advice is a linear chain of if-returns."
+    "text": "// eslint-disable-next-line complexity -- Pattern-matching advice is a linear chain of if-returns."
   },
   {
     "file": "tools/quality/src/no-as-casting.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Source-text scanning with many skip rules is inherently branchy."
+    "text": "// eslint-disable-next-line complexity -- Source-text scanning with many skip rules is inherently branchy."
+  },
+  {
+    "file": "tools/quality/src/no-require.ts",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
   },
   {
     "file": "tools/test/src/adapters/logger.mock.ts",
-    "text": "// biome-ignore lint/suspicious/noConsole: Mock logger intentionally uses console for testing"
-  },
-  {
-    "file": "tools/test/src/adapters/storage.mock.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Mock storage needs to handle multiple key types"
+    "text": "// eslint-disable-next-line no-console -- Mock logger intentionally uses console for testing"
   },
   {
     "file": "tools/test/src/test-utils.ts",
-    "text": "// biome-ignore lint/suspicious/noEmptyBlockStatements: intentional no-op for mocks"
+    "text": "// eslint-disable-next-line @typescript-eslint/no-empty-function -- intentional no-op for mocks"
   },
   {
     "file": "tools/test/src/test-utils.ts",
-    "text": "// biome-ignore lint/suspicious/noEmptyBlockStatements: intentional no-op for mocks"
+    "text": "// eslint-disable-next-line @typescript-eslint/no-empty-function -- intentional no-op for mocks"
   },
   {
     "file": "tools/verify/scripts/e2e-capabilities-guard.ts",
-    "text": "// biome-ignore lint/suspicious/noConsole: e2e script needs console output"
-  },
-  {
-    "file": "tools/verify/src/__tests__/analysis/message-types.test.ts",
-    "text": "// biome-ignore lint/suspicious/noTemplateCurlyInString: Testing TypeScript template literal syntax"
-  },
-  {
-    "file": "tools/verify/src/__tests__/analysis/message-types.test.ts",
-    "text": "// biome-ignore lint/suspicious/noTemplateCurlyInString: Testing TypeScript template literal syntax"
+    "text": "// eslint-disable-next-line no-console -- e2e script needs console output"
   },
   {
     "file": "tools/verify/src/adapters/web-extension/index.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Parser logic requires nested conditionals"
+    "text": "// eslint-disable-next-line complexity -- Parser logic requires nested conditionals"
   },
   {
-    "file": "tools/verify/src/main.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: a flat per-scenario classify loop — the branches are the verdict surface."
+    "file": "tools/verify/src/analysis/unknown-message-names.ts",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
   },
   {
-    "file": "tools/verify/src/main.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Subsystem orchestration requires sequential steps with branching"
-  },
-  {
-    "file": "tools/verify/src/main.ts",
-    "text": "// biome-ignore lint/suspicious/noConsole: CLI tool needs console output for error reporting"
-  },
-  {
-    "file": "tools/verify/src/main.ts",
-    "text": "// biome-ignore lint/suspicious/noConsole: CLI tool needs console output for error reporting"
-  },
-  {
-    "file": "tools/verify/src/main.ts",
-    "text": "// biome-ignore lint/suspicious/noConsole: CLI tool needs console output for error reporting"
-  },
-  {
-    "file": "tools/verify/src/main.ts",
-    "text": "// biome-ignore lint/suspicious/noConsole: CLI tool needs console output for error reporting"
-  },
-  {
-    "file": "tools/verify/src/main.ts",
-    "text": "// biome-ignore lint/suspicious/noConsole: CLI tool needs console output for error reporting"
-  },
-  {
-    "file": "tools/verify/src/main.ts",
-    "text": "// biome-ignore lint/suspicious/noConsole: CLI tool needs console output for error reporting"
+    "file": "tools/verify/src/checker/tla/compile.ts",
+    "text": "// eslint-disable-next-line oxc/no-accumulating-spread -- each macro closes over the scope before it, so the scope is the accumulator."
   },
   {
     "file": "tools/verify/src/codegen/tla.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: branches reflect distinct symmetry-group cases"
+    "text": "// eslint-disable-next-line complexity -- Complex filtering logic needed for optimization"
   },
   {
     "file": "tools/verify/src/codegen/tla.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Complex filtering logic needed for optimization"
+    "text": "// eslint-disable-next-line complexity -- Config type discrimination requires multiple conditionals"
   },
   {
     "file": "tools/verify/src/codegen/tla.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Config type discrimination requires multiple conditionals"
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
   },
   {
     "file": "tools/verify/src/codegen/tla.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Multiple constraint types require nested conditionals"
+    "text": "// eslint-disable-next-line complexity -- Multiple constraint types require nested conditionals"
   },
   {
-    "file": "tools/verify/src/config/parser.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Config validation requires complex pattern matching"
+    "file": "tools/verify/src/main.ts",
+    "text": "// eslint-disable-next-line complexity -- a flat per-scenario classify loop — the branches are the verdict surface."
   },
   {
-    "file": "tools/verify/src/config/parser.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Subsystem validation requires checking multiple cross-references"
+    "file": "tools/verify/src/main.ts",
+    "text": "// eslint-disable-next-line complexity -- Subsystem orchestration requires sequential steps with branching"
   },
   {
-    "file": "tools/verify/src/config/parser.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Validation requires checking multiple conditions"
+    "file": "tools/verify/src/main.ts",
+    "text": "// eslint-disable-next-line no-console -- CLI tool needs console output for error reporting"
   },
   {
-    "file": "tools/verify/src/config/parser.ts",
-    "text": "// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Validation requires checking multiple conditions"
+    "file": "tools/verify/src/main.ts",
+    "text": "// eslint-disable-next-line no-console -- CLI tool needs console output for error reporting"
+  },
+  {
+    "file": "tools/verify/src/main.ts",
+    "text": "// eslint-disable-next-line no-console -- CLI tool needs console output for error reporting"
+  },
+  {
+    "file": "tools/verify/src/main.ts",
+    "text": "// eslint-disable-next-line no-console -- CLI tool needs console output for error reporting"
+  },
+  {
+    "file": "tools/verify/src/main.ts",
+    "text": "// eslint-disable-next-line no-console -- CLI tool needs console output for error reporting"
+  },
+  {
+    "file": "tools/verify/src/main.ts",
+    "text": "// eslint-disable-next-line no-console -- CLI tool needs console output for error reporting"
   },
   {
     "file": "tools/verify/src/primitives/index.ts",
     "text": "// @ts-expect-error - Dynamic import path resolves correctly at runtime"
+  },
+  {
+    "file": "tools/visualize/src/codegen/structurizr.ts",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
+  },
+  {
+    "file": "tools/visualize/src/codegen/structurizr.ts",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
+  },
+  {
+    "file": "tools/visualize/src/codegen/structurizr.ts",
+    "text": "// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design"
   }
 ]

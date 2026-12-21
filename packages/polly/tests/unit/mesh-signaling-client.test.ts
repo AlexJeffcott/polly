@@ -8,7 +8,9 @@
  * backoff entirely in-process.
  */
 import { afterEach, describe, expect, test } from "bun:test";
+
 import { type CustomSignalingFrame, MeshSignalingClient } from "@/shared/lib/mesh-signaling-client";
+
 import { setGlobal } from "./helpers/globals";
 
 /** A controllable WebSocket double. Records what the client sends and lets

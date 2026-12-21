@@ -29,6 +29,7 @@
  */
 
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import { type MeshSignalingTransport, MeshWebRTCAdapter } from "@/shared/lib/mesh-webrtc-adapter";
 
 // ─── Fake WebRTC implementation ──────────────────────────────────────────────

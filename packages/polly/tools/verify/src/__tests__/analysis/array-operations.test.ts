@@ -2,6 +2,7 @@
 // 70 tests for array operation translation
 
 import { describe, expect, test } from "bun:test";
+
 import { TLAGenerator } from "../../codegen/tla";
 import type { CodebaseAnalysis, VerificationConfig } from "../../types";
 

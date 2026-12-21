@@ -1,6 +1,7 @@
 // polly#160: config validation for capabilities + coupledFields.
 
 import { describe, expect, test } from "bun:test";
+
 import { validateCapabilities, validateCoupledFields } from "../config/capability-validation";
 
 const STATE: Record<string, unknown> = {

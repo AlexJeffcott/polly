@@ -3,11 +3,13 @@
  */
 
 import { beforeEach, expect, test } from "bun:test";
+
 import {
   createMockAdapters,
   createMockPort,
   type MockExtensionAdapters,
 } from "@fairfox/polly/test";
+
 import { MessageRouter } from "@/background/message-router";
 import { MessageBus } from "@/shared/lib/message-bus";
 import { ALL_CONTEXTS, type ExtensionMessage } from "@/shared/types/messages";

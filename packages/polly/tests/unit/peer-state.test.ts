@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+
 import { Repo } from "@automerge/automerge-repo";
+
 import { migrationRegistry } from "@/shared/lib/migrate-primitive";
 import {
   $peerCounter,

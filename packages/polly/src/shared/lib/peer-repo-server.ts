@@ -35,6 +35,8 @@
  * ```
  */
 
+import type { WebSocketServerAdapter as WebSocketServerAdapterType } from "@automerge/automerge-repo-network-websocket";
+import type { NodeFSStorageAdapter as NodeFSStorageAdapterType } from "@automerge/automerge-repo-storage-nodefs";
 // Heavy peer-relay dependencies (@automerge/automerge-repo, ws) are dynamic
 // imports loaded only when createPeerRepoServer is actually called. Static
 // imports at this file's top level were hoisted into @fairfox/polly/elysia's
@@ -43,9 +45,8 @@
 // references — TypeScript only reads them for shape, so no runtime cost is
 // incurred.
 import type { Repo as RepoType } from "@automerge/automerge-repo/slim";
-import type { WebSocketServerAdapter as WebSocketServerAdapterType } from "@automerge/automerge-repo-network-websocket";
-import type { NodeFSStorageAdapter as NodeFSStorageAdapterType } from "@automerge/automerge-repo-storage-nodefs";
 import type * as wsType from "ws";
+
 import type { SweepResult } from "./sweep-sealed";
 
 // `@types/ws` uses CJS `export = WebSocket` with WebSocketServer hanging off

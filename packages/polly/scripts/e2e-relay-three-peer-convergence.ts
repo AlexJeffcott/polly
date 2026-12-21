@@ -31,6 +31,7 @@
 export const capability = "relay.three-peer-convergence" as const;
 
 import type { DocHandle, DocumentId } from "@automerge/automerge-repo/slim";
+
 import {
   $peerState,
   createPeerStateClient,

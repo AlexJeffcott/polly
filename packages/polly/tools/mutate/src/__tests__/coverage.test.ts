@@ -8,6 +8,7 @@
  * running one branch: a mutant in one branch runs only that test.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+
 import { chunk } from "../engine/coverage.ts";
 import { runEngine } from "../engine/index.ts";
 import type { EngineConfig, EngineResult, MutantResult } from "../engine/types.ts";

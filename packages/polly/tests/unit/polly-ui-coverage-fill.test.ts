@@ -20,8 +20,10 @@
 
 import "./helpers/css-module-keys.ts";
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "bun:test";
+
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 import type { VNode } from "preact";
+
 import { installPopoverShim } from "./helpers/popover-shim.ts";
 
 beforeAll(() => {

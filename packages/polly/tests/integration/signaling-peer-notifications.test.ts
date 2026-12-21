@@ -21,8 +21,10 @@
  */
 
 import { afterEach, describe, expect, test } from "bun:test";
+
 import { resolveListenPort } from "@fairfox/polly/test";
 import { Elysia } from "elysia";
+
 import { signalingServer } from "@/elysia/signaling-server-plugin";
 
 let pendingApps: Array<{ stop: () => Promise<void> }> = [];

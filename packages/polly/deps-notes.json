@@ -8,7 +8,6 @@
     "@automerge/automerge-repo-network-websocket": "WebSocket transport for automerge-repo \u2014 used by mesh-node and the peer.ts client.",
     "@automerge/automerge-repo-storage-indexeddb": "Browser-side persistent storage adapter for automerge-repo (IndexedDB).",
     "@automerge/automerge-repo-storage-nodefs": "Node-side persistent storage adapter for automerge-repo (filesystem).",
-    "@biomejs/biome": "Linter and formatter \u2014 replaces ESLint + Prettier. Run via `bun run lint`.",
     "@elysiajs/cors": "CORS plugin for example Elysia servers (server/server.ts examples).",
     "@elysiajs/eden": "Type-safe RPC client generator from Elysia routes \u2014 used by polly's elysia integration and example clients.",
     "@elysiajs/html": "HTML response helper for Elysia servers used in example apps.",
@@ -33,8 +32,8 @@
     "preact-render-to-string": "Server-side rendering for example Elysia clients.",
     "puppeteer": "Headless Chrome driver \u2014 used by the e2e visualize verification script and browser tests.",
     "tweetnacl": "Ed25519 / box crypto primitives used by the peer authentication layer.",
-    "typescript": "Pinned at 7.1.0-beta, once, at the monorepo root, the same version as packages/polly's `typescript-7` alias so one copy installs. Not the type checker (that is `bun check`); `bunx tsc` in build-lib.ts emits the .d.ts. A single version also keeps one Elysia copy (Elysia peers on typescript).",
-    "typescript-7": "npm alias for typescript@7.1.0-beta: the TypeScript 7 API (`typescript-7/async`, `/ast`) that tools/analysis and the verify adapters extract handlers, contexts, flows, types and integrations with, and that the casts gate and the mutate type filter probe with. Replaced ts-morph (which bundled TS 6).",
+    "typescript": "Pinned at 7.1.2, once, at the monorepo root, the same version as packages/polly's `typescript-7` alias so one copy installs. Not the type checker (that is `bun check`); `bunx tsc` in build-lib.ts emits the .d.ts. A single version also keeps one Elysia copy (Elysia peers on typescript).",
+    "typescript-7": "npm alias for typescript@7.1.2: the TypeScript 7 API (`typescript-7/async`, `/ast`) that tools/analysis and the verify adapters extract handlers, contexts, flows, types and integrations with, and that the casts gate and the mutate type filter probe with. Replaced ts-morph (which bundled TS 6).",
     "werift": "Pure-TS WebRTC implementation \u2014 node alternative to @roamhq/wrtc, used in environments where the native binding is unavailable.",
     "ws": "WebSocket server/client used by mesh-node for cross-device sync."
   }

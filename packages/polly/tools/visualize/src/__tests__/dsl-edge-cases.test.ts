@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import type { ArchitectureAnalysis, ContextInfo } from "../../../analysis/src/types/architecture";
 import type { MeshOrPeerSignalInfo, MessageHandler } from "../../../analysis/src/types/core";
 import { claimViewKey, generateStructurizrDSL } from "../codegen/structurizr";

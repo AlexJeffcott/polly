@@ -3,8 +3,10 @@
  */
 
 import { beforeEach, expect, test } from "bun:test";
+
 import type { MockLogger } from "@fairfox/polly/test";
 import { createMockLogger } from "@fairfox/polly/test";
+
 import {
   APIError,
   ConnectionError,

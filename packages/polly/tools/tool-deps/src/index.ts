@@ -25,7 +25,7 @@ import { isRecord, readString } from "../../../src/shared/lib/guards.ts";
 /** Each optional tool package: the version polly develops against, and a specifier that resolves when it is installed. */
 export const TOOL_PACKAGES = {
   "typescript-7": {
-    install: "typescript-7@npm:typescript@7.1.0-beta",
+    install: "typescript-7@npm:typescript@7.1.2",
     probe: "typescript-7/async",
   },
   "oxc-parser": { install: "oxc-parser@0.157.0", probe: "oxc-parser" },

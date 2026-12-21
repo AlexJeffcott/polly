@@ -1,5 +1,6 @@
 // Tests for client-side cryptography functions
 import { describe, expect, test } from "bun:test";
+
 import {
   base64ToBytes,
   bytesToBase64,

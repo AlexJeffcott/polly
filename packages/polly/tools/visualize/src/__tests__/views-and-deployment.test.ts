@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import type { ADR } from "../../../analysis/src/types/adr";
 import type { ArchitectureAnalysis, MessageFlow } from "../../../analysis/src/types/architecture";
 import type { MessageHandler } from "../../../analysis/src/types/core";

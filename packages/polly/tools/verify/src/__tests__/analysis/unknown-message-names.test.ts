@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { unknownMessageNames } from "../../analysis/unknown-message-names";
 
 const TYPES = ["GET_SETTINGS", "SETTINGS_UPDATE", "LOGIN", "LOGOUT"];

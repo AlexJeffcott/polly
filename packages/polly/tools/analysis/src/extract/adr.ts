@@ -3,6 +3,7 @@
 
 import * as fs from "node:fs";
 import * as path from "node:path";
+
 import type { ADR, ADRCollection, ADRLink, ADRStatus } from "../types/adr";
 
 const ADR_STATUSES: readonly ADRStatus[] = ["proposed", "accepted", "deprecated", "superseded"];

@@ -13,7 +13,9 @@
  */
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+
 import { HandlerExecutionTracker } from "@/shared/lib/handler-execution-tracker";
+
 import { setGlobal } from "./helpers/globals";
 
 // ---------------------------------------------------------------------------

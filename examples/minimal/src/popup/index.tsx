@@ -1,5 +1,6 @@
 // Popup UI - appears when clicking extension icon
 import { render } from "preact";
+
 import { counter } from "../shared/state";
 
 function Popup() {

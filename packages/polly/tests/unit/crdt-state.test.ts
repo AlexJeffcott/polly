@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
+
 import { Repo } from "@automerge/automerge-repo";
+
 import { $crdtState, type CrdtStateOptions } from "@/shared/lib/crdt-state";
 import { MigrationError, migrationRegistry } from "@/shared/lib/migrate-primitive";
 import { PrimitiveCollisionError, primitiveRegistry } from "@/shared/lib/primitive-registry";

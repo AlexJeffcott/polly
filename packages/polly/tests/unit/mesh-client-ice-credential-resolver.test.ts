@@ -16,6 +16,7 @@
  */
 
 import { describe, expect, test } from "bun:test";
+
 import { resolveIceServers } from "@/shared/lib/mesh-client";
 
 describe("resolveIceServers", () => {

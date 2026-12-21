@@ -1,5 +1,6 @@
 // Tests for workspace and user management
 import { beforeEach, describe, expect, test } from "bun:test";
+
 import { bytesToHex } from "../src/crypto";
 import { currentUser, resetState, tasks, workspace } from "../src/state";
 

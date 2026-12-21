@@ -7,14 +7,15 @@
  */
 
 import { describe, expect, test } from "bun:test";
+
 import {
   chunkSyncMessage,
   isSyncFragmentType,
   parseSyncFragment,
   reassembleSyncFragments,
+  serialiseSyncFragment,
   SYNC_FRAGMENT_CHUNK_SIZE,
   SYNC_FRAGMENT_THRESHOLD,
-  serialiseSyncFragment,
 } from "@/shared/lib/sync-fragment";
 
 describe("chunkSyncMessage", () => {

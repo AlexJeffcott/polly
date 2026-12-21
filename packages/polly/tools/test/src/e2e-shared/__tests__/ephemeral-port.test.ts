@@ -1,5 +1,7 @@
 import { afterAll, describe, expect, test } from "bun:test";
+
 import { WebSocketServer } from "ws";
+
 import { resolveListenPort, resolveWebSocketPort } from "../ephemeral-port.ts";
 
 const server = Bun.serve({ port: 0, fetch: () => new Response("ok") });

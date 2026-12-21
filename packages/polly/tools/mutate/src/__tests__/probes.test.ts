@@ -1,4 +1,5 @@
 import { afterAll, describe, expect, test } from "bun:test";
+
 import { generateMutants } from "../engine/generate.ts";
 import { HIT, instrument } from "../engine/probes.ts";
 import { createFixtureProject } from "./fixture-project.ts";

@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+
 import { EventBusAdapter } from "../adapters/event-bus";
 import { WebExtensionAdapter } from "../adapters/web-extension";
 import { WebSocketAdapter } from "../adapters/websocket";

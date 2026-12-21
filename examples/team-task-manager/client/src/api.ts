@@ -1,5 +1,6 @@
 // API client using Eden treaty for type-safe communication
 import { treaty } from "@elysiajs/eden";
+
 import type { App } from "../../server/src/index";
 import { tasks, workspace } from "./state";
 

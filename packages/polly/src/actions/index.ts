@@ -41,11 +41,7 @@ export {
   resetOverlayStack,
   topOverlay,
 } from "./overlay.ts";
-export type {
-  ActionContext,
-  ActionHandler,
-  ActionRegistry,
-} from "./registry.ts";
+export type { ActionContext, ActionHandler, ActionRegistry } from "./registry.ts";
 export { createStore, StoreProvider, type StoreProviderProps, useStores } from "./store.tsx";
 
 export {

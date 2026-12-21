@@ -23,6 +23,7 @@
 export const capability = "ui.control-metrics" as const;
 
 import puppeteer, { type Browser, type Page } from "puppeteer";
+
 import { serveGallery } from "../tools/gallery/src/server.ts";
 import { assert, selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";
 
@@ -198,6 +199,7 @@ type MeasuredRow = {
 };
 
 /** The polly#180 assertions for one trigger. Split out for the complexity gate. */
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 function assertOneRow(
   spec: TriggerCase,
   r: MeasuredRow,

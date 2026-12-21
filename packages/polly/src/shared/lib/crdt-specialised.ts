@@ -36,6 +36,7 @@
 
 import { Automerge, Counter, type DocHandle, updateText } from "@automerge/automerge-repo/slim";
 import { effect, signal } from "@preact/signals";
+
 import type { Access } from "./access";
 import { type MigratableState, MigrationError, migrationRegistry } from "./migrate-primitive";
 import { type PrimitiveKind, primitiveRegistry } from "./primitive-registry";

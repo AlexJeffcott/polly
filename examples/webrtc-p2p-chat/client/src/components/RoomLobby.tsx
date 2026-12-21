@@ -1,5 +1,6 @@
 import { Surface } from "@fairfox/polly/ui";
 import { useEffect, useState } from "preact/hooks";
+
 import { displayName as savedDisplayName } from "../state";
 
 interface Props {

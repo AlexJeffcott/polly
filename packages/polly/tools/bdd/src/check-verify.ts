@@ -16,6 +16,7 @@
  *      exactly what mutation testing then makes teeth on.
  */
 import { resolve } from "node:path";
+
 import { extractTraces } from "./extract.ts";
 import type { ScenarioTrace } from "./types.ts";
 

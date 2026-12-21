@@ -6,6 +6,7 @@ import { afterAll, describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+
 import { detectAdapter } from "../adapters/detection";
 
 const TSCONFIG = JSON.stringify({ compilerOptions: { strict: true }, include: ["*.ts", "*.d.ts"] });

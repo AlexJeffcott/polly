@@ -1,6 +1,7 @@
 // State primitives with optional sync and persistence
 
 import { effect, type Signal, signal } from "@preact/signals";
+
 import { deepEqual } from "./deep-equal";
 import { readNumber } from "./guards";
 import type { MessageBus } from "./message-bus";
@@ -287,7 +288,6 @@ function createState<T>(
     let previousValue = sig.value;
     let isFirstRun = true;
 
-    // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Sync effect requires coordination of multiple state change scenarios
     effect(() => {
       // Read the signal FIRST, before any early return can happen.
       //

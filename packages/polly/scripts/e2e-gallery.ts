@@ -27,7 +27,9 @@
 export const capability = "gallery.render" as const;
 
 import { resolve } from "node:path";
+
 import puppeteer, { type Browser, type ConsoleMessage } from "puppeteer";
+
 import { serveGallery } from "../tools/gallery/src/server.ts";
 import { GALLERY_SECTIONS } from "../tools/gallery/src/specimens.tsx";
 import { assert, selfRun, type TierContext, type TierResult } from "../tools/test/src/e2e-shared";

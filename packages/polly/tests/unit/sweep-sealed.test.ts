@@ -14,12 +14,15 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
 // Imported first: @automerge/automerge self-initialises its WASM runtime
 // at module-eval, so every Automerge call below is ready to run.
 import * as Automerge from "@automerge/automerge";
 import type { Chunk, StorageAdapterInterface, StorageKey } from "@automerge/automerge-repo";
+
 import { createPeerRepoServer, type PeerRepoServer } from "@/shared/lib/peer-repo-server";
 import { sweepSealed } from "@/shared/lib/sweep-sealed";
+
 import { documentId } from "./helpers/branded";
 
 // ─── In-memory storage adapter ──────────────────────────────────────────────

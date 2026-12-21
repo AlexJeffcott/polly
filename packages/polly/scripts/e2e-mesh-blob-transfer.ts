@@ -30,8 +30,8 @@ import {
   type LaunchedPeer,
   launchPeer,
   prebakeKeyringSet,
-  type ServeConsumerResult,
   serveConsumer,
+  type ServeConsumerResult,
   waitForMeshConnected,
   withRelay,
 } from "../tools/test/src/e2e-mesh";

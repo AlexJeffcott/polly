@@ -12,9 +12,11 @@
 
 import { type Signal, useComputed, useSignal } from "@preact/signals";
 import type { JSX } from "preact";
+
 import { Dropdown } from "./Dropdown.tsx";
 import { SelectTrigger } from "./internal/select-trigger.tsx";
 import { Layout } from "./Layout.tsx";
+
 import classes from "./Select.module.css";
 
 export type SelectOption<T = string> = { value: T; label: string };
@@ -58,6 +60,7 @@ function formatSelected<T>(
   return labels.join(", ");
 }
 
+// eslint-disable-next-line complexity -- cyclomatic complexity over 15; branchy by design
 export function Select<T = string>(props: SelectProps<T>): JSX.Element {
   const {
     options,

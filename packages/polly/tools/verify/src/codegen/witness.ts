@@ -25,6 +25,7 @@
  */
 
 import * as path from "node:path";
+
 import type { CustomTLAPath } from "../config/types";
 
 /** The single invariant every generated witness module declares. */

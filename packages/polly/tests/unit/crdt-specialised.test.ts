@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
+
 import { Repo } from "@automerge/automerge-repo";
+
 import {
   $crdtCounter,
   $crdtList,

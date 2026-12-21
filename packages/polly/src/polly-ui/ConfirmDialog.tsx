@@ -9,9 +9,11 @@
 
 import { signal } from "@preact/signals";
 import type { JSX } from "preact";
-import classes from "./ConfirmDialog.module.css";
+
 import { Layout } from "./Layout.tsx";
 import { Modal } from "./Modal.tsx";
+
+import classes from "./ConfirmDialog.module.css";
 
 type ConfirmRequest = {
   id: number;

@@ -51,6 +51,7 @@ import {
   type PeerId,
   type PeerMetadata,
 } from "@automerge/automerge-repo/slim";
+
 import { isBlobMessageType } from "./blob-transfer";
 import { toPeerId } from "./branded";
 import { isRecord } from "./guards";
@@ -209,7 +210,7 @@ function selectActivePair(parsed: ParsedStats): Record<string, unknown> | undefi
 
 /** Render a {@link PeerSlot} as the plain-data view
  * {@link MeshWebRTCAdapter.getPeerStateSnapshot} returns. Pulled out
- * so the snapshot method itself stays under biome's cognitive-
+ * so the snapshot method itself stays under the lint
  * complexity ceiling — every additional optional field would push it
  * one closer; doing the shape here keeps the per-call diff small. */
 function serialiseSlotView(slot: PeerSlot): {
@@ -1639,7 +1640,7 @@ export class MeshWebRTCAdapter extends NetworkAdapter {
   /** Decide whether a slot is wedged at the moment of inspection,
    * returning the human-readable diagnosis when it is. Pulled out of
    * {@link sweepWedgedSlots} so the per-slot decision stays under
-   * biome's cognitive-complexity ceiling and so a future test can
+   * the lint complexity ceiling and so a future test can
    * exercise the gates directly. */
   private classifyWedgedSlot(slot: PeerSlot, now: number): string | undefined {
     const state = slot.connection.connectionState;

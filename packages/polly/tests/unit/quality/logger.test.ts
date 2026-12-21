@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, test } from "bun:test";
 import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
 import { checkCssQuality, logger, resetLogger } from "@fairfox/polly/quality";
 
 let root: string;
@@ -39,10 +40,10 @@ test("error output goes through logger.error, not console", async () => {
 });
 
 test("resetLogger restores the default sinks", async () => {
+  const capturedLog = logger.log;
   resetLogger();
   expect(typeof logger.log).toBe("function");
   expect(typeof logger.error).toBe("function");
   // After reset, logger.log should no longer be the captured one.
-  const isCapturedFn = logger.log === ((m: string) => captured.push({ level: "log", message: m }));
-  expect(isCapturedFn).toBe(false);
+  expect(logger.log === capturedLog).toBe(false);
 });

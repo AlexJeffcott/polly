@@ -9,6 +9,7 @@
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { join } from "node:path";
+
 import {
   BroadcastChannelSyncAdapter,
   ChromeRuntimeSyncAdapter,
@@ -16,6 +17,7 @@ import {
   NoOpSyncAdapter,
   type StateSyncMessage,
 } from "@/shared/lib/sync-adapter";
+
 import { clearGlobals, setGlobal } from "./helpers/globals";
 
 const flush = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 15));

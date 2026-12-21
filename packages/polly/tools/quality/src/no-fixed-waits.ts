@@ -20,7 +20,9 @@
  */
 
 import { readFileSync } from "node:fs";
+
 import { Glob } from "bun";
+
 import { logger } from "./logger";
 
 export interface FixedWaitViolation {

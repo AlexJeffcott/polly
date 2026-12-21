@@ -100,7 +100,7 @@ function executeConstraint(
     // Wrap other errors with context
     const message =
       customMessage || `${constraintType} check error for ${messageType} on field ${field}`;
-    throw new Error(`${message}: ${error}`);
+    throw new Error(`${message}: ${error}`, { cause: error });
   }
 }
 

@@ -18,6 +18,7 @@ import {
   isIdentifier,
   isPropertyAccessExpression,
 } from "typescript-7/ast/is";
+
 import {
   type AnalysisProgram,
   forEachDescendant,

@@ -2,6 +2,7 @@
 // 60 tests for TLAValidator class
 
 import { describe, expect, test } from "bun:test";
+
 import { TLAValidator } from "../../codegen/tla-validator";
 
 describe("TLA+ Syntax Validation", () => {

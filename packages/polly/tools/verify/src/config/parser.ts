@@ -2,6 +2,7 @@
 
 import * as fs from "node:fs";
 import * as path from "node:path";
+
 import { readNumber } from "../../../../src/shared/lib/guards";
 import {
   CONTEXT_NAME_PATTERN,
@@ -113,7 +114,6 @@ export class ConfigValidator {
     };
   }
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Config validation requires complex pattern matching
   private checkConfigureMarkers(source: string): void {
     const configureRegex = /\/\*\s*CONFIGURE\s*\*\//g;
     const matches = [...source.matchAll(configureRegex)];
@@ -428,7 +428,6 @@ export class ConfigValidator {
     }
   }
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Validation requires checking multiple conditions
   private validateTier1Optimizations(messages: VerificationConfig["messages"]): void {
     // Validate include/exclude are mutually exclusive
     if (messages.include && messages.exclude) {
@@ -742,7 +741,6 @@ export class ConfigValidator {
     }
   }
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Validation requires checking multiple conditions
   private validateTier2Optimizations(tier2: NonNullable<VerificationConfig["tier2"]>): void {
     // Validate temporal constraints
     if (tier2.temporalConstraints) {
@@ -793,7 +791,6 @@ export class ConfigValidator {
     }
   }
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Subsystem validation requires checking multiple cross-references
   private validateSubsystems(
     subsystems: Record<
       string,

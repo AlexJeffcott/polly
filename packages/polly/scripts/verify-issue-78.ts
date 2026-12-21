@@ -41,6 +41,7 @@
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
+
 import { generateSubsystemTLA } from "../tools/verify/src/codegen/tla";
 import { DockerRunner } from "../tools/verify/src/runner/docker";
 import type {

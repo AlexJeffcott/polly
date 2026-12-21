@@ -9,11 +9,7 @@
  *   import { matchBaseline, resolveVisualPaths } from "@fairfox/polly/test/visual";
  */
 
-export {
-  compareImages,
-  type VisualCompareOptions,
-  type VisualCompareResult,
-} from "./compare.ts";
+export { compareImages, type VisualCompareOptions, type VisualCompareResult } from "./compare.ts";
 export {
   assertSafeUpdateMode,
   isCi,

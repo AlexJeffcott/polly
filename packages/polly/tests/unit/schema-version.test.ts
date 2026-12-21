@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import {
   assertOpVersion,
   checkOpVersion,
@@ -9,6 +10,7 @@ import {
   SchemaVersionError,
   setDocVersion,
 } from "@/shared/lib/schema-version";
+
 import { caughtAs } from "./helpers/caught";
 
 describe("getDocVersion", () => {

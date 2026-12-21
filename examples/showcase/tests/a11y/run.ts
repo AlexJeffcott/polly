@@ -22,6 +22,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
 import puppeteer, { type Page } from "puppeteer";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -151,7 +152,8 @@ try {
       continue;
     }
 
-    const summary = blocking.length > 0 ? `${blocking.length} blocking` : `${violations.length} info`;
+    const summary =
+      blocking.length > 0 ? `${blocking.length} blocking` : `${violations.length} info`;
     const status = blocking.length > 0 ? "✗" : "·";
     console.log(`  ${status} ${id} — ${summary}`);
 
@@ -179,6 +181,6 @@ try {
 }
 
 console.log(
-  `\n[a11y] ${sections.length - failingSections} sections clean, ${failingSections} failed (${totalViolations} blocking violations)`,
+  `\n[a11y] ${sections.length - failingSections} sections clean, ${failingSections} failed (${totalViolations} blocking violations)`
 );
 process.exit(failingSections === 0 ? 0 : 1);
