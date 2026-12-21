@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.101.2] - 2026-12-21
+
+### Fixed
+
+- **0.101.1 imported `preact/jsx-runtime` instead of
+  `preact/jsx-dev-runtime`.** It was built with Bun 1.5, which builds for
+  production by default, so a consumer whose import map names
+  `preact/jsx-dev-runtime` loaded no UI and rendered nothing. The library
+  is built in development mode again, and `build:lib` fails if a file in
+  `dist` imports `preact/jsx-runtime`.
+
 ## [0.101.1] - 2026-12-21
 
 ### Fixed
